@@ -628,6 +628,68 @@ const WHEN_NOTES={
 const S=[
 
 /* ---------- From the Sunday Brief ---------- */
+{kind:'prompt', id:'past-the-average', works:'any', sec:'From the Sunday Brief', title:'Get past the answer everyone gets', where:'Any question where the first answer feels like the one everyone gets', hook:"Twenty answers, from the usual one to the one nobody else gets.", added:'2026-11-29', levers:['Role','Context','Constraints','Tone','Format','Output'],
+prompt:`You are a sharp adviser who knows that the first answer AI gives is
+the one it gives almost everyone who asks. I want the answers nobody
+else is getting.
+
+My question: [your question]
+About me: [your business or situation, in a line]
+
+The rules, and why each one is there:
+- Give me 20 answers, numbered from the one you give almost everyone
+  (1) to the most original one you can stand behind (20), because the
+  useful ones usually sit past the middle.
+- One line each, and no two that are the same idea in new words,
+  because I want a real spread, not twenty versions of one answer.
+- Keep every answer something a real person could do. Original does
+  not mean silly or risky.
+- Work only from what I told you. If an answer needs a fact you do not
+  have, such as a price or a figure, leave the figure out rather than
+  make one up.
+
+Plain words, no pep talk.
+
+Then mark the three answers that are both original and workable for
+me, with one line each on why. Ask me which one to take further. When
+I pick, turn it into the first three steps I would take this week,
+and stop.`},
+{kind:'prompt', id:'clean-the-export', works:'any', sec:'From the Sunday Brief', title:'Build a one-click cleaner for a messy export', where:'When you clean the same spreadsheet export by hand every week or month', type:'does', when:'setup', hook:"A one-click cleaner for the messy export you fix every month.", added:'2026-11-29', levers:['Role','Context','Constraints','Tone','Format','Output'],
+prompt:`You are a careful bookkeeper who also builds simple tools for people
+who are not technical.
+
+Every [week or month] I get a spreadsheet export from [where it comes
+from, such as your accounting or booking system]. Cleaning it by hand
+takes me [how long]. The usual problems are [what goes wrong, such as
+duplicates, blank rows, messy names or mixed date formats].
+
+Build me a small tool that cleans it in one click, so I can reuse it on
+every new export.
+
+What the tool must do, and why:
+- Let me load the file, show me a preview, then clean it when I press
+  a button.
+- Remove duplicate rows and completely blank rows, trim extra spaces,
+  and make names, capitals and dates consistent, with dates written as
+  [the date format you want].
+- Flag every missing value and leave the cell empty. Never fill one
+  in, because a made-up number in my records is worse than a gap I can
+  see.
+- Show a list of every change it made, so I can check it before I
+  trust it.
+- Let me save the cleaned file.
+- Run in an ordinary browser from one HTML file, with nothing sent
+  anywhere, because this is my business's data.
+
+Before you build, ask me for anything above I left blank, one question
+at a time, and wait for each answer. Then ask if I can paste in a few
+sample rows with the names changed, so you can see the real mess.
+
+Keep the screen simple: big labelled buttons, no jargon.
+
+Give me the tool as one HTML file. Under it, tell me in three lines how
+to open it, what to test first, and how to tell you if it got a row
+wrong. Then stop.`},
 {kind:'prompt', id:'answer-to-tool', works:'any', sec:'From the Sunday Brief', title:'Turn an answer into something you can use', where:'When an AI answer is a wall of text you cannot act on', type:'writing', when:'start', hook:"A plain version, a picture, then a tool with your own numbers.", added:'2026-11-22', levers:['Role','Context','Constraints','Tone','Format','Output'],
 prompt:`You are a patient teacher who is also good at building simple tools.
 

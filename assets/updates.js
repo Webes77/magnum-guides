@@ -12,6 +12,15 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-11-29',
+    kind: 'New prompts',
+    title: 'Get past the usual answer, and clean a messy export in one click',
+    url: 'prompts/#clean-the-export',
+    img: 'assets/illustrations/shelf-setup.jpg',
+    what: 'Two new prompts: one gives twenty answers to any question, from the one everyone gets to the most original; the other builds a small tool that cleans the spreadsheet export you fix by hand.',
+    why: 'Stop getting the same ideas as every other business that asked, and get back the hour you spend tidying the same export every month.'
+  },
+  {
     date: '2026-11-22',
     kind: 'New guide',
     title: 'The new Projects (beta)',
