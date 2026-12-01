@@ -58,7 +58,7 @@ The topic is a starting point. Build the best prompt for it to the standards in
 `notes/prompt-review-standards.md`. Use a shelf card when one fits; otherwise
 write the prompt fresh and list it in the email as a card for the shelf.
 
-The rotation stands at: last issue was group A (issue 15, 25 Nov). Next is group B, then A. Issue 14 ran group D (topic 22, as renewals) and went live on 18 Nov. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
+The rotation stands at: last issue was group B (issue 16, 2 Dec). Next is group A, then C. Issue 14 ran group D (topic 22, as renewals) and went live on 18 Nov. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
 
 ## A. Hands on your stuff (it works on your files, spreadsheets, email or calendar)
 
@@ -80,7 +80,7 @@ The rotation stands at: last issue was group A (issue 15, 25 Nov). Next is group
 ## B. Build a system once, use it forever
 
 9. done 12. Set up a project for any job you repeat: it interviews you, then writes its own instructions.
-10. next. Turn how you do any job into steps someone else can follow.
+10. done 16. Turn how you do any job into steps someone else can follow.
 11. next. Brain dump: everything in your head becomes do, hand off, later or drop.
 12. dropped 25 Nov, stock under the rule above: A checklist for anything you keep forgetting.
 13. next. Teach your AI who you are, once, so you never explain yourself again.
