@@ -212,7 +212,7 @@
       }
       return pick('Wispr Flow', 'free',
         'Start on the free plan. If you hit the weekly limit, you are using it enough to pay for it.',
-        'Free for 2,000 words a week, then US$12 a month', '#t-wispr',
+        'Free up to a weekly word cap, then US$12 a month', '#t-wispr',
         J.meet ? { also: 'If you end up on Fireflies for meetings, try its free dictation before paying for Wispr.' } : null);
     },
 

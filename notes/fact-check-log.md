@@ -43,3 +43,37 @@ Changed: only `notes/fact-register.md` Last checked dates. No page, prompt or pr
 NEW THINGS WORTH KNOWING
 - Gemini turns your saved Gems into Skills on 17 Nov 2026, personal accounts first. 9to5Google, 27 Sep 2026.
 - Claude Duet, a personal agent that tidies inbox and calendar and asks before it sends or pays, is a US-only waitlist so far. Anthropic, 21 Oct 2026.
+
+## 2026-12-01 (third run)
+
+Searched 33 rows by topic, highest risk first: the bots deck vendor slides, memory and incognito, team seat prices, the Cowork merge, skills, effort, the Max rename, ChatGPT's tab merge and custom GPT retirement, Wispr and Buffer. The rest keep their old Last checked dates and are NOT VERIFIED this run. Deck check PASS after the edits, `tools/check-ai-tools.js` PASS, style checker clean.
+
+FALSE
+- 17, 161. The Grok Bot slide said "Still a beta." Grok Bot left beta as Grok Bot 1.0 in November 2026 (sources split between 2 and 11 Nov). x.ai news headline (A, headline only), WebProNews, cryptobriefing, aichatdaily (C). `bots` slide now reads "Launched 11 August 2026, out of beta as Grok Bot 1.0 in November."
+
+MOVED
+- 92. Wispr Flow's free plan no longer publishes a 2,000 word weekly cap; since about 1 Nov 2026 the pricing page says "limited words per week". Pro still US$12 annual, US$15 monthly. wisprflow.ai/pricing via search (A), pricingsaas and usagepricing trackers (C). `ai-tools` card and `ai-tools/picker.js` now say a weekly word cap with no number. No price touched.
+- 137. `same-job` job 9 still named ChatGPT's agent "Agent mode", retired 9 Jul 2026 for ChatGPT Work (row 16). Now reads "ChatGPT Work · Paid plans. Called Agent mode until July 2026." Not previously caught because row 16 only listed the bots deck.
+- 5, 28. Anthropic's memory article now names the toggle "Generate memory from chats" under Settings, Memory; legacy accounts under Capabilities. `make-claude-yours` slide said "Generate memory from chat history"; now "Generate memory from chats (older accounts: chat history)". support.claude.com article 11817273 via search (A). Row 28 lifted to A.
+
+HOLDS
+- 6, 8, 24, 25. Incognito kept 30 days, longer under Enterprise custom retention, in Owner exports and the Compliance API, not trained on. support.claude.com 12260368, privacy.claude.com 10023548 via search (A).
+- 11. Record a Skill exists: Cowork in the desktop app, plus button, or Customize, Skills, Add, Record your screen; Pro, Max, Team; Mac. Third-party guides and Android Authority (C); support article 12512198 seen in results, not read. Slide names no button, so it holds.
+- 16, 85. ChatGPT Work and Dots: Dots on Pro and Business Premium in eligible markets, no Plus date. openai.com/index/introducing-dots via search (A), Tom's Guide (C).
+- 18. OpenClaw open source, self-hosted; 2.0 in Aug, betas into November. docs.openclaw.ai, Decrypt (C).
+- 34, 36, 37, 38. Claude Team USD $20 annual / $25 monthly, premium $100 / $125, premium five times standard. claude.com/get-claude-team-plan and Anthropic's Team update post via search (A). Minimum seats still disputed (C). ChatGPT side not re-searched. No price touched.
+- 52, 53, 54, 61. Merge: Enterprise generally available 23 Oct, Team 12 Nov 2026, Free still to come. claude.com/blog/cowork-is-now-claude and unified-claude-enterprise via search (A). The `cowork` notice still reads true as dated.
+- 58, 148, 115. Skills under Customize, Skills; code execution under Settings, Capabilities on individual plans. support.claude.com 12512180 (A).
+- 67, 97. Buffer MCP on every plan including Free, added as a custom connector. buffer.com/mcp (A).
+- 76, 78, 111. Five effort levels; Opus 5.5 and Haiku 5.5 default to medium. platform.claude.com effort docs (A).
+- 139. Max 5x is now Max, Max 20x is Ultra, same prices; announced 30 Oct 2026. TheNextWeb and others (B). No page names Max 5x or 20x.
+- 140. ChatGPT Chat and Work tab merge is a limited test; shared ChatGPT and Codex meter for Plus, Pro and Business from December. TheNewStack, BetaNews (C). No page names the tabs.
+- 153. Custom GPTs retire 11 Dec 2026, subject to change. help.openai.com 20001519 (A).
+
+Rows 11 and 15 are closed exceptions per the register (1 Nov); 11 checked normally above, 15 retired.
+
+Changed: `bots/index.html`, `same-job/index.html`, `ai-tools/index.html`, `ai-tools/picker.js`, `make-claude-yours/index.html`, `notes/fact-register.md`. Branch `fact-check/2026-12-01`, not merged.
+
+NEW THINGS WORTH KNOWING
+- Claude's combined Chat and task-work screen is now live for every Team account, not only Pro and Max. Anthropic, update of 12 Nov 2026.
+- Grok Bot 1.0 can join Microsoft Teams calls and be shared by a whole team, not just one person. xAI, November 2026.
