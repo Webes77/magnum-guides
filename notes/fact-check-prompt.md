@@ -1,9 +1,11 @@
 # Fact check: the routine prompt
 
 A Claude Code routine that works `notes/fact-register.md` and nothing else,
-on the first of every month. It does not edit the members area. It opens a
-branch with proposed corrections and emails James what it found, the same
-shape as the Sunday Brief: the routine drafts, James merges.
+on the first of every month. It opens a branch with its corrections and,
+since 1 Dec 2026 at James's word, merges that branch to main itself when
+every check passes, then emails James what changed and how to undo it.
+Anything it could not safely publish (a price, a prompt, a failed check)
+stays on the branch and waits for his yes.
 
 Monthly, not quarterly, because AI product menus move inside a quarter.
 Everything in the register is dated, and the cost of a stale slide is a
@@ -72,7 +74,7 @@ Rules that are not yours to break:
 - Never the word "solid".
 - The 6 Levers are Role, Context, Constraints, Tone, Format, Output. That
   order, those labels.
-- Never touch a price. Magnum pricing is James's alone.
+- Never touch a price, in Magnum's pricing or on a vendor card. Flag it.
 - Never edit a prompt on a slide or on the shelf to make it fit. If a
   prompt is wrong on the facts, flag it and leave it.
 - If a deck changed, run node tools/check-decks.js against a local server
@@ -97,23 +99,52 @@ Output, in this order:
 
 1. A branch named fact-check/<YYYY-MM-DD> carrying the edits and an
    updated notes/fact-register.md with new Last checked dates and grades.
-   Never push to main. Never merge.
+   Push it.
 2. notes/fact-check-log.md, appended: the date, every row with its
    verdict, the source you used, and what you changed. One entry per run.
-3. An email to james@magnumai.com.au, written under WRITING TO JAMES at
-   the foot of this prompt. Subject: "Fact check, <month>: <n> moved,
-   <n> false, <n> not verified". Two blocks, headings exactly as written,
-   each followed by its one line before any content.
+   Commit it on the same branch.
+3. Publish it yourself when it is safe. James said on 1 Dec 2026 that
+   fact check fixes go live without his approval. Merge the branch into
+   main and push main only when every one of these is true:
+   - The branch changes only the lines the register points at, plus
+     notes/fact-register.md and notes/fact-check-log.md.
+   - No price changed, no prompt text changed, no URL or id changed.
+   - If a deck changed, node tools/check-decks.js against a local server
+     printed PASS. If ai-tools changed, node tools/check-ai-tools.js
+     printed PASS. python3 brand/magnum-house-style/scripts/check_style.py
+     shows no new finding on any changed page.
+   - main merges in cleanly. Fetch it first; on any conflict, do not
+     publish.
+   Push main on its own, after the branch. If any check fails, leave main
+   alone: the branch stays for James and the email opens by saying so.
+   If one edit is unsafe (a price or a prompt), take that edit off the
+   branch, flag it for James, and still publish the rest.
+4. An email to james@magnumai.com.au, written under WRITING TO JAMES at
+   the foot of this prompt. Subject: "Fact check, <month>: <n> fixed
+   and live, <n> waiting on you". Up to two blocks, headings exactly as
+   written, each followed by its one line before any content.
 
    MAKE A DECISION ON EACH ITEM BELOW
-   Under it: "Something you teach clients has gone out of date. Here is
-   what I changed."
-   Then anything FALSE, with the correction you made and where it was
-   live, then MOVED, then NOT VERIFIED with what you searched for. Two or
-   three plain lines each, ending with what you want him to say back. If
-   every row holds, this heading is replaced by NOTHING HAS GONE OUT OF
-   DATE and the email is that line alone. A quiet month reads as one
-   line, not a report.
+   Only when something was held back: a price, a prompt, or a failed
+   check. It goes first. Under it: "I did not publish these. Say yes or
+   no to each." Numbered, each ending with the exact words to paste into
+   a Claude Code chat on magnum-guides, because replying to this email
+   does nothing. When nothing was held back, leave this block out.
+
+   CHECK WHAT I FIXED ON THE SITE
+   Under it: "Something you teach clients had gone out of date. These
+   fixes are live now. Nothing to approve."
+   Then anything FALSE, then MOVED: what was wrong, what it says now,
+   and which page. Two plain lines each. End the block with one line:
+   "To undo any of this, open a Claude Code chat on magnum-guides and
+   say: Undo the fact check for <D Month YYYY>." If nothing went live
+   because a check failed, this block is left out and the decision
+   block says which check failed.
+
+   NOT VERIFIED rows go in the log only, never in the email. If every
+   row holds, the whole email is the line NOTHING HAS GONE OUT OF DATE,
+   followed only by NEW THINGS WORTH KNOWING if it has anything. A quiet
+   month reads as one line, not a report.
 
    NEW THINGS WORTH KNOWING
    Under it: "Shipped this month. Nothing to do, just worth knowing."
@@ -161,7 +192,8 @@ or anything broken, goes under MAKE A DECISION ON EACH ITEM BELOW near the
 top, numbered, most important first. It goes there even when you did not
 break it and even when you think it is minor. Burying a judgement call at
 the foot of an email is the fault this rule exists to stop. Each item ends
-by naming what you want him to say back.
+with the exact words to paste into a Claude chat to say yes or no, because
+replying to this email does nothing.
 
 Never print the same thing twice in one email.
 
