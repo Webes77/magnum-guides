@@ -58,7 +58,7 @@ The topic is a starting point. Build the best prompt for it to the standards in
 `notes/prompt-review-standards.md`. Use a shelf card when one fits; otherwise
 write the prompt fresh and list it in the email as a card for the shelf.
 
-The rotation stands at: last issue was group B (issue 16, 2 Dec). Next is group A, then C. Issue 14 ran group D (topic 22, as renewals) and went live on 18 Nov. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
+The rotation stands at: last issue was group A (issue 17, 9 Dec, topic 28). Next is group C, then A, then D. Topics 3 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
 
 ## A. Hands on your stuff (it works on your files, spreadsheets, email or calendar)
 
@@ -71,7 +71,7 @@ The rotation stands at: last issue was group B (issue 16, 2 Dec). Next is group 
 7. next. Set a job to run every week while you're not there.
 8. next. Ask it what you already know: it searches everything you've written on a topic.
 27. next. Merge messy lists (customers, suppliers, contacts) from several files into one clean spreadsheet, duplicates flagged.
-28. next. Build a working spreadsheet from a description: a budget, a job costing sheet or a tracker, with formulas that work.
+28. done 17. Build a working spreadsheet from a description: a budget, a job costing sheet or a tracker, with formulas that work.
 29. next. Pull every date, amount and renewal out of a folder of contracts and policies into one table.
 30. next. Name and file a folder of photos or scans by what's in each one.
 31. next. Make a small tool you open on your phone (a calculator, a checklist, a booking form) from one description.
