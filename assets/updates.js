@@ -12,6 +12,15 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-12-13',
+    kind: 'New prompts',
+    title: 'Turn a whiteboard photo into a flowchart',
+    url: 'prompts/#whiteboard-flowchart',
+    img: 'assets/illustrations/shelf-start.jpg',
+    what: 'A new prompt reads a photo of your whiteboard or notes, checks anything it cannot read with you, then gives you a clean flowchart you can download.',
+    why: 'Get the process you planned out of the meeting room and into a picture your staff can follow, without redrawing it by hand.'
+  },
+  {
     date: '2026-12-06',
     kind: 'New prompts',
     title: 'Hire from a scorecard, and count what your customers keep saying',
