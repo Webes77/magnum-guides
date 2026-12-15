@@ -49,7 +49,8 @@ const MIN_PRE_LINES = 10;  // prompt lines visible before "More below", the open
             const lines = Math.floor(pre.clientHeight / lh);
             out.pre = { px: +fs.toFixed(1), lines, clipped: pre.scrollHeight > pre.clientHeight + 8, more: pre.closest('.pane').classList.contains('more') };
             if (fs < MIN_PRE_PX) out.problems.push(`prompt text ${fs.toFixed(1)}px`);
-            if (lines < MIN_PRE_LINES) out.problems.push(`prompt shows ${lines} lines`);
+            // a short prompt whose card hugs it (slide key `look`) shows every line: only a clipped prompt can show too few
+            if (out.pre.clipped && lines < MIN_PRE_LINES) out.problems.push(`prompt shows ${lines} lines`);
             if (out.pre.clipped && !out.pre.more) out.problems.push('prompt clipped without More below');
           }
           const rail = sl.querySelector('.rail');
