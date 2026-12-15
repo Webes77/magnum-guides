@@ -208,18 +208,19 @@ pre .bl:hover{background:var(--coral-bright);color:var(--ink)}
 .prewrap::after{content:"More below \2193  scroll, or Expand";position:absolute;left:0;right:0;bottom:0;padding:9px 26px;font-family:var(--mono);font-size:max(11px,calc(11px / var(--z,1)));font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-text);background:var(--paper);border-top:1px solid var(--hair);pointer-events:none;opacity:0}
 .pane.more .prewrap::after{opacity:1}
 /* a short prompt (slide key `look`): the card hugs the prompt and sets it larger, and a navy
-   block under it says what to look for in the answer. A slide without `look` is unchanged. */
+   block under it says what to look for in the answer. Its type grows with the room it has.
+   A slide without `look` is unchanged. */
 .panecol{display:flex;flex-direction:column;gap:18px;min-height:0;min-width:0}
 .panecol .pane{flex:0 1 auto}
 .panecol .prewrap{flex:0 1 auto}
 .panecol pre{font-size:max(19px,calc(15px / var(--z,1)));line-height:1.5;padding:22px 26px 26px}
-.look{flex:1 1 0;min-height:0;overflow:hidden;background:var(--navy);color:#FFFFFF;padding:16px 26px 18px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.look{flex:1 1 0;min-height:0;overflow:hidden;container-type:size;background:var(--navy);color:#FFFFFF;padding:16px 26px 18px;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .look .lk{font-family:var(--mono);font-size:max(12px,calc(12px / var(--z,1)));font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-bright)}
 .look ol{list-style:none;counter-reset:lk;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .look ol.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.look li{counter-increment:lk;padding:2px 22px 2px 22px;border-left:1px solid var(--olive);font-size:max(21px,calc(14px / var(--z,1)));line-height:1.38;font-weight:500}
+.look li{counter-increment:lk;padding:2px 22px 2px 22px;border-left:1px solid var(--olive);font-size:max(21px,calc(14px / var(--z,1)));font-size:max(clamp(21px,8.5cqh,30px),calc(14px / var(--z,1)));line-height:1.38;font-weight:500}
 .look li:first-child{padding-left:0;border-left:0}
-.look li::before{content:counter(lk,decimal-leading-zero);display:block;font-family:var(--display);font-weight:600;font-size:32px;line-height:1;color:var(--coral-bright);margin-bottom:10px}
+.look li::before{content:counter(lk,decimal-leading-zero);display:block;font-family:var(--display);font-weight:600;font-size:32px;font-size:clamp(32px,13cqh,44px);line-height:1;color:var(--coral-bright);margin-bottom:10px}
 .look li b{color:var(--coral-bright);font-weight:600}
 /* the prompt comes first: where the two do not both fit, the block gives way and the card takes the column */
 /* stage one: the prompt drops back to its standard size. Stage two: the block goes. */
@@ -330,7 +331,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:12p
 .ppc .phd .ps{font-size:13.5px;color:var(--on-navy-mute)}
 .ppc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ppc .btns.one{grid-template-columns:1fr}
-.psec .look{margin:14px -6px 0;padding:16px 16px 18px;gap:10px}
+.psec .look{margin:14px -6px 0;padding:16px 16px 18px;gap:10px;container-type:normal}
 .psec .look ol,.psec .look ol.two{grid-template-columns:1fr;gap:12px}
 .psec .look li{font-size:16px;padding:0 0 0 44px;border-left:0;position:relative}
 .psec .look li:first-child{padding-left:44px}
