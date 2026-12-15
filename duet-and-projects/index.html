@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Magnum AI · Members Area">
 <meta property="og:title" content="Claude Duet and the New Projects">
-<meta property="og:description" content="A tour of the app that messages you first and the projects that run the work. Six prompts to copy.">
+<meta property="og:description" content="A tour of the projects that run the work and the app that messages you first. Six prompts to copy.">
 <meta property="og:url" content="https://webes77.github.io/magnum-guides/duet-and-projects/">
 <meta property="og:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/duet-and-projects.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Claude Duet and the New Projects · a Magnum AI walkthrough">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude Duet and the New Projects">
-<meta name="twitter:description" content="A tour of the app that messages you first and the projects that run the work. Six prompts to copy.">
+<meta name="twitter:description" content="A tour of the projects that run the work and the app that messages you first. Six prompts to copy.">
 <meta name="twitter:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/duet-and-projects.jpg">
 <meta name="theme-color" content="#1F2A37">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -458,7 +458,7 @@ F.loop = ['<svg viewBox="0 0 420 300">' +
   '<g stroke="#FFFFFF" stroke-width="3" fill="none"><path d="M75 116 V138 H345 V116"/><line x1="210" y1="116" x2="210" y2="160"/></g><polygon points="210,168 204,160 216,160" fill="#FFFFFF"/>' +
   BOX(40, 168, 340, 62, '#FF6F5E') + T(210, 194, 'ASKS BEFORE IT', {a:'middle', z:12}) + T(210, 214, 'SENDS OR PAYS', {a:'middle', z:12}) +
   T(210, 268, 'YOU SAY YES, OR IT WAITS', {a:'middle', c:'#FFFFFF', ls:2}) + '</svg>',
-  'Fig. 01 / how Duet works<br>It does the reading. You make the decisions.'];
+  'Fig. 03 / how Duet works<br>It does the reading. You make the decisions.'];
 
 F.brief = ['<svg viewBox="0 0 420 300">' +
   BOX(30, 20, 360, 250, '#FFFFFF') +
@@ -468,7 +468,7 @@ F.brief = ['<svg viewBox="0 0 420 300">' +
   T(48, 160, '02', {c:'#C63A2A', z:20, ls:0, f:'Oswald'}) + T(86, 152, '10AM MEETING', {z:10, ls:.5}) + T(86, 172, 'The last emails with them, pulled together', {f:'IBM Plex Sans', z:12, ls:0, c:'#45433E'}) +
   T(48, 228, '03', {c:'#C63A2A', z:20, ls:0, f:'Oswald'}) + T(86, 220, 'ONE DECISION FOR YOU', {z:10, ls:.5}) + T(86, 240, 'Move Thursday to Friday? Yes or no', {f:'IBM Plex Sans', z:12, ls:0, c:'#45433E'}) +
   '</svg>',
-  'Fig. 02 / an example, not a real brief<br>Yours is built from your own week'];
+  'Fig. 04 / an example, not a real brief<br>Yours is built from your own week'];
 
 F.inside = ['<svg viewBox="0 0 420 300">' +
   T(20, 34, 'WHERE YOU SAY “GO AHEAD”', {c:'#FFFFFF', ls:2}) +
@@ -476,7 +476,7 @@ F.inside = ['<svg viewBox="0 0 420 300">' +
   BOX(230, 54, 170, 120, '#FF6F5E') + T(315, 84, 'THE THREAD', {a:'middle', z:11}) + T(315, 122, '“GO AHEAD”', {a:'middle', z:15, ls:0, f:'IBM Plex Sans'}) + T(315, 154, 'IT CARRIES ON', {a:'middle', z:10}) +
   T(105, 204, 'WRONG PLACE', {a:'middle', c:'#C8CDD3', ls:2}) + T(315, 204, 'RIGHT PLACE', {a:'middle', c:'#FF6F5E', ls:2}) +
   T(210, 262, 'ANSWER IT WHERE IT ASKED', {a:'middle', c:'#FFFFFF', ls:2}) + '</svg>',
-  'Fig. 04 / waiting on you<br>A thread waits inside itself'];
+  'Fig. 02 / waiting on you<br>A thread waits inside itself'];
 
 F.coord = ['<svg viewBox="0 0 420 300">' +
   '<g stroke="#FFFFFF" stroke-width="3"><line x1="236" y1="140" x2="282" y2="50"/><line x1="236" y1="140" x2="282" y2="140"/><line x1="236" y1="140" x2="282" y2="230"/></g>' +
@@ -487,79 +487,19 @@ F.coord = ['<svg viewBox="0 0 420 300">' +
   BOX(282, 116, 128, 48, '#FFFFFF') + T(346, 145, 'THREAD · ENQUIRIES', {a:'middle', z:10, ls:0.5}) +
   BOX(282, 206, 128, 48, '#FFFFFF') + T(346, 235, 'THREAD · EMAIL', {a:'middle', z:10, ls:0.5}) +
   T(20, 284, 'OVERVIEW: WHAT NEEDS YOU', {c:'#FF6F5E', ls:2}) + '</svg>',
-  'Fig. 03 / how a project works<br>One message in, several threads out'];
+  'Fig. 01 / how a project works<br>One message in, several threads out'];
 const S = [
-{sec:"", cover:true, ill:["../assets/illustrations/duet-and-projects.jpg","A cartoon business owner in a coral cap shows two colleagues a pinboard where one coral note joins three plain ones, a phone with one message leaning on a coffee cup, a magpie watching from the window."], h:"Claude Duet and the <em>new Projects</em>.", pts:[], sub:"Walkthrough · A tour of both", note:"Claude can now come to you, and run several jobs at once. Every prompt is in this link, ready to copy."},
+{sec:"", cover:true, ill:["../assets/illustrations/duet-and-projects.jpg","A cartoon business owner in a coral cap shows two colleagues a pinboard where one coral note joins three plain ones, a phone with one message leaning on a coffee cup, a magpie watching from the window."], h:"Claude Duet and the <em>new Projects</em>.", pts:[], sub:"Walkthrough · A tour of both", note:"Claude can now run several jobs at once, and come to you. Every prompt is in this link, ready to copy."},
 
 {sec:"Start here", ic:["Chat bubble","What changed for you"], h:"Claude stops <em>waiting for you</em>", split:[
- ["Until now","You open a chat. You ask. You wait.","Nothing moves until you remember it.","You run every chat yourself, one at a time.","Your morning starts with an inbox crawl."],
- ["Now","Claude messages you. Several jobs run at once.","A short brief each morning, with drafts ready.","One message starts several jobs, side by side.","You read, you decide, you get on with your day."]],
+ ["Until now","You open a chat. You ask. You wait.","You run every chat yourself, one at a time.","Nothing moves until you remember it.","Your morning starts with an inbox crawl."],
+ ["Now","Several jobs run at once. Claude messages you.","One message starts several jobs, side by side.","A short brief each morning, with drafts ready.","You read, you decide, you get on with your day."]],
  note:"Two changes make that possible. This walkthrough is a tour of both."},
 
 {sec:"Start here", ic:["Clock","Two tours, six prompts"], h:"Two new ways it <em>works without you</em>", rowhead:["","What it is","Good to know"], rows:[
- ["Claude Duet","The app that messages you first: a morning brief and a task list","A separate app, on the Claude account you already have"],
  ["The new Projects","One conversation that splits your work into separate jobs and runs them side by side","Inside the Claude you already use"],
+ ["Claude Duet","The app that messages you first: a morning brief and a task list","A separate app, on the Claude account you already have"],
  ["What they share","Your Claude account, and the apps you have connected to it","Duet can start and message your new projects"]]},
-
-{sec:"Claude Duet", ic:["Chat bubble","A separate app, same account"], h:"Duet <em>messages you first</em>", fig:"duet", pts:[
- "The Claude app waits for you. Duet comes to you.",
- "It sends a short brief each morning, and works through tasks while you are away.",
- "Same account, so it starts with what Claude already knows."]},
-
-{sec:"Claude Duet", ic:["Clock","Every few hours"], h:"Duet reads. <em>You decide.</em>", fig:"loop", pts:[
- "It checks your connected apps every few hours.",
- "Jobs go on a task list you both see.",
- "It asks before anything important, like sending an email or paying for something."]},
-
-{sec:"Claude Duet", ic:["Envelope","One short message a day"], h:"What a <em>morning brief</em> looks like", fig:"brief", pts:[
- "Priorities, quick decisions and meeting prep.",
- "It can start first steps, such as drafting replies.",
- "You tell it once what to lead with, then correct it for a few mornings."]},
-
-{sec:"Claude Duet", ic:["Globe","Before you open it"], h:"Australia is in. <em>Windows uses the browser.</em>", rowhead:["","The answer","Good to know"], rows:[
- ["Your country","Live in 153 countries, Australia included","Not yet in the UK, the EEA or Switzerland"],
- ["Your devices","iPhone, Android, Mac, or the browser","No Windows app yet. Use claude.ai/duet"],
- ["Your account","The same Claude account you use every day","Its background checks count toward your weekly limit"]]},
-
-{sec:"Duet · the tour", ic:["Spanner","On screen: the Duet app"], h:"Five places to look <em>in Duet</em>", rowhead:["Where","What you see","What to look for"], rows:[
- ["The main thread","One ongoing conversation","You talk to Duet here"],
- ["Tasks","Active, saved and finished tasks","The ones that need you are highlighted"],
- ["Channels","A separate conversation for each topic","They all share one memory"],
- ["Settings · Rules","What it may do without asking","Start tight, loosen later"],
- ["Settings · Pause","Pause all scheduled tasks","The off switch for a busy week or a holiday"]]},
-
-{sec:"Duet · the tour", ic:["Chat bubble","Send this first"], h:"Ask what it <em>already knows</em>", pts:[
- "What Claude knows about you, and the apps you have connected, carry over. See what it is working from."],
- look:["The <b>apps</b> it can reach. Is one missing?","What it <b>knows about you</b>. Correct anything wrong.","Three jobs it offers. Would you <b>hand them over</b>?"],
- prompt:P_KNOW, where:"Duet, in the main thread", after:[
- "Read the answer. Correct anything wrong.",
- "Then ask Duet to connect your email, and your calendar."]},
-
-{sec:"Duet · the tour", ic:["Tick","Start tight"], h:"Set the rules <em>before it acts</em>", pts:[
- "Rules decide how often it interrupts you. Start tight: it may read and draft, and it asks before anything else."],
- look:["Your rules show under <b>Settings, Rules</b>.","It still checks before <b>payments and deletions</b>.","Loosen a rule after it has done that job well <b>a few times</b>."],
- prompt:P_RULES, where:"Duet, once email and calendar are connected", after:[
- "Change the rules to fit how you work.",
- "Send it, then check Settings, Rules."]},
-
-{sec:"Duet · the tour", ic:["Envelope","Tell it once"], h:"Tell it what <em>matters in your week</em>", pts:[
- "Out of the box the brief guesses what matters. Tell it once."],
- look:["Does the next brief <b>lead with your three</b>?","Can you read it in <b>a minute</b>?","Tell it what to <b>cut</b>. That is how it learns your business."],
- prompt:P_BRIEF, where:"Duet", after:[
- "Swap in what matters to you.",
- "Read the next brief and correct it."]},
-
-{sec:"Duet · the tour", ic:["Tick","Drafts only"], h:"Hand it one <em>safe task</em>", pts:[
- "A small job with a clear finish. Nothing leaves your account without you."],
- look:["The task shows in the <b>Tasks tab</b>.","Replies are saved as <b>drafts</b>. Nothing is sent.","It tells you when they are <b>ready to review</b>."],
- prompt:P_TASK, where:"Duet, with your email connected", after:[
- "Open the Tasks tab and find the task.",
- "Review the drafts when it says they are ready."]},
-
-{sec:"Claude Duet", ic:["Tick","For and against"], h:"Where Duet <em>earns its place</em>", split:[
- ["For","A brief, not an inbox crawl.","It catches enquiries and follow-ups you would miss.","Drafts are ready before you sit down.","It asks before anything that matters, and you set the rules."],
- ["Against","Read before you approve.","It can misread a thread or misjudge what is urgent.","It checks every few hours, so it is not a live alarm.","Background checks count toward your weekly limit. No phone calls or texts."]],
- note:"Know where the pause switch is before you need it: Settings, Pause all scheduled tasks."},
 
 {sec:"The new Projects", ic:["Building","Beta · every paid plan"], h:"Projects now <em>do the work</em>", fig:"np", pts:[
  "A classic project was a folder. You ran every chat yourself.",
@@ -631,6 +571,66 @@ const S = [
  ["Against","It uses your plan faster.","Every thread is a full Claude session. On Pro you reach your limit sooner.","One person only. A new project can’t be shared.","Still in beta, and rolling out in stages."]],
  note:"A thread that stops at the limit carries on by itself when the limit resets. Project settings, Usage shows which threads used the most."},
 
+{sec:"Claude Duet", ic:["Chat bubble","A separate app, same account"], h:"Duet <em>messages you first</em>", fig:"duet", pts:[
+ "The Claude app waits for you. Duet comes to you.",
+ "It sends a short brief each morning, and works through tasks while you are away.",
+ "Same account, so it starts with what Claude already knows."]},
+
+{sec:"Claude Duet", ic:["Clock","Every few hours"], h:"Duet reads. <em>You decide.</em>", fig:"loop", pts:[
+ "It checks your connected apps every few hours.",
+ "Jobs go on a task list you both see.",
+ "It asks before anything important, like sending an email or paying for something."]},
+
+{sec:"Claude Duet", ic:["Envelope","One short message a day"], h:"What a <em>morning brief</em> looks like", fig:"brief", pts:[
+ "Priorities, quick decisions and meeting prep.",
+ "It can start first steps, such as drafting replies.",
+ "You tell it once what to lead with, then correct it for a few mornings."]},
+
+{sec:"Claude Duet", ic:["Globe","Before you open it"], h:"Australia is in. <em>Windows uses the browser.</em>", rowhead:["","The answer","Good to know"], rows:[
+ ["Your country","Live in 153 countries, Australia included","Not yet in the UK, the EEA or Switzerland"],
+ ["Your devices","iPhone, Android, Mac, or the browser","No Windows app yet. Use claude.ai/duet"],
+ ["Your account","The same Claude account you use every day","Its background checks count toward your weekly limit"]]},
+
+{sec:"Duet · the tour", ic:["Spanner","On screen: the Duet app"], h:"Five places to look <em>in Duet</em>", rowhead:["Where","What you see","What to look for"], rows:[
+ ["The main thread","One ongoing conversation","You talk to Duet here"],
+ ["Tasks","Active, saved and finished tasks","The ones that need you are highlighted"],
+ ["Channels","A separate conversation for each topic","They all share one memory"],
+ ["Settings · Rules","What it may do without asking","Start tight, loosen later"],
+ ["Settings · Pause","Pause all scheduled tasks","The off switch for a busy week or a holiday"]]},
+
+{sec:"Duet · the tour", ic:["Chat bubble","Send this first"], h:"Ask what it <em>already knows</em>", pts:[
+ "What Claude knows about you, and the apps you have connected, carry over. See what it is working from."],
+ look:["The <b>apps</b> it can reach. Is one missing?","What it <b>knows about you</b>. Correct anything wrong.","Three jobs it offers. Would you <b>hand them over</b>?"],
+ prompt:P_KNOW, where:"Duet, in the main thread", after:[
+ "Read the answer. Correct anything wrong.",
+ "Then ask Duet to connect your email, and your calendar."]},
+
+{sec:"Duet · the tour", ic:["Tick","Start tight"], h:"Set the rules <em>before it acts</em>", pts:[
+ "Rules decide how often it interrupts you. Start tight: it may read and draft, and it asks before anything else."],
+ look:["Your rules show under <b>Settings, Rules</b>.","It still checks before <b>payments and deletions</b>.","Loosen a rule after it has done that job well <b>a few times</b>."],
+ prompt:P_RULES, where:"Duet, once email and calendar are connected", after:[
+ "Change the rules to fit how you work.",
+ "Send it, then check Settings, Rules."]},
+
+{sec:"Duet · the tour", ic:["Envelope","Tell it once"], h:"Tell it what <em>matters in your week</em>", pts:[
+ "Out of the box the brief guesses what matters. Tell it once."],
+ look:["Does the next brief <b>lead with your three</b>?","Can you read it in <b>a minute</b>?","Tell it what to <b>cut</b>. That is how it learns your business."],
+ prompt:P_BRIEF, where:"Duet", after:[
+ "Swap in what matters to you.",
+ "Read the next brief and correct it."]},
+
+{sec:"Duet · the tour", ic:["Tick","Drafts only"], h:"Hand it one <em>safe task</em>", pts:[
+ "A small job with a clear finish. Nothing leaves your account without you."],
+ look:["The task shows in the <b>Tasks tab</b>.","Replies are saved as <b>drafts</b>. Nothing is sent.","It tells you when they are <b>ready to review</b>."],
+ prompt:P_TASK, where:"Duet, with your email connected", after:[
+ "Open the Tasks tab and find the task.",
+ "Review the drafts when it says they are ready."]},
+
+{sec:"Claude Duet", ic:["Tick","For and against"], h:"Where Duet <em>earns its place</em>", split:[
+ ["For","A brief, not an inbox crawl.","It catches enquiries and follow-ups you would miss.","Drafts are ready before you sit down.","It asks before anything that matters, and you set the rules."],
+ ["Against","Read before you approve.","It can misread a thread or misjudge what is urgent.","It checks every few hours, so it is not a live alarm.","Background checks count toward your weekly limit. No phone calls or texts."]],
+ note:"Know where the pause switch is before you need it: Settings, Pause all scheduled tasks."},
+
 {sec:"Wrap up", ic:["Chat bubble","The question everyone asks"], h:"Chat, project <em>or Duet?</em>", rowhead:["Use","When","For example"], rows:[
  ["A normal chat","A quick question, or one job you finish in one sitting","Tidying up a paragraph"],
  ["A project","One goal that keeps producing jobs, or several jobs at once","A month of marketing. A tender"],
@@ -642,16 +642,16 @@ const S = [
  "Projects: upgrade one project, not all of them.",
  "Duet: tight rules first. Loosen one at a time.",
  "Read before you approve. Duet can misjudge what is urgent. A project has more to check than one chat.",
- "Setting these up yourself? Start with Projects, then add Duet."]},
+ "Set them up in the same order: Projects first, then Duet."]},
 
 {sec:"Wrap up", ic:["Chat bubble","Every prompt has a Copy button"], h:"Six prompts, <em>one link</em>", rowhead:["Prompt","Where it goes","What you get"], rows:[
- ["1 · What do you know","Duet, the main thread","You see what it is working from"],
- ["2 · Standing rules","Duet, with email and calendar connected","It drafts freely and never sends without you"],
- ["3 · Morning brief","Duet","A brief that leads with what matters to you"],
- ["4 · A first safe task","Duet, with email connected","Unanswered enquiries, drafted and waiting"],
- ["5 · A first batch","The project chat","Three jobs moving at once"],
- ["6 · House rules","The project chat","A project that runs on your terms"]],
- note:"The step by step guides: <a href=\"../duet/\">Claude Duet</a> and <a href=\"../new-projects/\">The new Projects</a>. More prompts on the <a href=\"../prompts/\">Prompt Shelf</a>."}
+ ["1 · A first batch","The project chat","Three jobs moving at once"],
+ ["2 · House rules","The project chat","A project that runs on your terms"],
+ ["3 · What do you know","Duet, the main thread","You see what it is working from"],
+ ["4 · Standing rules","Duet, with email and calendar connected","It drafts freely and never sends without you"],
+ ["5 · Morning brief","Duet","A brief that leads with what matters to you"],
+ ["6 · A first safe task","Duet, with email connected","Unanswered enquiries, drafted and waiting"]],
+ note:"The step by step guides: <a href=\"../new-projects/\">The new Projects</a> and <a href=\"../duet/\">Claude Duet</a>. More prompts on the <a href=\"../prompts/\">Prompt Shelf</a>."}
 ];
 const deck = document.getElementById('deck');
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
