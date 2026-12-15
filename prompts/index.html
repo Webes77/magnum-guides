@@ -1577,6 +1577,44 @@ prompt:`Chase my overdue invoices. Draft the reminders, don't send them.`},
 {kind:'prompt', id:'smb-proposal-from-call', works:'claude:Small Business plugin', sec:'Reference · Small business plugin', title:"Turn a call into a proposal", where:"A new chat with the transcript, voice note text or job photos attached, once the Small Business plugin is installed", type:'writing', when:'start', hook:"From the conversation to a priced quote you check and send.", added:'2026-11-21',
 prompt:`Build a proposal from this call transcript.`},
 
+/* ---------- The new Projects and Claude Duet ----------
+   Six prompts from new-projects/ and duet/, 15 Dec, byte-identical to the
+   two guides. Change a prompt on its guide and here together. asWritten
+   keeps the one-line-per-item layout. */
+{kind:'prompt', id:'projects-first-batch', works:'claude:new Projects', sec:'Reference · New Projects', title:"Hand a new project three jobs at once", where:"The project chat in a new-style project, once your instructions and files are in", type:'does', when:'weekly', hook:"One message in, three threads working, nothing sent without you.", added:'2026-12-15', asWritten:true,
+prompt:`I've got three jobs for this week. Please start a separate thread for each:
+
+1. Write five social media posts about what we have on this month. Use our tone from the project instructions.
+2. Write a reply template for new enquiries that asks what they need, when they need it and their budget.
+3. Draft a short email to our customers with this month's news.
+
+Don't send or post anything. Put each result in a file I can review.`},
+{kind:'prompt', id:'projects-house-rules', works:'claude:new Projects', sec:'Reference · New Projects', title:"Set the rules for how a project runs", where:"The project chat in a new-style project, once, before you rely on it", type:'rules', when:'setup', hook:"Fewer threads, fewer interruptions, and nothing sent without your say.", added:'2026-12-15', asWritten:true,
+prompt:`Some rules for how you run this project. Please remember them:
+
+- Propose threads and wait for my go-ahead before starting them.
+- Run no more than two threads at a time.
+- Answer quick questions here instead of starting a thread.
+- Only post when something is finished or needs a decision from me.
+- Never send, post or book anything without asking me first.`},
+{kind:'prompt', id:'duet-what-you-know', works:'claude:Claude Duet', sec:'Reference · Claude Duet', title:"Ask Duet what it already knows about you", where:"Claude Duet, first thing after you sign in", when:'setup', hook:"See what it can reach before you hand it anything real.", added:'2026-12-15', asWritten:true,
+prompt:`What do you already know about me and my business? List the apps you can reach and the skills you can use. Then tell me three things you could take off my plate this week.`},
+{kind:'prompt', id:'duet-standing-rules', works:'claude:Claude Duet', sec:'Reference · Claude Duet', title:"Give Duet its standing rules", where:"Claude Duet, once your email and calendar are connected", type:'rules', when:'setup', hook:"It drafts without asking and never sends without you.", added:'2026-12-15', asWritten:true,
+prompt:`Here are my standing rules:
+
+- You can read my email and calendar and save drafts without asking.
+- Never send an email, accept a booking or a meeting, change a calendar event or pay for anything without asking me first.
+- When you ask me to decide something, give me your recommendation with it.`},
+{kind:'prompt', id:'duet-morning-brief', works:'claude:Claude Duet', sec:'Reference · Claude Duet', title:"Shape your morning brief", where:"Claude Duet, after your first morning brief arrives", type:'scheduled', when:'setup', hook:"A brief that leads with what matters in your week.", added:'2026-12-15', asWritten:true,
+prompt:`In my morning brief, lead with:
+1. New customer enquiries, and any that haven't had a reply in two days.
+2. Anything about this week's jobs and appointments: changes, cancellations, questions.
+3. Messages from customers or staff that need a personal answer.
+
+Leave out newsletters and receipts. Keep it short enough to read in a minute.`},
+{kind:'prompt', id:'duet-first-task', works:'claude:Claude Duet', sec:'Reference · Claude Duet', title:"Hand Duet a first safe task", where:"Claude Duet, with your email connected and your rules set", type:'does', when:'setup', hook:"Every unanswered enquiry found and a reply drafted. Nothing sent.", added:'2026-12-15', asWritten:true,
+prompt:`Find every customer enquiry from the last two weeks that hasn't had a reply. Draft a reply to each one in our usual tone. Save them as drafts. Don't send anything, and tell me when they're ready to review.`},
+
 /* ---------- Build your agent workforce ----------
    The nineteen prompts from agent-workforce/, 29 Sep, byte-identical to the
    guide. Titles carry the stage number and say what the card does, because a
@@ -4200,8 +4238,8 @@ checkMore();
   const ORDER={
     start:['talk-it-out','fix-the-yes-man','six-lines','paste-in-a-box','state-of-play','chat-rescue','find-three-jobs','overdue-invoice','difficult-email','hard-conversation','write-the-quote','meeting-to-follow-up','spread-the-options','week-of-posts','photo-every-platform','reply-in-public','write-the-sop','build-a-tracker','funding-finder','four-block-image','image-prompt'],
     'before-acting':['redline-your-plan','cut-to-twenty','rebuild-a-weak-prompt','check-its-own-work','redline-the-answer','blind-second-opinion','straight-answer','read-your-account','read-before-signing','question-the-bill','check-the-spreadsheet','check-dates-numbers','client-profile','write-the-offer','bot-test-run'],
-    setup:['set-up-in-order','account-instructions','voice-guide','project-instructions','file-plan','build-the-reference-file','expert-knowledge-file','brand-file','audit-project-instructions','memory-audit','cowork-instructions','approve-before-sending','unattended-rules','build-the-brief','first-skill','writing-style-skill','clear-the-desktop','sort-by-contents','part-time-cfo','make-the-decision','handle-the-objection','tighten-the-writing','industry-research','roast-the-feed','build-voice-file','design-the-bot'],
-    weekly:['monday-brief','scheduled-review','scheduled-job','coach-my-calls','week-to-timesheet','week-in-the-queue','social-autopilot','friday-enquiries-bot'],
+    setup:['set-up-in-order','account-instructions','voice-guide','project-instructions','file-plan','build-the-reference-file','expert-knowledge-file','brand-file','audit-project-instructions','memory-audit','cowork-instructions','approve-before-sending','unattended-rules','projects-house-rules','duet-what-you-know','duet-standing-rules','duet-morning-brief','duet-first-task','build-the-brief','first-skill','writing-style-skill','clear-the-desktop','sort-by-contents','part-time-cfo','make-the-decision','handle-the-objection','tighten-the-writing','industry-research','roast-the-feed','build-voice-file','design-the-bot'],
+    weekly:['monday-brief','scheduled-review','scheduled-job','projects-first-batch','coach-my-calls','week-to-timesheet','week-in-the-queue','social-autopilot','friday-enquiries-bot'],
     monthly:['monthly-review','business-folder-audit','find-the-leaks','warm-contacts','folder-to-spreadsheet','voice-tune','ai-search-check']};
   const ordered=(k,cards)=>{const o=ORDER[k]||[],at=c=>{const i=o.indexOf(c.id);return i<0?o.length+S.indexOf(c):i;};return cards.slice().sort((a,b)=>at(a)-at(b));};
   list.innerHTML=`<p class="chow">Pick a shelf, then tap the job you need.<span>${BUB} A prompt to copy</span><span>${TICK} Steps to follow</span></p>`+present.when.map(k=>group(k,label(WHENS,k),WHEN_NOTES[k]||'',ordered(k,S.filter(c=>!c.station&&whenOf(c)===k)))).join('')+

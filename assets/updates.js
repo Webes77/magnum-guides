@@ -13,6 +13,15 @@
 window.MAGNUM_UPDATES = [
   {
     date: '2026-12-15',
+    kind: 'New prompts',
+    title: 'Six prompts for Claude Duet and the new Projects',
+    url: 'prompts/#duet-standing-rules',
+    img: 'assets/illustrations/shelf-setup.jpg',
+    what: 'The six prompts from the Duet and new Projects guides are now on the Prompt Shelf: standing rules, the morning brief, a first safe task, and two for running a project with threads.',
+    why: 'Copy one, change two or three words, and the assistant knows what it may do without asking and what always waits for you.'
+  },
+  {
+    date: '2026-12-15',
     kind: 'New guide',
     title: 'Claude Duet: the app that messages you first',
     url: 'duet/',
