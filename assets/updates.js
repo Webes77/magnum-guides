@@ -12,6 +12,24 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-12-15',
+    kind: 'New guide',
+    title: 'Claude Duet: the app that messages you first',
+    url: 'duet/',
+    img: 'assets/illustrations/duet.jpg',
+    what: 'A new guide to Claude Duet, the app that checks your email and calendar, sends you a short brief each morning and works through tasks while you are away. Seven stages to set it up, with four prompts to copy.',
+    why: 'Enquiries and follow-ups get caught before they go cold, and the drafts are waiting when you sit down. It asks before it sends, books or pays for anything, and you set the rules.'
+  },
+  {
+    date: '2026-12-15',
+    kind: 'Updated',
+    title: 'The new Projects: now on every paid plan',
+    url: 'new-projects/',
+    img: 'assets/illustrations/new-projects.jpg',
+    what: 'The new Projects is now on Pro, Max, Ultra, Team and Enterprise, inside the Claude you already use. The guide has been rewritten around upgrading a project you already have, in eight stages.',
+    why: 'Hand a project several jobs in one message and come back to drafts. Your old project is archived, not deleted, so you can try the new version without losing anything.'
+  },
+  {
     date: '2026-12-13',
     kind: 'New prompts',
     title: 'Turn a whiteboard photo into a flowchart',

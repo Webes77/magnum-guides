@@ -20,19 +20,16 @@ Change this file first, then push the prompt to the live routine with
 `update_trigger`, then read it back with `list_triggers` and confirm the
 changed line is there. If the two differ, the routine is what actually ran.
 
-**It cannot work yet.** The trigger was created from a session holding no
-connector grants, so it stored none, and its sources list is empty. Two
-things only James can do, both in the Routines UI, the same pair the
-Sunday Brief needed:
+It has its repository, Google Drive and Microsoft 365 attached, and ran on
+1 Oct, 1 Nov and 1 Dec 2026.
 
-1. Add `webes77/magnum-guides` to the routine's sources, or it cannot read
-   the register or open a branch.
-2. Attach Gmail, or it cannot send the report. Gmail rather than Outlook:
-   the Microsoft 365 connector returned 403 on Mail.Send in a routine
-   session on 6 Sep and the Gmail fallback got through.
-
-Until both are done the 1 Oct run will find nothing to work on. The prompt
-already tells it to say so in the session output rather than fail quietly.
+Since 15 Dec 2026, at James's word, a run works the register in a fixed
+order instead of choosing rows by topic: rows the Sunday Brief flagged
+first, then rows for beta pages, then rows changed since the last run,
+then the rest by oldest check date. The 1 Dec run searched 33 of about
+200 rows and passed over the New Projects rows a day after Anthropic
+changed the plans, while a flagged row saying so sat in the register
+from 6 Dec with nothing due to act on it.
 
 ---
 
@@ -47,7 +44,31 @@ audit anything that is not on that list. The register deliberately leaves
 out teaching and method. Those can date too, but whether a technique
 still earns its place is James's judgement, not a fact for you to check.
 
-For each row, in register order:
+You will not reach every row in one run. The register is past 200 rows,
+so the order you work in decides what gets checked. Work in this order
+and do not skip ahead:
+
+A. Flagged rows. Between your runs the Sunday Brief adds rows when a
+   newsletter reports that something changed. They say "Unsettled" or
+   "Recorded without being taught", or carry a grade of C or D beside a
+   note that a page says otherwise. Do every one of them, every run. For
+   each, open the page the row names, then search the site for any other
+   page that teaches the same product, and settle whether the live page
+   is still right. A flagged row that contradicts a live page is the
+   most urgent thing in the register: a client is reading something a
+   newsletter has already said is out of date.
+B. Rows for any page that calls itself a beta, a preview or a research
+   preview, or carries a dated notice saying something is changing.
+   Those products move inside a month.
+C. Rows added or edited since the date of the last entry in
+   notes/fact-check-log.md.
+D. Everything else, oldest Last checked date first, as far as the run
+   reaches, so no row is passed over two runs in a row.
+
+Finish A, B and C before you start D. In the log, say which rows A, B
+and C covered and how far through D you got.
+
+For each row:
 
 1. Search for the vendor's own page first. support.claude.com,
    privacy.claude.com, docs.anthropic.com, help.openai.com and the rest
@@ -68,6 +89,18 @@ Then write the corrections. For every MOVED or FALSE row, open the file
 the register names, find the exact line, and write the smallest edit that
 makes it true. Keep the voice of the surrounding text. Do not rewrite a
 slide because you would have written it differently.
+
+Sometimes a product has changed shape, not a label, and a page needs more
+than a line or two to be true again. Fix the lines that are now false so
+nothing wrong stays live, and put one item under MAKE A DECISION ON EACH
+ITEM BELOW saying the page needs a rebuild and why. Do not rebuild a page
+yourself.
+
+A flagged row about a product no page teaches stays a record. Give it a
+new Last checked date and the best grade you found. Do not write a page
+for it. If the vendor's own page now confirms it and clients are likely
+to ask, it can take one of the three lines under NEW THINGS WORTH
+KNOWING.
 
 Rules that are not yours to break:
 - No em dashes anywhere. A comma, a full stop, or a middot.
@@ -125,11 +158,12 @@ Output, in this order:
    written, each followed by its one line before any content.
 
    MAKE A DECISION ON EACH ITEM BELOW
-   Only when something was held back: a price, a prompt, or a failed
-   check. It goes first. Under it: "I did not publish these. Say yes or
-   no to each." Numbered, each ending with the exact words to paste into
-   a Claude Code chat on magnum-guides, because replying to this email
-   does nothing. When nothing was held back, leave this block out.
+   Only when something was held back: a price, a prompt, a failed
+   check, or a page that needs a rebuild. It goes first. Under it: "I
+   did not publish these. Say yes or no to each." Numbered, each ending
+   with the exact words to paste into a Claude Code chat on
+   magnum-guides, because replying to this email does nothing. When
+   nothing was held back, leave this block out.
 
    CHECK WHAT I FIXED ON THE SITE
    Under it: "Something you teach clients had gone out of date. These

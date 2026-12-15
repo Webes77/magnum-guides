@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logos/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+<title>Claude Duet: The App That Messages You First · Magnum AI</title>
+<meta name="description" content="Claude Duet checks your email and calendar, sends you a short brief each morning and works through tasks while you are away. What it is, how it differs from the Claude app, and seven stages to set it up safely.">
+<meta name="author" content="Magnum AI">
+<link rel="canonical" href="https://webes77.github.io/magnum-guides/duet/">
+
+<!-- Social preview. What clients see when this link is shared. -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Magnum AI">
+<meta property="og:title" content="Claude Duet: The App That Messages You First">
+<meta property="og:description" content="A short brief each morning, drafts ready before you sit down, and it asks before anything that matters. Seven stages to set it up.">
+<meta property="og:url" content="https://webes77.github.io/magnum-guides/duet/">
+<meta property="og:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/duet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude Duet: The App That Messages You First, a Magnum AI guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Duet: The App That Messages You First">
+<meta name="twitter:description" content="A short brief each morning, drafts ready before you sit down, and it asks before anything that matters. Seven stages to set it up.">
+<meta name="twitter:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/duet.jpg">
+<meta name="theme-color" content="#1F2A37">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prompt.css">
+<style>
+  .sub{font-size:19px;max-width:62ch;margin:0 0 14px;color:var(--on-navy-mute);}
+  .meta{font-family:var(--sans);font-size:14px;color:var(--on-navy-mute);margin:0;}
+  /* A link in body copy. Without this it renders in the browser's default blue. */
+  .wrap p a,.wrap li a,.sources a{color:var(--coral-text);}
+  section:hover > .label::before,section:focus-within > .label::before{color:var(--rust)}
+  @media(max-width:820px){
+    .label{font-size:27px;gap:0 14px;padding-top:13px;margin-bottom:14px}
+    .label::before{font-size:38px}
+  }
+  .ui{font-weight:600;color:var(--ink)}
+  .sayit{color:var(--ink);font-family:var(--mono);font-size:14px;background:var(--tint);padding:1px 5px}
+
+  /* The short version. The whole page on one screen, for a reader being
+     talked through it in a session. Same component as the other guides. */
+  .short{background:var(--navy);color:var(--on-navy);border:2px solid var(--ink);
+    padding:26px 26px 28px;margin:0 0 44px;}
+  .short h2{color:var(--on-navy);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px;}
+  .short .short-sub{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-bright);margin:0 0 20px;}
+  .short-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;}
+  .short h3{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--on-navy-mute);margin:0 0 12px;}
+  .short ol{margin:0;padding:0;list-style:none;counter-reset:q;}
+  .short ol li{counter-increment:q;position:relative;padding:0 0 0 30px;margin-bottom:9px;
+    font-size:15.5px;line-height:1.45;color:var(--on-navy);}
+  .short ol li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--coral-bright);}
+  .short ol li:last-child{margin-bottom:0;}
+  .short ol li.ticked a{text-decoration:line-through;text-decoration-color:var(--coral-bright);}
+  .wrap .short a{color:var(--on-navy);text-decoration-color:var(--coral-bright);}
+  .wrap .short a:hover,.wrap .short a:focus-visible{color:var(--coral-bright);outline:none;}
+  .short .tail{margin:20px 0 0;font-size:14.5px;color:var(--on-navy-mute);max-width:60ch;}
+  .short .tail b{color:var(--on-navy);}
+  @media(max-width:700px){.short-grid{grid-template-columns:1fr;gap:22px}
+    .short{padding:20px 18px 22px}}
+
+  /* A dated notice. Paper card, coral top rule. */
+  .notice{background:var(--paper-2);border:2px solid var(--ink);border-top:6px solid var(--rust);
+    padding:22px 24px 24px;margin:0 0 44px;}
+  .notice .when{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-text);margin:0 0 10px;max-width:none}
+  .notice h2{font-size:clamp(20px,2.8vw,26px);margin:0 0 12px;}
+  .notice p{font-size:15.5px;color:var(--char);margin:0 0 10px;max-width:66ch;}
+  .notice p:last-child{margin-bottom:0;}
+
+  .only{margin:0 0 20px;padding:0;list-style:none;max-width:64ch}
+  .only li{padding:10px 0 10px 24px;position:relative;border-bottom:1px solid rgba(30,27,23,.12)}
+  .only li::before{content:"\2713";position:absolute;left:0;top:10px;font-family:var(--mono);font-size:13px;color:var(--olive)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .card .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--coral-text);margin:0 0 8px;}
+  td b{color:var(--ink);}
+  table td:first-child{font-weight:600}
+
+  /* A stage: its number, what to do, why, the prompt, then Done when. */
+  .stage{border-top:2px solid var(--ink);padding-top:20px;margin-top:40px;scroll-margin-top:24px;}
+  .stage-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;}
+  .stage-head .snum{font-family:var(--display);font-weight:700;font-size:46px;line-height:.9;color:var(--rust);flex:none;}
+  .stage-head h3{font-size:24px;font-weight:700;line-height:1.08;margin:0;}
+  .steps3{counter-reset:s;list-style:none;margin:0 0 16px;padding:0;max-width:720px}
+  .steps3>li{counter-increment:s;position:relative;padding:0 0 10px 44px;margin:0 0 10px;
+    border-bottom:1px solid rgba(30,27,23,.14);font-size:16px;color:var(--char);}
+  .steps3>li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .steps3>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--coral-text);}
+  .note{font-size:15px;color:var(--char);margin:0 0 12px;max-width:64ch;
+    border-left:3px solid var(--olive);padding-left:14px;}
+  .note b{color:var(--ink);}
+  .promptlabel{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-text);margin:18px 0 0;max-width:none}
+  .stage .prompt{max-width:720px;margin-top:10px}
+
+  /* Done when. A tick box, remembered on this device only. */
+  .donewhen{display:flex;gap:14px;align-items:flex-start;margin:20px 0 0;padding:16px 18px;
+    background:var(--paper-2);border:2px solid var(--ink);border-left:8px solid var(--rust);
+    cursor:pointer;max-width:720px;}
+  .donewhen input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:24px;height:24px;
+    margin:1px 0 0;border:2px solid var(--ink);background:var(--paper-2);cursor:pointer;
+    display:grid;place-content:center;}
+  .donewhen input::after{content:"";width:12px;height:6px;border-left:3px solid var(--ink);
+    border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px);opacity:0;}
+  .donewhen input:checked{background:var(--coral-bright);}
+  .donewhen input:checked::after{opacity:1;}
+  .donewhen input:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px;}
+  .donewhen span{font-size:15.5px;color:var(--char);}
+  .donewhen b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.16em;color:var(--coral-text);margin-bottom:3px;}
+
+  /* A comparison table that turns into one block per row on a phone,
+     so nothing scrolls sideways. */
+  @media(max-width:600px){
+    .stack{min-width:0}
+    .stack thead{display:none}
+    .stack tr{display:block;padding:12px 0;border-bottom:1px solid rgba(30,27,23,.16)}
+    .stack tbody tr:last-child{border-bottom:none}
+    .stack td{display:block;border:0;padding:3px 16px;font-size:15px}
+    .stack td:first-child{font-family:var(--display);font-size:19px;text-transform:uppercase;color:var(--ink);padding-bottom:6px}
+    .stack td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:11px;
+      letter-spacing:.14em;text-transform:uppercase;color:var(--coral-text);font-weight:500;margin-top:6px}
+  }
+  .next{border:2px solid var(--ink);background:var(--tint);padding:16px 18px;max-width:720px;margin:28px 0 0}
+  .next p{margin:0;font-size:15.5px;color:var(--ink);max-width:none}
+  .wrap .next a{color:var(--ink);text-decoration-color:var(--rust);font-weight:600}
+  @media print{
+    html,body{background:#fff !important}
+    .masthead,footer,.short,.plate{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.prompt,.stage,.block{break-inside:avoid}
+    .copy{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/topbar.css">
+</head>
+<body>
+<header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
+<header class="masthead"><div class="wrap">
+    <h1>Claude Duet: the app that <em>messages you first</em></h1>
+    <p class="sub">Duet is a separate app on your Claude account. Instead of waiting for you to open a chat, it checks your connected apps every few hours, sends you a brief each morning, and works through tasks while you are away.</p>
+    <p class="meta">Checked 15 Dec 2026</p>
+  </div></header>
+  <div class="wrap">
+
+  <figure class="ill">
+    <img src="../assets/illustrations/duet.jpg" alt="A cartoon workbench at the start of the day: a phone propped against a takeaway coffee shows one coral message, and a magpie on the bench is reading it." width="1200" height="670" decoding="async">
+    <figcaption>Illustration: Magnum AI</figcaption>
+  </figure>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <p class="short-sub">Seven stages, top to bottom</p>
+    <div class="icorow on-navy"><svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg><span>A brief every morning</span></div>
+    <div class="short-grid">
+      <div>
+        <h3>The plan</h3>
+        <ol id="plan">
+          <li data-stage="1"><a href="#d1">Get the app and sign in</a></li>
+          <li data-stage="2"><a href="#d2">Check what came across</a></li>
+          <li data-stage="3"><a href="#d3">Connect email and calendar</a></li>
+          <li data-stage="4"><a href="#d4">Set your first rules</a></li>
+          <li data-stage="5"><a href="#d5">Shape the morning brief</a></li>
+          <li data-stage="6"><a href="#d6">Hand it a first task</a></li>
+          <li data-stage="7"><a href="#d7">Know how to pause it</a></li>
+        </ol>
+      </div>
+      <div>
+        <h3>How to run it safely</h3>
+        <ol>
+          <li>Start with tight rules. Loosen one only after it has done that kind of job well a few times.</li>
+          <li>Connect email and calendar first. Add other apps one at a time, when you have a job for them.</li>
+          <li>Read before you approve. It can misread a thread or misjudge what is urgent.</li>
+          <li>Know where the pause switch is before you need it.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="tail"><b id="progress">0 of 7 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
+    <p class="tail">Learn <a href="../new-projects/">the new Projects</a> first. Duet is easier to trust once you have seen how Claude reports back.</p>
+  </div>
+
+  <!-- ============ 01 WHAT IT IS ============ -->
+  <section id="what">
+    <p class="label" data-n="01">What it is</p>
+    <p class="lead">The Claude app waits for you to open a chat and ask. Duet works the other way round. It messages you.</p>
+    <p>It checks your connected apps every few hours, sends you a brief each morning, and works through tasks while you are away. It asks before anything important, like sending an email or paying for something. It came out of research preview on 10 December 2026 and runs on Claude Opus 5.5 by default.</p>
+    <div class="tablewrap" style="margin-top:24px">
+      <table class="stack">
+        <thead><tr><th></th><th>Claude Duet</th><th>The Claude app</th></tr></thead>
+        <tbody>
+          <tr><td>Who starts</td><td data-l="Duet">Claude messages you</td><td data-l="The Claude app">You open a chat and ask</td></tr>
+          <tr><td>Shape</td><td data-l="Duet">One ongoing thread, plus channels for separate topics</td><td data-l="The Claude app">Separate chats and projects</td></tr>
+          <tr><td>While you are away</td><td data-l="Duet">Keeps working and tells you when work is ready</td><td data-l="The Claude app">Waits for you, unless it is a project thread</td></tr>
+          <tr><td>Best for</td><td data-l="Duet">Keeping the week moving: inbox, calendar, follow-ups</td><td data-l="The Claude app">Focused work on one thing</td></tr>
+          <tr><td>Shared</td><td colspan="2" data-l="Both">The same memory, skills, connectors and artifacts</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 02 WHAT IT DOES ============ -->
+  <section id="does">
+    <p class="label" data-n="02">What it does</p>
+    <div class="cards">
+      <div class="card"><h3>Morning brief</h3><p>A short message each morning: priorities, quick decisions and meeting prep. It can start first steps, such as drafting replies.</p></div>
+      <div class="card"><h3>Tasks tab</h3><p>A shared to-do list of active, saved and finished tasks. Tasks that need you are highlighted.</p></div>
+      <div class="card"><h3>Rules</h3><p>Standing permissions you set once, such as &ldquo;you can save drafts without asking&rdquo;. It still checks before payments and deletions.</p></div>
+      <div class="card"><h3>Channels</h3><p>Separate conversations for separate topics, all sharing the same memory.</p></div>
+      <div class="card"><h3>Its own browser</h3><p>Where no connector exists, it uses a browser on its own cloud computer. You can watch it and take over at any point.</p></div>
+      <div class="card"><h3>Works with projects</h3><p>It can start and message your new projects. It can't message classic projects, which is one more reason to <a href="../new-projects/#p2">upgrade</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 BEFORE YOU START ============ -->
+  <section id="before">
+    <p class="label" data-n="03">Before you start</p>
+    <div class="cards">
+      <div class="card">
+        <p class="tag">Your country</p>
+        <h3>Australia is in</h3>
+        <p>Claude Duet is live in 153 countries, Australia included. It is not yet available in the UK, the EEA or Switzerland.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Your devices</p>
+        <h3>Phone, Mac or browser</h3>
+        <p>Duet has apps for iPhone, Android and Mac, and runs in the browser at claude.ai/duet. There is no Windows app yet, so on Windows use the browser.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Your connectors</p>
+        <h3>Check they are live</h3>
+        <p>Duet uses the connectors already on your Claude account, such as Gmail, Google Calendar or Canva. Check they still show as connected in Settings before you start.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 THE STAGES ============ -->
+  <section id="stages">
+    <p class="label" data-n="04">Set it up, stage by stage</p>
+    <p class="lead">Do these in order. Stages 1 to 4 are one sitting. Stage 5 needs one morning to pass, so you can read a brief and correct it.</p>
+
+    <div class="stage" id="d1">
+      <div class="stage-head"><span class="snum">1</span><h3>Get the app and sign in</h3></div>
+      <ol class="steps3">
+        <li>Download Claude Duet from the App Store or Google Play, or the Mac app from the Claude Duet product page. On Windows, go to claude.ai/duet in your browser.</li>
+        <li>Open it.</li>
+        <li>Sign in with the same Claude account you use every day.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Duet runs on your existing account, so it starts with what Claude already knows. A second account would start from nothing.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>You are signed in and can see the main thread.</span></label>
+    </div>
+
+    <div class="stage" id="d2">
+      <div class="stage-head"><span class="snum">2</span><h3>Check what came across</h3></div>
+      <ol class="steps3">
+        <li>Copy the prompt below.</li>
+        <li>Send it in the main thread.</li>
+        <li>Read the answer and correct anything wrong.</li>
+      </ol>
+      <p class="promptlabel">Prompt · what do you know</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>What do you already know about me and my business? List the apps you can reach and the skills you can use. Then tell me three things you could take off my plate this week.</pre>
+      </div>
+      <p class="note"><b>Why.</b> Memory, skills and connectors carry over from your Claude account. This shows you what it is working from before you hand it anything real.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>You have read its answer and corrected anything wrong.</span></label>
+    </div>
+
+    <div class="stage" id="d3">
+      <div class="stage-head"><span class="snum">3</span><h3>Connect email and calendar</h3></div>
+      <ol class="steps3">
+        <li>Ask Duet to connect your email.</li>
+        <li>Follow the sign-in it shows you.</li>
+        <li>Do the same for your calendar.</li>
+        <li>Stop there. Add other apps later, one at a time, when you have a job for them.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Email and calendar are where the morning brief gets its value. Every extra app is one more place it reads every few hours, which costs usage and attention. You can disconnect any app at any time.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>Email and calendar both show as connected.</span></label>
+    </div>
+
+    <div class="stage" id="d4">
+      <div class="stage-head"><span class="snum">4</span><h3>Set your first rules</h3></div>
+      <ol class="steps3">
+        <li>Copy the prompt below and change it to fit how you work.</li>
+        <li>Send it.</li>
+        <li>Check the rules appear under <span class="ui">Settings</span>, <span class="ui">Rules</span>.</li>
+      </ol>
+      <p class="promptlabel">Prompt · standing rules</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Here are my standing rules:
+
+- You can read my email and calendar and save drafts without asking.
+- Never send an email, accept a booking, change a calendar event or pay for anything without asking me first.
+- When you ask me to decide something, give me your recommendation with it.</pre>
+      </div>
+      <p class="note"><b>Why.</b> Rules decide how often it interrupts you. Start tight. Loosen a rule only after you have seen it handle that kind of job well a few times.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>Your rules show in Settings.</span></label>
+    </div>
+
+    <div class="stage" id="d5">
+      <div class="stage-head"><span class="snum">5</span><h3>Shape the morning brief</h3></div>
+      <ol class="steps3">
+        <li>Copy the prompt below and swap in what matters in your week.</li>
+        <li>Send it.</li>
+        <li>Read tomorrow's brief and tell it what to cut.</li>
+      </ol>
+      <p class="promptlabel">Prompt · morning brief</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>In my morning brief, lead with:
+1. New private booking enquiries and any that haven't had a reply in two days.
+2. Anything about this week's shows: ticket sales, venue messages, changes.
+3. Messages from members that need a personal answer.
+
+Leave out newsletters and receipts. Keep it short enough to read in a minute.</pre>
+      </div>
+      <p class="note"><b>Why.</b> Out of the box the brief guesses what matters. Telling it once, then correcting it after the first few mornings, is how it learns your business.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>You have read one brief and sent one correction.</span></label>
+    </div>
+
+    <div class="stage" id="d6">
+      <div class="stage-head"><span class="snum">6</span><h3>Hand it a first task</h3></div>
+      <ol class="steps3">
+        <li>Copy the prompt below.</li>
+        <li>Send it.</li>
+        <li>Open the <span class="ui">Tasks</span> tab and find the task.</li>
+        <li>Review the drafts when it tells you they are ready.</li>
+      </ol>
+      <p class="promptlabel">Prompt · first task</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Find every private booking enquiry from the last two weeks that hasn't had a reply. Draft a reply to each one in our usual tone. Save them as drafts. Don't send anything, and tell me when they're ready to review.</pre>
+      </div>
+      <p class="note"><b>Why.</b> A contained, low-risk job with a clear finish line. You see how it searches, drafts and reports back, and nothing leaves your account without you.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>You have reviewed the drafts it made.</span></label>
+    </div>
+
+    <div class="stage" id="d7">
+      <div class="stage-head"><span class="snum">7</span><h3>Know how to pause it</h3></div>
+      <ol class="steps3">
+        <li>Open <span class="ui">Settings</span> in Duet.</li>
+        <li>Find <span class="ui">Pause all scheduled tasks</span>. Don't select it now, just know where it is.</li>
+        <li>Find where your connected apps are listed, so you can disconnect one if you need to.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Pausing stops scheduled tasks, check-ins and the morning brief, and keeps your data. It is the off switch for a busy week or a holiday.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>You can find the pause setting without help.</span></label>
+    </div>
+  </section>
+
+  <!-- ============ 05 PROS AND CONS ============ -->
+  <section id="proscons">
+    <p class="label" data-n="05">Where it earns its place</p>
+    <div class="cards">
+      <div class="card yes">
+        <p class="tag">For</p>
+        <ul>
+          <li>Catches enquiries and follow-ups you would miss.</li>
+          <li>A morning brief instead of an inbox crawl.</li>
+          <li>Drafts ready before you sit down.</li>
+          <li>Asks before anything that matters, and you set the rules.</li>
+        </ul>
+      </div>
+      <div class="card stop">
+        <p class="tag">Against</p>
+        <ul>
+          <li>Background checks count toward your weekly limit.</li>
+          <li>Checks every few hours, so it can miss something urgent.</li>
+          <li>Can misread a thread or misjudge urgency. Read before you approve.</li>
+          <li>No phone calls or texts. No Windows app yet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="log">
+    <p class="label">Update log</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>First version.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sources">
+      <p><b>Where this came from.</b> Checked against Anthropic's own pages on 14 and 15 December 2026. Duet is new, so a setting name can change between now and when you read this.</p>
+      <ul>
+        <li>Claude Help Center · <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Get started with Claude Duet</a></li>
+        <li>Anthropic · <a href="https://claude.com/product/claude-duet">Claude Duet product page</a></li>
+        <li>Anthropic, 10 December 2026 · <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Work has a new rhythm with Claude Duet</a></li>
+        <li>Anthropic, 21 October 2026 · <a href="https://claude.com/resources/articles/claude-duet">Introducing Claude Duet</a></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+<footer>
+  <span>Magnum AI · magnumai.com.au</span>
+  <span>Last checked · 15 December 2026</span>
+  <span><a href="../" style="color:inherit">Members area</a></span>
+</footer>
+<script>
+  // Done when boxes. Remembered on this device only, and the page works the
+  // same when storage is blocked.
+  (function () {
+    var KEY = 'magnum-duet-stages';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll('.donewhen input');
+    var out = document.getElementById('progress');
+    function paint() {
+      var n = 0;
+      boxes.forEach(function (b) {
+        var st = b.getAttribute('data-stage');
+        var li = document.querySelector('#plan li[data-stage="' + st + '"]');
+        if (li) { li.classList.toggle('ticked', b.checked); }
+        if (b.checked) { n++; }
+      });
+      out.textContent = n + ' of ' + boxes.length + ' stages ticked.';
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.getAttribute('data-stage')];
+      b.addEventListener('change', function () {
+        saved[b.getAttribute('data-stage')] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/menu.js" defer></script>
+</body>
+</html>
