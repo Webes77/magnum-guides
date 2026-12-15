@@ -58,7 +58,7 @@ The topic is a starting point. Build the best prompt for it to the standards in
 `notes/prompt-review-standards.md`. Use a shelf card when one fits; otherwise
 write the prompt fresh and list it in the email as a card for the shelf.
 
-The rotation stands at: last issue was group A (issue 17, 9 Dec, topic 28). Next is group C, then A, then D. Topics 3 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
+The rotation stands at: last issue was group C (issue 18, 16 Dec, topic 14). Next is group A, then D, then A. Topics 3 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
 
 ## A. Hands on your stuff (it works on your files, spreadsheets, email or calendar)
 
@@ -87,7 +87,7 @@ The rotation stands at: last issue was group A (issue 17, 9 Dec, topic 28). Next
 
 ## C. Think and decide better
 
-14. next. Research anything properly: what's proven, what's just claimed, and where it came from.
+14. done 18. Research anything properly: what's proven, what's just claimed, and where it came from.
 15. done 13. Make any big decision: your options weighed against what matters to you.
 16. next. Learn any skill in seven days, with a plan that tests you.
 17. next. Explain any document you don't understand, plus what to ask next.
