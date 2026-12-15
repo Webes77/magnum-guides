@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en-AU" style="background:#FBFBF9">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F2A37">
+<title>New Projects and Claude Duet · Magnum AI</title>
+<meta name="claude:search" content="A step-by-step training guide to two new Claude features: the new Projects, with threads and a project chat that coordinates them, including how to upgrade a classic project, and Claude Duet, the app that messages you first. Each stage has plain steps, copy-ready prompts and a Done when tick box. White page, navy masthead, coral accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#FBFBF9; --paper-2:#FFFFFF; --navy:#1F2A37; --ink:#1E1B17;
+  --body:#1E1B17; --rust:#EF4029; --coral-text:#C63A2A; --coral-bright:#FF6F5E; --tint:#FBE1D8;
+  --olive:#5B6B7A; --char:#1E1B17; --mute:#45433E;
+  --on-navy:#F4F1EA; --on-navy-mute:#C8CDD3; --hair:#DADAD5;
+  --display:'Oswald','Arial Narrow','Liberation Sans Narrow',sans-serif;
+  --sans:'IBM Plex Sans',Arial,system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#FBFBF9 !important;color:#1E1B17;color-scheme:light}
+html{scroll-padding-top:20px}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;margin:0;font-weight:500;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-transform:uppercase;line-height:1.02;color:var(--ink);margin:0 0 14px}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(28px,4.2vw,40px)}
+h3{font-size:22px;line-height:1.1}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--rust)}
+p{margin:0 0 14px}
+a{color:var(--coral-text);text-underline-offset:3px}
+strong{font-weight:600}
+
+.masthead{background:var(--navy);color:var(--on-navy);border-bottom:4px solid var(--coral-bright);padding:38px 30px 34px}
+.masthead .in{max-width:1040px;margin:0 auto}
+.masthead h1{color:var(--on-navy)}
+.masthead h1 em{color:var(--coral-bright)}
+.masthead .sub{color:var(--on-navy-mute);max-width:720px;margin:0}
+.masthead .label{color:var(--coral-bright)}
+.masthead .label::after{background:var(--on-navy-mute)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:34px 30px 20px}
+section{margin:0 0 56px}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral-text);display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.label::after{content:"";flex:1;height:1px;background:var(--ink)}
+.lede{font-size:18px;max-width:760px}
+.note{color:var(--mute);font-size:14.5px}
+
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0;margin:0 0 40px}
+.jump a{color:var(--coral-text);text-decoration:none}
+.jump a:hover{text-decoration:underline}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--paper-2);border:2px solid var(--ink);padding:22px 26px;font-size:15.5px;color:var(--char)}
+.card h3{margin-bottom:10px}
+.card ol,.card ul{margin:0;padding-left:20px}
+.card li{margin:0 0 6px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 12px}
+.card .row svg{width:42px;height:42px;flex:none}
+.card .row .cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-text)}
+
+.tag{display:inline-block;background:var(--tint);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px}
+
+table{width:100%;border-collapse:collapse;background:var(--paper-2);border:2px solid var(--ink);font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--hair)}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-text);font-weight:500;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600}
+.scroll{overflow-x:auto}
+
+.progress{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:18px 0 0}
+.progress b{color:var(--coral-text);font-weight:500}
+
+.stage{border-top:2px solid var(--ink);padding:26px 0 8px;margin:0 0 10px}
+.stage .num{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--rust);margin:0 0 6px}
+.stage h3{font-size:26px}
+.steps{margin:0 0 16px;padding-left:24px;max-width:780px}
+.steps li{margin:0 0 8px;padding-left:4px}
+.steps li::marker{font-family:var(--mono);font-size:14px;color:var(--coral-text)}
+.why{border-left:0;background:var(--paper-2);border:1px solid var(--hair);padding:12px 16px;font-size:15px;max-width:780px;margin:0 0 14px}
+.why b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-text);font-weight:500;margin-right:8px}
+.flag{background:var(--tint);padding:12px 16px;font-size:15px;max-width:780px;margin:0 0 14px}
+.flag b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-right:8px}
+
+.prompt{max-width:780px;margin:0 0 14px;border:2px solid var(--ink);background:var(--paper-2)}
+.prompt .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--ink);padding:8px 12px}
+.prompt .bar span{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-text)}
+.prompt button{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--coral-bright);color:var(--ink);border:2px solid var(--ink);padding:6px 12px;cursor:pointer;min-height:34px}
+.prompt button:focus-visible,.done input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prompt pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+
+.done{display:flex;align-items:flex-start;gap:12px;max-width:780px;font-size:15.5px;margin:0 0 10px;cursor:pointer}
+.done input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#EF4029;cursor:pointer}
+.done span b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-text);font-weight:500;margin-right:8px}
+
+.plate{background:var(--navy);border:2px solid var(--ink);padding:26px;color:var(--on-navy);margin:22px 0 10px}
+.plate svg{display:block;width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:8px 0 0}
+
+.sources li{margin:0 0 8px;font-size:15px}
+
+footer{background:var(--navy);color:var(--on-navy-mute);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:22px 30px;margin-top:40px}
+footer .in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media(max-width:600px){
+  .wrap{padding:26px 18px 10px}.masthead{padding:30px 18px}
+  table{font-size:14px}
+  .stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .stack td{display:block;border:0;padding:3px 14px}
+  .stack td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-text);font-weight:500}
+}
+@media print{
+  html,body{background:#fff !important}
+  .masthead,.plate,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card,.stage,.prompt{break-inside:avoid}
+  .prompt button,.jump{display:none}
+}
+</style>
+</head>
+<body style="background:#FBFBF9">
+
+<header class="masthead">
+  <div class="in">
+    <div class="label">Magnum AI · Reference · Claude update</div>
+    <h1>New Projects and <em>Claude Duet</em></h1>
+    <p class="sub">Two changes to how Claude works, and how to set each one up on your own account. Last checked 15 December 2026.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="short">
+  <div class="label">The short version</div>
+  <p class="lede">Claude has changed in two ways that matter for a small business. Projects no longer just hold your files: they now take a job, split it into pieces and work through them while you do something else. Claude Duet is a new app that watches your inbox and calendar and messages you first. Learn Projects first. Duet is easier to trust once you have seen how Claude reports back.</p>
+  <div class="grid two">
+    <article class="card">
+      <div class="row">
+        <h3 style="margin:0">Part 1 · <em>Projects</em></h3>
+        <svg aria-label="Chat bubble" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H40 A2 2 0 0 1 42 12 V30 A2 2 0 0 1 40 32 H22 L14 40 V32 H8 A2 2 0 0 1 6 30 V12 A2 2 0 0 1 8 10 Z"/><path d="M14 19 H34 M14 25 H26"/></svg>
+      </div>
+      <ol>
+        <li><a href="#p1">Check you have the new Projects</a></li>
+        <li><a href="#p2">Upgrade one classic project</a></li>
+        <li><a href="#p3">Check what came across</a></li>
+        <li><a href="#p4">Give it a first small job</a></li>
+        <li><a href="#p5">Read the Overview and answer a thread</a></li>
+        <li><a href="#p6">Tell it how you want it to run</a></li>
+        <li><a href="#p7">Bring an old chat in</a></li>
+        <li><a href="#p8">Keep an eye on usage</a></li>
+      </ol>
+    </article>
+    <article class="card">
+      <div class="row">
+        <h3 style="margin:0">Part 2 · <em>Duet</em></h3>
+        <svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg>
+      </div>
+      <ol>
+        <li><a href="#d1">Get the app and sign in</a></li>
+        <li><a href="#d2">Check what came across</a></li>
+        <li><a href="#d3">Connect email and calendar</a></li>
+        <li><a href="#d4">Set your first rules</a></li>
+        <li><a href="#d5">Shape the morning brief</a></li>
+        <li><a href="#d6">Hand it a first task</a></li>
+        <li><a href="#d7">Know how to pause it</a></li>
+      </ol>
+    </article>
+  </div>
+  <p class="progress" id="progress"><b>0</b> of 15 stages ticked</p>
+  <p class="note">Each stage ends in a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay in this browser only.</p>
+</section>
+
+<nav class="jump" aria-label="On this page">
+  <a href="#before">Before you start</a>
+  <a href="#projects">Part 1 · Projects</a>
+  <a href="#duet">Part 2 · Claude Duet</a>
+  <a href="#proscons">Pros and cons</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<section id="before">
+  <div class="label">Before you start</div>
+  <h2>Three things to <em>check</em> first</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Your country</h3>
+      <p>Claude Duet is live in 153 countries, Australia included. It is not yet available in the UK, the EEA or Switzerland.</p>
+    </article>
+    <article class="card">
+      <h3>Your devices</h3>
+      <p>Use a computer for the Projects upgrade, because it can't be started on a phone. Duet has apps for iPhone, Android and Mac, and runs in the browser at claude.ai/duet.</p>
+    </article>
+    <article class="card">
+      <h3>Your connectors</h3>
+      <p>Both features use the connectors already on your Claude account, such as Gmail, Google Calendar or Canva. Check they still show as connected in Settings before you start.</p>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="label">Part 1 · Projects</div>
+  <h2>Projects now do the <em>work</em>, not just hold it</h2>
+  <p class="lede">A classic project was a folder: instructions, files and a list of chats. You still did every chat yourself, one at a time. The new version is one ongoing conversation with Claude. You tell it what needs doing, and it starts a separate thread for each piece of work, runs them side by side, and reports back to you in one place.</p>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Classic <em>project</em></h3>
+      <p>Instructions and files in one place. Each chat starts from those, and you run each chat yourself. Classic projects keep working, and you can still make new ones.</p>
+    </article>
+    <article class="card">
+      <h3>New <em>project</em></h3>
+      <p>One project chat where you hand Claude the work. Claude splits it into threads, each one doing one job, and keeps track of what is finished and what needs you.</p>
+    </article>
+    <article class="card">
+      <h3>What it <em>means</em></h3>
+      <p>You can hand over five jobs in one message, go and do a show, and come back to drafts. The catch: it uses your plan's allowance faster than a single chat.</p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:34px">What <em>changed</em></h3>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Part</th><th>Classic project</th><th>New project</th></tr></thead>
+    <tbody>
+      <tr><td>Where you talk</td><td>A new chat for each task</td><td>One project chat for everything. Claude decides whether to answer there or start a thread</td></tr>
+      <tr><td>Who does the work</td><td>You, one chat at a time</td><td>Threads, several at once, each one a separate Claude working on one job</td></tr>
+      <tr><td>Instructions</td><td>Project instructions</td><td>The same, in Project settings, General. Every new thread starts from them</td></tr>
+      <tr><td>Memory</td><td>Project memory</td><td>Memory files Claude writes as it works. Ask it to remember a decision and later threads start with it</td></tr>
+      <tr><td>Files</td><td>Project knowledge</td><td>The Context tab: files you add, plus every file a thread makes</td></tr>
+      <tr><td>Keeping track</td><td>Scrolling your chat list</td><td>The Overview pane: what is working, what is finished, what is waiting on you</td></tr>
+      <tr><td>Sharing</td><td>Can be shared with a team</td><td>One person only. A new project can't be shared</td></tr>
+      <tr><td>Usage</td><td>One chat at a time</td><td>Several threads at once, so your limit goes faster, especially on Pro</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:34px">The <em>words</em> you will see</h3>
+  <div class="grid">
+    <article class="card"><h3>Project chat</h3><p>The main conversation. Claude reads what you send and decides where it goes. The docs call Claude in this role the Project coordinator.</p></article>
+    <article class="card"><h3>Thread</h3><p>One piece of work with its own Claude. It reports back to the project chat when it finishes or gets stuck. Open it to read the full result.</p></article>
+    <article class="card"><h3>Overview</h3><p>The pane beside the chat. The Threads tab groups work by state. The Context tab holds your files and everything threads made.</p></article>
+  </div>
+
+  <figure class="plate" aria-label="How a new project is organised">
+    <svg viewBox="0 0 900 250" role="img" aria-label="You send work to the project chat, which starts threads, and the Overview shows their state">
+      <g font-family="IBM Plex Mono, Courier New, monospace" font-size="13" letter-spacing="2" fill="#F4F1EA">
+        <rect x="20" y="95" width="130" height="60" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+        <text x="85" y="130" text-anchor="middle">YOU</text>
+        <path d="M150 125 H215" stroke="#5B6B7A" stroke-width="2"/><path d="M207 119 L215 125 L207 131" fill="none" stroke="#5B6B7A" stroke-width="2"/>
+        <rect x="215" y="85" width="190" height="80" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+        <rect x="215" y="85" width="190" height="8" fill="#FF6F5E"/>
+        <text x="310" y="128" text-anchor="middle">PROJECT CHAT</text>
+        <text x="310" y="150" text-anchor="middle" fill="#C8CDD3" font-size="11">CLAUDE ROUTES THE WORK</text>
+        <path d="M405 125 L470 50 M405 125 H470 M405 125 L470 200" stroke="#5B6B7A" stroke-width="2" fill="none"/>
+        <rect x="470" y="28" width="170" height="44" fill="none" stroke="#F4F1EA" stroke-width="2"/><text x="555" y="55" text-anchor="middle">THREAD · CAPTIONS</text>
+        <rect x="470" y="103" width="170" height="44" fill="none" stroke="#F4F1EA" stroke-width="2"/><text x="555" y="130" text-anchor="middle">THREAD · BOOKINGS</text>
+        <rect x="470" y="178" width="170" height="44" fill="none" stroke="#F4F1EA" stroke-width="2"/><text x="555" y="205" text-anchor="middle">THREAD · EMAIL</text>
+        <path d="M640 50 L705 125 M640 125 H705 M640 200 L705 125" stroke="#5B6B7A" stroke-width="2" fill="none"/>
+        <rect x="705" y="85" width="175" height="80" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+        <text x="792" y="120" text-anchor="middle">OVERVIEW</text>
+        <text x="792" y="142" text-anchor="middle" fill="#C8CDD3" font-size="11">WHAT NEEDS YOU</text>
+      </g>
+    </svg>
+  </figure>
+  <figcaption>One message in, several threads out, one place to check.</figcaption>
+</section>
+
+<section id="projects-steps">
+  <div class="label">Part 1 · The stages</div>
+
+  <div class="stage" id="p1">
+    <div class="num">1</div>
+    <h3>Check you have the new <em>Projects</em></h3>
+    <ol class="steps">
+      <li>Open claude.ai on your computer and sign in.</li>
+      <li>Select <strong>Projects</strong> in the left sidebar. If you can't see it, open the <strong>More</strong> menu and select <strong>Projects</strong>.</li>
+      <li>Select <strong>New project</strong>.</li>
+      <li>Look for a switch called <strong>Project coordinator</strong> in the dialog. If it is there, you have the new Projects.</li>
+      <li>Close the dialog without creating anything.</li>
+    </ol>
+    <p class="why"><b>Why</b>Projects is rolling out in stages. If you don't see it, join the waitlist at claude.com/form/projects. On a Team plan, an Owner turns it on in Organization settings, Projects.</p>
+    <label class="done"><input type="checkbox" data-k="p1"><span><b>Done when</b>you can see the Project coordinator switch, or you have joined the waitlist.</span></label>
+  </div>
+
+  <div class="stage" id="p2">
+    <div class="num">2</div>
+    <h3>Upgrade one classic <em>project</em></h3>
+    <ol class="steps">
+      <li>Choose the one classic project you use most. Upgrade that one first, not all of them.</li>
+      <li>Go to <strong>Projects</strong> on your computer and open that project. The upgrade can't be started in the phone app.</li>
+      <li>Select the upgrade prompt Claude shows on that project.</li>
+      <li>Read the confirmation and confirm.</li>
+      <li>Wait for the new project to open.</li>
+    </ol>
+    <p class="why"><b>Why</b>The upgrade makes a new project with copies of your instructions, files and memory, and archives the original. You can bring the original back with its <strong>Restore</strong> button, but anything you did in the new project stays in the new one.</p>
+    <p class="why"><b>Note</b>Only the person who created a project can upgrade it. Shared projects, archived projects and some projects with scheduled tasks or a folder on your computer can't be upgraded yet. Claude tells you why when it says no.</p>
+    <label class="done"><input type="checkbox" data-k="p2"><span><b>Done when</b>the new project is open and the original shows as archived.</span></label>
+  </div>
+
+  <div class="stage" id="p3">
+    <div class="num">3</div>
+    <h3>Check what came <em>across</em></h3>
+    <ol class="steps">
+      <li>Open the <strong>Context</strong> tab in the Overview pane.</li>
+      <li>Open the file called <strong>UPGRADE-NOTES.md</strong> and read it. It lists what came over and what didn't.</li>
+      <li>Select the gear at the top of the project to open <strong>Project settings</strong>.</li>
+      <li>Go to <strong>General</strong> and read your <strong>Project instructions</strong>. Fix anything out of date.</li>
+      <li>Go to <strong>Memory</strong> and open <strong>MEMORY.md</strong>. Read what Claude knows about you.</li>
+      <li>Open one of your earlier chats from the project and send a short reply to check it picks up where you left off.</li>
+    </ol>
+    <p class="why"><b>Why</b>Out-of-date rules now reach every thread at once. Five minutes here saves a week of threads working from an old brief.</p>
+    <label class="done"><input type="checkbox" data-k="p3"><span><b>Done when</b>you have read the upgrade notes and your instructions say what you want them to say today.</span></label>
+  </div>
+
+  <div class="stage" id="p4">
+    <div class="num">4</div>
+    <h3>Give it a first small <em>job</em></h3>
+    <ol class="steps">
+      <li>Go back to the project chat.</li>
+      <li>Copy the prompt below and change the details to fit your business.</li>
+      <li>Paste it into the message box and send it.</li>
+      <li>Watch Claude say which threads it started.</li>
+    </ol>
+    <div class="prompt">
+      <div class="bar"><span>Prompt · first batch</span><button type="button" data-copy>Copy</button></div>
+      <pre>I've got three jobs for this week. Please start a separate thread for each:
+
+1. Write five Instagram captions for our next show on Saturday. Use our tone from the project instructions.
+2. Write a reply template for private booking enquiries that asks for the date, the guest count and the venue.
+3. Draft a short email to our members announcing this month's bonus content.
+
+Don't send or post anything. Put each result in a file I can review.</pre>
+    </div>
+    <p class="why"><b>Why</b>Three unrelated jobs in one message is how you see the new system work. Each becomes its own thread, and each lands as a file in the Context tab.</p>
+    <label class="done"><input type="checkbox" data-k="p4"><span><b>Done when</b>Claude has started at least two threads from one message.</span></label>
+  </div>
+
+  <div class="stage" id="p5">
+    <div class="num">5</div>
+    <h3>Read the Overview and answer a <em>thread</em></h3>
+    <ol class="steps">
+      <li>Select the side panel button at the top right of the project, if the Overview pane is closed.</li>
+      <li>Open the <strong>Threads</strong> tab.</li>
+      <li>Look at the <strong>Waiting on you</strong> group first.</li>
+      <li>Select a thread to open it.</li>
+      <li>Read the result.</li>
+      <li>Type your feedback in that thread's own message box and send it.</li>
+    </ol>
+    <p class="why"><b>Why</b>A thread that asks you for approval waits inside that thread. Saying "go ahead" in the main project chat does not unblock it. Answer it where it asked.</p>
+    <label class="done"><input type="checkbox" data-k="p5"><span><b>Done when</b>you have opened a thread and sent feedback from inside it.</span></label>
+  </div>
+
+  <div class="stage" id="p6">
+    <div class="num">6</div>
+    <h3>Tell it how you want it to <em>run</em></h3>
+    <ol class="steps">
+      <li>Go back to the project chat.</li>
+      <li>Copy the prompt below and change anything that doesn't suit you.</li>
+      <li>Send it.</li>
+    </ol>
+    <div class="prompt">
+      <div class="bar"><span>Prompt · house rules</span><button type="button" data-copy>Copy</button></div>
+      <pre>Some rules for how you run this project. Please remember them:
+
+- Propose threads and wait for my go-ahead before starting them.
+- Run no more than two threads at a time.
+- Answer quick questions here instead of starting a thread.
+- Only post when something is finished or needs a decision from me.
+- Never send, post or book anything without asking me first.</pre>
+    </div>
+    <p class="why"><b>Why</b>Claude saves rules like these to project memory and follows them in later threads. They are not hard limits. For a rule that must never bend, also add it to your Project instructions.</p>
+    <label class="done"><input type="checkbox" data-k="p6"><span><b>Done when</b>Claude confirms it has saved your rules.</span></label>
+  </div>
+
+  <div class="stage" id="p7">
+    <div class="num">7</div>
+    <h3>Bring an old chat <em>in</em></h3>
+    <ol class="steps">
+      <li>Find a chat outside the project that belongs in it.</li>
+      <li>Open that chat's menu.</li>
+      <li>Select <strong>Move to project</strong>.</li>
+      <li>Pick the project and confirm.</li>
+    </ol>
+    <p class="why"><b>Why</b>The chat continues as a thread, with its messages and files. The original goes to Archived in your chat list. Move to project is still rolling out on Pro, Max and Ultra, so you may not see it yet.</p>
+    <label class="done"><input type="checkbox" data-k="p7"><span><b>Done when</b>the chat shows as a thread in the project, or you have confirmed the option isn't on your account yet.</span></label>
+  </div>
+
+  <div class="stage" id="p8">
+    <div class="num">8</div>
+    <h3>Keep an eye on <em>usage</em></h3>
+    <ol class="steps">
+      <li>Open <strong>Project settings</strong>.</li>
+      <li>Go to <strong>Usage</strong>.</li>
+      <li>Check which threads used the most.</li>
+      <li>Ask Claude to start a fresh thread for new work, instead of reopening an old one that has sat idle.</li>
+    </ol>
+    <p class="why"><b>Why</b>Every thread is a full Claude session, and several can run at once. On Pro you will hit your limit sooner than you are used to. A thread that stops at the limit carries on by itself when the limit resets.</p>
+    <label class="done"><input type="checkbox" data-k="p8"><span><b>Done when</b>you have looked at the Usage page once.</span></label>
+  </div>
+</section>
+
+<section id="duet">
+  <div class="label">Part 2 · Claude Duet</div>
+  <h2>Claude Duet messages <em>you</em> first</h2>
+  <p class="lede">Duet is a separate app on your Claude account. Instead of waiting for you to open a chat, it checks your connected apps every few hours, sends you a brief each morning, and works through tasks while you are away. It asks before anything important, like sending an email or paying for something. It came out of research preview on 10 December 2026 and runs on Claude Opus 5.5 by default.</p>
+
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th></th><th>Claude Duet</th><th>The Claude app</th></tr></thead>
+    <tbody>
+      <tr><td>Who starts</td><td>Claude messages you</td><td>You open a chat and ask</td></tr>
+      <tr><td>Shape</td><td>One ongoing thread, plus channels for separate topics</td><td>Separate chats and projects</td></tr>
+      <tr><td>While you are away</td><td>Keeps working and tells you when work is ready</td><td>Waits for you, unless it is a project thread</td></tr>
+      <tr><td>Best for</td><td>Keeping the week moving: inbox, calendar, follow-ups</td><td>Focused work on one thing</td></tr>
+      <tr><td>Shared</td><td colspan="2">The same memory, skills, connectors and artifacts</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:34px">What it <em>does</em></h3>
+  <div class="grid">
+    <article class="card"><h3>Morning brief</h3><p>A short message each morning: priorities, quick decisions and meeting prep. It can start first steps, such as drafting replies.</p></article>
+    <article class="card"><h3>Tasks tab</h3><p>A shared to-do list of active, saved and finished tasks. Tasks that need you are highlighted.</p></article>
+    <article class="card"><h3>Rules</h3><p>Standing permissions you set once, such as "you can save drafts without asking". It still checks before payments and deletions.</p></article>
+    <article class="card"><h3>Channels</h3><p>Separate conversations for separate topics, all sharing the same memory.</p></article>
+    <article class="card"><h3>Its own browser</h3><p>Where no connector exists, it uses a browser on its own cloud computer. You can watch it and take over at any point.</p></article>
+    <article class="card"><h3>Works with projects</h3><p>It can start and message your new projects. It can't message classic projects, which is one more reason to upgrade.</p></article>
+  </div>
+</section>
+
+<section id="duet-steps">
+  <div class="label">Part 2 · The stages</div>
+
+  <div class="stage" id="d1">
+    <div class="num">9</div>
+    <h3>Get the app and <em>sign in</em></h3>
+    <ol class="steps">
+      <li>Download Claude Duet from the App Store or Google Play, or the Mac app from the Claude Duet product page. On Windows, go to claude.ai/duet in your browser.</li>
+      <li>Open it.</li>
+      <li>Sign in with the same Claude account you use every day.</li>
+    </ol>
+    <p class="why"><b>Why</b>Duet runs on your existing account, so it starts with what Claude already knows. A second account would start from nothing.</p>
+    <label class="done"><input type="checkbox" data-k="d1"><span><b>Done when</b>you are signed in and can see the main thread.</span></label>
+  </div>
+
+  <div class="stage" id="d2">
+    <div class="num">10</div>
+    <h3>Check what came <em>across</em></h3>
+    <ol class="steps">
+      <li>Copy the prompt below.</li>
+      <li>Send it in the main thread.</li>
+      <li>Read the answer and correct anything wrong.</li>
+    </ol>
+    <div class="prompt">
+      <div class="bar"><span>Prompt · what do you know</span><button type="button" data-copy>Copy</button></div>
+      <pre>What do you already know about me and my business? List the apps you can reach and the skills you can use. Then tell me three things you could take off my plate this week.</pre>
+    </div>
+    <p class="why"><b>Why</b>Memory, skills and connectors carry over from your Claude account. This shows you what it is working from before you hand it anything real.</p>
+    <label class="done"><input type="checkbox" data-k="d2"><span><b>Done when</b>you have read its answer and corrected anything wrong.</span></label>
+  </div>
+
+  <div class="stage" id="d3">
+    <div class="num">11</div>
+    <h3>Connect email and <em>calendar</em></h3>
+    <ol class="steps">
+      <li>Ask Duet to connect your email.</li>
+      <li>Follow the sign-in it shows you.</li>
+      <li>Do the same for your calendar.</li>
+      <li>Stop there. Add other apps later, one at a time, when you have a job for them.</li>
+    </ol>
+    <p class="why"><b>Why</b>Email and calendar are where the morning brief gets its value. Every extra app is one more place it reads every few hours, which costs usage and attention. You can disconnect any app at any time.</p>
+    <label class="done"><input type="checkbox" data-k="d3"><span><b>Done when</b>email and calendar both show as connected.</span></label>
+  </div>
+
+  <div class="stage" id="d4">
+    <div class="num">12</div>
+    <h3>Set your first <em>rules</em></h3>
+    <ol class="steps">
+      <li>Copy the prompt below and change it to fit how you work.</li>
+      <li>Send it.</li>
+      <li>Check the rules appear under <strong>Settings</strong>, <strong>Rules</strong>.</li>
+    </ol>
+    <div class="prompt">
+      <div class="bar"><span>Prompt · standing rules</span><button type="button" data-copy>Copy</button></div>
+      <pre>Here are my standing rules:
+
+- You can read my email and calendar and save drafts without asking.
+- Never send an email, accept a booking, change a calendar event or pay for anything without asking me first.
+- When you ask me to decide something, give me your recommendation with it.</pre>
+    </div>
+    <p class="why"><b>Why</b>Rules decide how often it interrupts you. Start tight. Loosen a rule only after you have seen it handle that kind of job well a few times.</p>
+    <label class="done"><input type="checkbox" data-k="d4"><span><b>Done when</b>your rules show in Settings.</span></label>
+  </div>
+
+  <div class="stage" id="d5">
+    <div class="num">13</div>
+    <h3>Shape the morning <em>brief</em></h3>
+    <ol class="steps">
+      <li>Copy the prompt below and swap in what matters in your week.</li>
+      <li>Send it.</li>
+      <li>Read tomorrow's brief and tell it what to cut.</li>
+    </ol>
+    <div class="prompt">
+      <div class="bar"><span>Prompt · morning brief</span><button type="button" data-copy>Copy</button></div>
+      <pre>In my morning brief, lead with:
+1. New private booking enquiries and any that haven't had a reply in two days.
+2. Anything about this week's shows: ticket sales, venue messages, changes.
+3. Messages from members that need a personal answer.
+
+Leave out newsletters and receipts. Keep it short enough to read in a minute.</pre>
+    </div>
+    <p class="why"><b>Why</b>Out of the box the brief guesses what matters. Telling it once, then correcting it after the first few mornings, is how it learns your business.</p>
+    <label class="done"><input type="checkbox" data-k="d5"><span><b>Done when</b>you have read one brief and sent one correction.</span></label>
+  </div>
+
+  <div class="stage" id="d6">
+    <div class="num">14</div>
+    <h3>Hand it a first <em>task</em></h3>
+    <ol class="steps">
+      <li>Copy the prompt below.</li>
+      <li>Send it.</li>
+      <li>Open the <strong>Tasks</strong> tab and find the task.</li>
+      <li>Review the drafts when it tells you they are ready.</li>
+    </ol>
+    <div class="prompt">
+      <div class="bar"><span>Prompt · first task</span><button type="button" data-copy>Copy</button></div>
+      <pre>Find every private booking enquiry from the last two weeks that hasn't had a reply. Draft a reply to each one in our usual tone. Save them as drafts. Don't send anything, and tell me when they're ready to review.</pre>
+    </div>
+    <p class="why"><b>Why</b>A contained, low-risk job with a clear finish line. You see how it searches, drafts and reports back, and nothing leaves your account without you.</p>
+    <label class="done"><input type="checkbox" data-k="d6"><span><b>Done when</b>you have reviewed the drafts it made.</span></label>
+  </div>
+
+  <div class="stage" id="d7">
+    <div class="num">15</div>
+    <h3>Know how to <em>pause</em> it</h3>
+    <ol class="steps">
+      <li>Open <strong>Settings</strong> in Duet.</li>
+      <li>Find <strong>Pause all scheduled tasks</strong>. Don't select it now, just know where it is.</li>
+      <li>Find where your connected apps are listed, so you can disconnect one if you need to.</li>
+    </ol>
+    <p class="why"><b>Why</b>Pausing stops scheduled tasks, check-ins and the morning brief, and keeps your data. It is the off switch for a busy week or a holiday.</p>
+    <label class="done"><input type="checkbox" data-k="d7"><span><b>Done when</b>you can find the pause setting without help.</span></label>
+  </div>
+</section>
+
+<section id="proscons">
+  <div class="label">Pros and cons</div>
+  <h2>Where each one <em>earns</em> its place</h2>
+  <div class="grid two">
+    <article class="card">
+      <h3>New Projects</h3>
+      <p><strong>For</strong></p>
+      <ul>
+        <li>Several jobs at once from one message.</li>
+        <li>Work carries on after you close the laptop.</li>
+        <li>One place to see what is done and what needs you.</li>
+        <li>Decisions you ask it to remember reach every later thread.</li>
+      </ul>
+      <p style="margin-top:12px"><strong>Against</strong></p>
+      <ul>
+        <li>Uses your plan faster, especially on Pro.</li>
+        <li>Can't be shared with a team member.</li>
+        <li>Still in beta, and rolling out unevenly.</li>
+        <li>More moving parts to check than one chat.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Claude Duet</h3>
+      <p><strong>For</strong></p>
+      <ul>
+        <li>Catches enquiries and follow-ups you would miss.</li>
+        <li>A morning brief instead of an inbox crawl.</li>
+        <li>Drafts ready before you sit down.</li>
+        <li>Asks before anything that matters, and you set the rules.</li>
+      </ul>
+      <p style="margin-top:12px"><strong>Against</strong></p>
+      <ul>
+        <li>Background checks count toward your weekly limit.</li>
+        <li>Checks every few hours, so it can miss something urgent.</li>
+        <li>Can misread a thread or misjudge urgency. Read before you approve.</li>
+        <li>No phone calls or texts. No Windows app yet.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="label">Sources</div>
+  <ol class="sources">
+    <li><a href="https://code.claude.com/docs/en/claude-projects">Let Claude coordinate ongoing work with Projects</a>, Claude Code docs</li>
+    <li><a href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a>, Claude Help Center</li>
+    <li><a href="https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization">Turn on the new version of projects for your Team or Enterprise organization</a>, Claude Help Center</li>
+    <li><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Claude projects now in beta on Team and Enterprise plans</a>, Anthropic, 30 November 2026</li>
+    <li><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Get started with Claude Duet</a>, Claude Help Center</li>
+    <li><a href="https://claude.com/product/claude-duet">Claude Duet product page</a>, Anthropic</li>
+    <li><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Work has a new rhythm with Claude Duet</a>, Anthropic, 10 December 2026</li>
+    <li><a href="https://claude.com/resources/articles/claude-duet">Introducing Claude Duet</a>, Anthropic, 21 October 2026</li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="in"><span>Magnum AI · magnumai.com.au</span><span>Last checked 15 December 2026</span></div></footer>
+
+<script>
+{
+  const KEY = 'magnum-projects-duet-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const boxes = Array.from(document.querySelectorAll('.done input'));
+  const out = document.querySelector('#progress b');
+  const count = () => { out.textContent = boxes.filter(b => b.checked).length; };
+  boxes.forEach(b => {
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener('change', () => {
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      count();
+    });
+  });
+  count();
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.closest('.prompt').querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(btn.closest('.prompt').querySelector('pre'));
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>
