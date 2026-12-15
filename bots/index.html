@@ -207,6 +207,25 @@ pre .bl.on{background:transparent;color:var(--ink);border-bottom-style:solid}
 pre .bl:hover{background:var(--coral-bright);color:var(--ink)}
 .prewrap::after{content:"More below \2193  scroll, or Expand";position:absolute;left:0;right:0;bottom:0;padding:9px 26px;font-family:var(--mono);font-size:max(11px,calc(11px / var(--z,1)));font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-text);background:var(--paper);border-top:1px solid var(--hair);pointer-events:none;opacity:0}
 .pane.more .prewrap::after{opacity:1}
+/* a short prompt (slide key `look`): the card hugs the prompt and sets it larger, and a navy
+   block under it says what to look for in the answer. A slide without `look` is unchanged. */
+.panecol{display:flex;flex-direction:column;gap:18px;min-height:0;min-width:0}
+.panecol .pane{flex:0 1 auto}
+.panecol .prewrap{flex:0 1 auto}
+.panecol pre{font-size:max(19px,calc(15px / var(--z,1)));line-height:1.5;padding:22px 26px 26px}
+.look{flex:1 1 0;min-height:0;overflow:hidden;background:var(--navy);color:#FFFFFF;padding:16px 26px 18px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.look .lk{font-family:var(--mono);font-size:max(12px,calc(12px / var(--z,1)));font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-bright)}
+.look ol{list-style:none;counter-reset:lk;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.look ol.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.look li{counter-increment:lk;padding:2px 22px 2px 22px;border-left:1px solid var(--olive);font-size:max(21px,calc(14px / var(--z,1)));line-height:1.38;font-weight:500}
+.look li:first-child{padding-left:0;border-left:0}
+.look li::before{content:counter(lk,decimal-leading-zero);display:block;font-family:var(--display);font-weight:600;font-size:32px;line-height:1;color:var(--coral-bright);margin-bottom:10px}
+.look li b{color:var(--coral-bright);font-weight:600}
+/* the prompt comes first: where the two do not both fit, the block gives way and the card takes the column */
+/* stage one: the prompt drops back to its standard size. Stage two: the block goes. */
+.panecol.norm pre{font-size:max(15px,calc(15px / var(--z,1)));line-height:1.56;padding:20px 26px 24px}
+.panecol.tight .look{display:none}
+.panecol.tight .pane,.panecol.tight .prewrap{flex:1 1 auto}
 
 .foot{position:absolute;left:64px;right:64px;bottom:20px;border-top:1px solid var(--hair);padding-top:9px;font-family:var(--mono);font-size:max(12px,calc(10px / var(--z,1)));letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
 .foot b{color:var(--ink);font-weight:500}
@@ -311,6 +330,11 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:12p
 .ppc .phd .ps{font-size:13.5px;color:var(--on-navy-mute)}
 .ppc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ppc .btns.one{grid-template-columns:1fr}
+.psec .look{margin:14px -6px 0;padding:16px 16px 18px;gap:10px}
+.psec .look ol,.psec .look ol.two{grid-template-columns:1fr;gap:12px}
+.psec .look li{font-size:16px;padding:0 0 0 44px;border-left:0;position:relative}
+.psec .look li:first-child{padding-left:44px}
+.psec .look li::before{position:absolute;left:0;top:2px;font-size:22px;margin:0}
 .ppc .pbtn{padding:12px 10px;text-align:center}
 .ppc pre{font-size:15px;line-height:1.6;padding:16px 14px 18px;overflow:visible}
 .ppc.fold pre{max-height:calc(15px * 1.6 * 14 + 16px);overflow:hidden}
@@ -662,6 +686,7 @@ function paintPrompt(i){document.querySelectorAll(`pre[data-p="${i}"]`).forEach(
 /* Content blocks, shared by both renderers */
 const ptsH=s=>s.pts&&s.pts.length?`<ul class="points">${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:'';
 const noteH=s=>s.note?`<p class="note">${s.note}</p>`:'';
+const lookH=s=>s.look&&s.look.length?`<div class="look"><div class="lk">${s.lookhead||'What to look for'}</div><ol${s.look.length===2?' class="two"':''}>${s.look.map(a=>`<li>${a}</li>`).join('')}</ol></div>`:'';
 const metaH=s=>s.meta?`<div class="meta">${s.meta.map(m=>`<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div>`:'';
 const illH=s=>`<figure class="ill"><img src="${s.ill[0]}" alt="${s.ill[1]}" width="1376" height="768" decoding="async"><figcaption>Illustration: Magnum AI</figcaption></figure>`;
 const artH=s=>s.ill?illH(s):figH(s);
@@ -697,7 +722,7 @@ S.forEach((s,i)=>{
     if(L==='prompt'){
       const nb=blanks(s.prompt).length;
       h+=`<div class="bd"><div class="railwrap"><div class="rail">${s.pts&&s.pts.length?`<ul>${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}<div><div class="rk">Where</div><p>${s.where}</p></div>${s.after&&s.after.length?`<div><div class="rk">Then</div><ol>${s.after.map(a=>`<li>${a}</li>`).join('')}</ol></div>`:''}</div></div>
-        <div class="pane"><div class="pane-head"><div><span class="pl">The prompt</span><span class="ps">${nb?'Tap a blank to fill it, then copy':'Copy it, then paste it in'}</span></div><div class="btns">${nb?`<button class="pbtn" data-fill="${i}">Fill in</button>`:''}<button class="pbtn" data-expand="${i}">Expand</button><button class="pbtn copy" data-copy="${i}">Copy</button></div></div><div class="prewrap"><pre data-p="${i}"></pre></div></div></div>`;
+        ${s.look?'<div class="panecol">':''}<div class="pane"><div class="pane-head"><div><span class="pl">The prompt</span><span class="ps">${nb?'Tap a blank to fill it, then copy':'Copy it, then paste it in'}</span></div><div class="btns">${nb?`<button class="pbtn" data-fill="${i}">Fill in</button>`:''}<button class="pbtn" data-expand="${i}">Expand</button><button class="pbtn copy" data-copy="${i}">Copy</button></div></div><div class="prewrap"><pre data-p="${i}"></pre></div></div>${lookH(s)}${s.look?'</div>':''}</div>`;
     }else if(s.fig){
       h+=`<div class="bd two"><div class="col">${ptsH(s)}${splitH(s)}${noteH(s)}${metaH(s)}</div>${figH(s)}</div>`;
     }else{
@@ -718,7 +743,7 @@ const page=document.getElementById('page');
     let b=`<section class="psec" id="p${i}">${kickH(s,i)}<h2>${s.h}</h2>${icoH(s)}`;
     if(s.prompt){
       const nb=blanks(s.prompt).length;
-      b+=`${ptsH(s)}<p class="pwhere"><b>Where</b>${s.where}</p><div class="ppc${s.prompt.length>700?' fold long':''}"><div class="phd"><div><div class="pl">The prompt</div><div class="ps">${nb?'Tap a blank to fill it, then copy':'Copy it, then paste it in'}</div></div><div class="btns${nb?'':' one'}">${nb?`<button class="pbtn" data-fill="${i}">Fill in</button>`:''}<button class="pbtn copy" data-copy="${i}">Copy</button></div></div><pre data-p="${i}"></pre><button class="pmore" type="button">Read the whole prompt</button></div>${s.after&&s.after.length?`<div class="pthen"><div class="rk">Then</div><ol>${s.after.map(a=>`<li>${a}</li>`).join('')}</ol></div>`:''}`;
+      b+=`${ptsH(s)}<p class="pwhere"><b>Where</b>${s.where}</p><div class="ppc${s.prompt.length>700?' fold long':''}"><div class="phd"><div><div class="pl">The prompt</div><div class="ps">${nb?'Tap a blank to fill it, then copy':'Copy it, then paste it in'}</div></div><div class="btns${nb?'':' one'}">${nb?`<button class="pbtn" data-fill="${i}">Fill in</button>`:''}<button class="pbtn copy" data-copy="${i}">Copy</button></div></div><pre data-p="${i}"></pre><button class="pmore" type="button">Read the whole prompt</button></div>${lookH(s)}${s.after&&s.after.length?`<div class="pthen"><div class="rk">Then</div><ol>${s.after.map(a=>`<li>${a}</li>`).join('')}</ol></div>`:''}`;
     }else{
       b+=bandsH(s)+tilesH(s)+splitH(s)+ptsH(s)+figH(s)+noteH(s)+metaH(s);
     }
@@ -808,6 +833,7 @@ paintSkip();
 /* "More below" on the prompt and on the rail beside it */
 function checkMore(){
   const sl=slides[cur];if(!sl)return;
+  sl.querySelectorAll('.panecol').forEach(c=>{const pre=c.querySelector('pre'),lk=c.querySelector('.look');const over=()=>pre.scrollHeight-pre.clientHeight>8||lk.scrollHeight-lk.clientHeight>4;c.classList.remove('norm','tight');if(over()){c.classList.add('norm');if(over())c.classList.add('tight');}});
   sl.querySelectorAll('.pane').forEach(p=>{const pre=p.querySelector('.prewrap pre');p.classList.toggle('more',pre.scrollHeight-pre.clientHeight-pre.scrollTop>8);});
   sl.querySelectorAll('.railwrap').forEach(w=>{const r=w.firstElementChild;w.classList.toggle('more',r.scrollHeight-r.clientHeight-r.scrollTop>8);});
 }
