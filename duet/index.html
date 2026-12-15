@@ -36,7 +36,7 @@
   .sub{font-size:19px;max-width:62ch;margin:0 0 14px;color:var(--on-navy-mute);}
   .meta{font-family:var(--sans);font-size:14px;color:var(--on-navy-mute);margin:0;}
   /* A link in body copy. Without this it renders in the browser's default blue. */
-  .wrap p a,.wrap li a,.sources a{color:var(--coral-text);}
+  .wrap p a,.wrap li a,.wrap td a,.sources a{color:var(--coral-text);}
   section:hover > .label::before,section:focus-within > .label::before{color:var(--rust)}
   @media(max-width:820px){
     .label{font-size:27px;gap:0 14px;padding-top:13px;margin-bottom:14px}
@@ -225,9 +225,30 @@
     </div>
   </section>
 
+  <!-- ============ 03 CHAT, PROJECT OR DUET ============ -->
+  <section id="which">
+    <p class="label" data-n="03">Chat, project or Duet?</p>
+    <p>Three places now do work for you. Two questions sort them: who starts the work, and how long it goes on.</p>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th>Use</th><th>When</th><th>For example</th></tr></thead>
+        <tbody>
+          <tr><td>A normal chat</td><td data-l="When">A quick question, or one job you will finish in one sitting</td><td data-l="For example">Tidying up a paragraph. Asking what a clause in a contract means</td></tr>
+          <tr><td>A project</td><td data-l="When">Work with one goal that keeps producing jobs, or several jobs you want back at once</td><td data-l="For example">A month of marketing. A tender. A folder of contracts you keep coming back to with new questions</td></tr>
+          <tr><td>A scheduled task</td><td data-l="When">One job that repeats on a timer, with no conversation around it</td><td data-l="For example">The same report every Monday morning. <a href="../runs-without-you/">Course three</a> covers these</td></tr>
+          <tr><td>Claude Duet</td><td data-l="When">Things you want watched without having to ask: email, calendar, follow-ups</td><td data-l="For example">The enquiry that came in overnight. The meeting you have not prepared for</td></tr>
+          <tr><td>Duet and a project</td><td data-l="When">Duet notices the work, and a project does it</td><td data-l="For example">Duet can start and message your new projects, though not classic ones</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:20px"><strong>The short test.</strong> If you know what the job is, give it to a <a href="../new-projects/">project</a>. If you want to be told what needs you, that is Duet.</p>
+    <p>Both draw on your plan while you are away. A project does because every thread is a full session. Duet does because its checks count toward your weekly limit.</p>
+    <p>Two limits to know. A new project can&rsquo;t be shared with a team member, though a classic project still can. Duet does not make phone calls or send texts.</p>
+  </section>
+
   <!-- ============ 03 BEFORE YOU START ============ -->
   <section id="before">
-    <p class="label" data-n="03">Before you start</p>
+    <p class="label" data-n="04">Before you start</p>
     <div class="cards">
       <div class="card">
         <p class="tag">Your country</p>
@@ -249,7 +270,7 @@
 
   <!-- ============ 04 THE STAGES ============ -->
   <section id="stages">
-    <p class="label" data-n="04">Set it up, stage by stage</p>
+    <p class="label" data-n="05">Set it up, stage by stage</p>
     <p class="lead">Do these in order. Stages 1 to 4 are one sitting. Stage 5 needs one morning to pass, so you can read a brief and correct it.</p>
 
     <div class="stage" id="d1">
@@ -363,7 +384,7 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
 
   <!-- ============ 05 PROS AND CONS ============ -->
   <section id="proscons">
-    <p class="label" data-n="05">Where it earns its place</p>
+    <p class="label" data-n="06">Where it earns its place</p>
     <div class="cards">
       <div class="card yes">
         <p class="tag">For</p>
@@ -392,7 +413,7 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
       <table>
         <thead><tr><th>Date</th><th>What changed</th></tr></thead>
         <tbody>
-          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>First version.</td></tr>
+          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>First version. Chat, project or Duet? was added the same day, to say when to use each.</td></tr>
         </tbody>
       </table>
     </div>
