@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/logos/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
 <title>The New Projects (Beta) · Magnum AI</title>
-<meta name="description" content="Anthropic has rebuilt Claude Projects as one conversation that starts a thread for each job. In beta, Pro and Max only, in Claude Code for now. What it is, how it differs, and how to set one up.">
+<meta name="description" content="Claude Projects now take a job, split it into threads and work through them while you do something else. In beta on every paid plan. What changed, how to upgrade a project you already have, and how to run it.">
 <meta name="author" content="Magnum AI">
 <link rel="canonical" href="https://webes77.github.io/magnum-guides/new-projects/">
 
@@ -15,60 +15,165 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Magnum AI">
 <meta property="og:title" content="The New Projects (Beta)">
-<meta property="og:description" content="Your separate chats are called threads now. What changed, who has it, and how to set one up.">
+<meta property="og:description" content="One message in, several jobs out. What changed, how to upgrade a project you already have, and how to run it.">
 <meta property="og:url" content="https://webes77.github.io/magnum-guides/new-projects/">
-<meta property="og:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/new-projects.jpg">
+<meta property="og:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/new-projects.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The New Projects (Beta), a Magnum AI guide">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The New Projects (Beta)">
-<meta name="twitter:description" content="Your separate chats are called threads now. What changed, who has it, and how to set one up.">
-<meta name="twitter:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/new-projects.jpg">
+<meta name="twitter:description" content="One message in, several jobs out. What changed, how to upgrade a project you already have, and how to run it.">
+<meta name="twitter:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/new-projects.jpg?v=2">
 <meta name="theme-color" content="#1F2A37">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prompt.css">
 <style>
   .sub{font-size:19px;max-width:62ch;margin:0 0 14px;color:var(--on-navy-mute);}
   .meta{font-family:var(--sans);font-size:14px;color:var(--on-navy-mute);margin:0;}
+  /* A link in body copy. Without this it renders in the browser's default blue. */
   .wrap p a,.wrap li a,.sources a{color:var(--coral-text);}
-  /* The beta notice. Same component as the Task Work guide: paper card,
-     coral top rule, dated because its job is saying how fresh it is. */
+  section:hover > .label::before,section:focus-within > .label::before{color:var(--rust)}
+  @media(max-width:820px){
+    .label{font-size:27px;gap:0 14px;padding-top:13px;margin-bottom:14px}
+    .label::before{font-size:38px}
+  }
+  .ui{font-weight:600;color:var(--ink)}
+  .sayit{color:var(--ink);font-family:var(--mono);font-size:14px;background:var(--tint);padding:1px 5px}
+
+  /* The short version. The whole page on one screen, for a reader being
+     talked through it in a session. Same component as the other guides. */
+  .short{background:var(--navy);color:var(--on-navy);border:2px solid var(--ink);
+    padding:26px 26px 28px;margin:0 0 44px;}
+  .short h2{color:var(--on-navy);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px;}
+  .short .short-sub{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-bright);margin:0 0 20px;}
+  .short-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;}
+  .short h3{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--on-navy-mute);margin:0 0 12px;}
+  .short ol{margin:0;padding:0;list-style:none;counter-reset:q;}
+  .short ol li{counter-increment:q;position:relative;padding:0 0 0 30px;margin-bottom:9px;
+    font-size:15.5px;line-height:1.45;color:var(--on-navy);}
+  .short ol li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--coral-bright);}
+  .short ol li:last-child{margin-bottom:0;}
+  .short ol li.ticked a{text-decoration:line-through;text-decoration-color:var(--coral-bright);}
+  .wrap .short a{color:var(--on-navy);text-decoration-color:var(--coral-bright);}
+  .wrap .short a:hover,.wrap .short a:focus-visible{color:var(--coral-bright);outline:none;}
+  .short .tail{margin:20px 0 0;font-size:14.5px;color:var(--on-navy-mute);max-width:60ch;}
+  .short .tail b{color:var(--on-navy);}
+  @media(max-width:700px){.short-grid{grid-template-columns:1fr;gap:22px}
+    .short{padding:20px 18px 22px}}
+
+  /* A dated notice. Paper card, coral top rule. */
   .notice{background:var(--paper-2);border:2px solid var(--ink);border-top:6px solid var(--rust);
     padding:22px 24px 24px;margin:0 0 44px;}
   .notice .when{font-family:var(--mono);font-size:11px;text-transform:uppercase;
-    letter-spacing:.16em;color:var(--coral-text);margin:0 0 10px;}
+    letter-spacing:.16em;color:var(--coral-text);margin:0 0 10px;max-width:none}
   .notice h2{font-size:clamp(20px,2.8vw,26px);margin:0 0 12px;}
   .notice p{font-size:15.5px;color:var(--char);margin:0 0 10px;max-width:66ch;}
   .notice p:last-child{margin-bottom:0;}
+
   .only{margin:0 0 20px;padding:0;list-style:none;max-width:64ch}
   .only li{padding:10px 0 10px 24px;position:relative;border-bottom:1px solid rgba(30,27,23,.12)}
   .only li::before{content:"\2713";position:absolute;left:0;top:10px;font-family:var(--mono);font-size:13px;color:var(--olive)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .card .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--coral-text);margin:0 0 8px;}
+  td b{color:var(--ink);}
+  table td:first-child{font-weight:600}
+
+  /* A stage: its number, what to do, why, the prompt, then Done when. */
+  .stage{border-top:2px solid var(--ink);padding-top:20px;margin-top:40px;scroll-margin-top:24px;}
+  .stage-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;}
+  .stage-head .snum{font-family:var(--display);font-weight:700;font-size:46px;line-height:.9;color:var(--rust);flex:none;}
+  .stage-head h3{font-size:24px;font-weight:700;line-height:1.08;margin:0;}
+  .steps3{counter-reset:s;list-style:none;margin:0 0 16px;padding:0;max-width:720px}
+  .steps3>li{counter-increment:s;position:relative;padding:0 0 10px 44px;margin:0 0 10px;
+    border-bottom:1px solid rgba(30,27,23,.14);font-size:16px;color:var(--char);}
+  .steps3>li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .steps3>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--coral-text);}
+  .note{font-size:15px;color:var(--char);margin:0 0 12px;max-width:64ch;
+    border-left:3px solid var(--olive);padding-left:14px;}
+  .note b{color:var(--ink);}
+  .promptlabel{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-text);margin:18px 0 0;max-width:none}
+  .stage .prompt{max-width:720px;margin-top:10px}
+
+  /* Done when. A tick box, remembered on this device only. */
+  .donewhen{display:flex;gap:14px;align-items:flex-start;margin:20px 0 0;padding:16px 18px;
+    background:var(--paper-2);border:2px solid var(--ink);border-left:8px solid var(--rust);
+    cursor:pointer;max-width:720px;}
+  .donewhen input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:24px;height:24px;
+    margin:1px 0 0;border:2px solid var(--ink);background:var(--paper-2);cursor:pointer;
+    display:grid;place-content:center;}
+  .donewhen input::after{content:"";width:12px;height:6px;border-left:3px solid var(--ink);
+    border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px);opacity:0;}
+  .donewhen input:checked{background:var(--coral-bright);}
+  .donewhen input:checked::after{opacity:1;}
+  .donewhen input:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px;}
+  .donewhen span{font-size:15.5px;color:var(--char);}
+  .donewhen b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.16em;color:var(--coral-text);margin-bottom:3px;}
+
+  /* A comparison table that turns into one block per row on a phone,
+     so nothing scrolls sideways. */
+  @media(max-width:600px){
+    .stack{min-width:0}
+    .stack thead{display:none}
+    .stack tr{display:block;padding:12px 0;border-bottom:1px solid rgba(30,27,23,.16)}
+    .stack tbody tr:last-child{border-bottom:none}
+    .stack td{display:block;border:0;padding:3px 16px;font-size:15px}
+    .stack td:first-child{font-family:var(--display);font-size:19px;text-transform:uppercase;color:var(--ink);padding-bottom:6px}
+    .stack td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:11px;
+      letter-spacing:.14em;text-transform:uppercase;color:var(--coral-text);font-weight:500;margin-top:6px}
+  }
+  .next{border:2px solid var(--ink);background:var(--tint);padding:16px 18px;max-width:720px;margin:28px 0 0}
+  .next p{margin:0;font-size:15.5px;color:var(--ink);max-width:none}
+  .wrap .next a{color:var(--ink);text-decoration-color:var(--rust);font-weight:600}
+  @media print{
+    html,body{background:#fff !important}
+    .masthead,footer,.short,.plate{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.prompt,.stage,.block{break-inside:avoid}
+    .copy{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+  /* ---- this page only ------------------------------------------------ */
   .flag{border-left:5px solid var(--olive);background:#FFFFFF;border-top:1px solid var(--hair);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px 16px;margin:18px 0 0;max-width:64ch}
   .flag p{margin:0 0 8px;font-size:15px;color:var(--char);max-width:none}
   .flag p:last-child{margin-bottom:0}
   .flag strong{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;display:block;margin-bottom:4px}
-  /* One block per flow step, numbered steps inside. */
-  .stage{background:#FFFFFF;border:2px solid var(--ink);padding:18px 22px 16px;margin:0 0 18px;}
-  .stage h3{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.15;text-transform:uppercase;color:var(--ink);margin:0 0 4px}
-  .stage .why{font-size:15px;color:var(--char);margin:0 0 10px;max-width:none}
-  .stage ol{margin:0;padding:0 0 0 24px}
-  .stage li{font-size:15.5px;line-height:1.5;margin:0 0 6px}
-  .stage li::marker{font-family:var(--mono);font-size:13px;color:var(--coral-text)}
-  .stage .note{font-size:14.5px;color:var(--char);border-top:1px solid var(--hair);padding-top:8px;margin:10px 0 0;max-width:none}
-  .ui{font-weight:600;color:var(--ink)}
-  .sayit{color:var(--ink);font-family:var(--mono);font-size:14px;background:var(--tint);padding:1px 5px}
+  /* The figure: one message in, several threads out. */
+  .plate{background:var(--navy);border:2px solid var(--ink);padding:22px;margin:30px 0 0}
+  .plate + .cap{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:10px 0 0;max-width:none}
+  /* Starting from scratch: one block per step, numbered steps inside. */
+  .block{background:#FFFFFF;border:2px solid var(--ink);padding:18px 22px 16px;margin:0 0 18px;}
+  .block h3{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.15;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+  .block ol{margin:0;padding:0 0 0 24px}
+  .block li{font-size:15.5px;line-height:1.5;margin:0 0 6px}
+  .block li::marker{font-family:var(--mono);font-size:13px;color:var(--coral-text)}
+  .block .bnote{font-size:14.5px;color:var(--char);border-top:1px solid var(--hair);padding-top:8px;margin:10px 0 0;max-width:none}
   .threads h3{font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;margin:26px 0 6px;color:var(--ink)}
   .threads p,.threads li{max-width:64ch}
   .threads ol,.threads ul{padding-left:24px}
   .threads li{margin:0 0 6px}
   .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,28px);line-height:1.15;color:var(--ink);text-transform:uppercase;margin:0 0 14px;max-width:none}
-  table td:first-child{font-weight:600}
-  @media(max-width:560px){.stage{padding:16px 16px 14px}}
-  @media print{html,body{background:#fff!important}.stage{break-inside:avoid}}
+  @media(max-width:560px){.block{padding:16px 16px 14px}}
+  /* The from-scratch steps fold away: most readers are upgrading. */
+  .fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    border:2px solid var(--ink);background:var(--paper-2);padding:14px 18px;margin:0 0 18px;max-width:720px;
+    font-family:var(--mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--ink)}
+  .fold > summary::-webkit-details-marker{display:none}
+  .fold > summary::after{content:"+";font-family:var(--display);font-weight:700;font-size:26px;line-height:.8;color:var(--rust)}
+  .fold[open] > summary::after{content:"\2212"}
+  .fold > summary:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px}
+  @media print{.fold > summary{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/illustration.css">
 <link rel="stylesheet" href="../assets/topbar.css">
@@ -77,168 +182,381 @@
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>The new Projects <em>(beta)</em></h1>
-    <p class="sub">Anthropic has rebuilt Projects as one conversation that starts a thread for each job. It is in beta, for Pro and Max plans only, and it lives in Claude Code for now.</p>
-    <p class="meta">Beta · Pro and Max only · Checked 22 Nov 2026</p>
+    <p class="sub">A project used to hold your files. Now it takes a job, splits it into pieces and works through them while you do something else. This is what changed, how to move a project you already have across, and how to run it.</p>
+    <p class="meta">Beta on every paid plan · Checked 15 Dec 2026</p>
   </div></header>
   <div class="wrap">
 
-  <div class="notice" id="notice">
-    <p class="when">Beta · Checked 22 November 2026</p>
-    <h2>You do not need to do anything yet</h2>
-    <p>Your projects in Claude chat and Cowork have not changed. They still work the way <a href="../projects/">Set Up a Project Properly</a> teaches, until Anthropic upgrades them. Anthropic has not given a date.</p>
-    <p>Team and Enterprise plans do not have the new version yet. Read on if you are on Pro or Max and want to try it, or if Claude has already moved one of your projects.</p>
-  </div>
-
   <figure class="ill">
-    <img src="../assets/illustrations/agent-workforce.jpg" alt="A cartoon office where everyone has one job at their own desk, as the owner walks through with a coffee." width="1200" height="670" decoding="async">
+    <img src="../assets/illustrations/new-projects.jpg" alt="A cartoon of a business owner in a coral cap handing one note across a front desk, while three people behind it have each already started a different job and a kelpie minds its own in-tray under the desk." width="1200" height="670" decoding="async">
     <figcaption>Illustration: Magnum AI</figcaption>
   </figure>
 
+  <div class="notice" id="notice">
+    <p class="when">Updated · 15 December 2026</p>
+    <h2>If you already use projects in chat, start here</h2>
+    <p>The new Projects now sits inside the Claude you already use, on every paid plan. When I opened Projects on 15 December, Claude offered to upgrade my classic projects. Expect the same on yours.</p>
+    <p>Upgrading copies your instructions, files and memory into a new project. Your original is archived, not deleted, and its <span class="ui">Restore</span> button brings it back. <a href="#p2">Stage 2</a> walks you through it.</p>
+    <p>You do not have to upgrade. Classic projects keep working, and <a href="../projects/">Set Up a Project Properly</a> still teaches them.</p>
+  </div>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <p class="short-sub">Eight stages, top to bottom</p>
+    <div class="icorow on-navy"><svg aria-label="Chat bubble" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H40 A2 2 0 0 1 42 12 V30 A2 2 0 0 1 40 32 H22 L14 40 V32 H8 A2 2 0 0 1 6 30 V12 A2 2 0 0 1 8 10 Z"/><path d="M14 19 H34 M14 25 H26"/></svg><span>One message in, several jobs out</span></div>
+    <div class="short-grid">
+      <div>
+        <h3>The plan</h3>
+        <ol id="plan">
+          <li data-stage="1"><a href="#p1">Check you have the new Projects</a></li>
+          <li data-stage="2"><a href="#p2">Upgrade one classic project</a></li>
+          <li data-stage="3"><a href="#p3">Check what came across</a></li>
+          <li data-stage="4"><a href="#p4">Give it a first small job</a></li>
+          <li data-stage="5"><a href="#p5">Read the Overview and answer a thread</a></li>
+          <li data-stage="6"><a href="#p6">Tell it how you want it to run</a></li>
+          <li data-stage="7"><a href="#p7">Bring an old chat in</a></li>
+          <li data-stage="8"><a href="#p8">Keep an eye on usage</a></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Before you start</h3>
+        <ol>
+          <li>Use a computer. The upgrade can't be started in the phone app.</li>
+          <li>Check your connectors, such as Gmail, Google Calendar or Canva, still show as connected in Settings.</li>
+          <li>Upgrade one project first, the one you use most. Not all of them.</li>
+          <li>Starting with no project at all? Go to <a href="#scratch">Start a new one from scratch</a>.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="tail"><b id="progress">0 of 8 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
+  </div>
+
+  <!-- ============ 01 WHAT IT IS ============ -->
   <section id="what">
     <p class="label" data-n="01">What it is</p>
-    <p class="lead">A project used to be a folder of chats. Now it is one conversation that runs the work for you.</p>
-    <p>You tell Claude what needs doing in the project conversation. Claude splits the work into threads. Each thread is a separate job that runs in the cloud, and it keeps running after you close your laptop. Every thread starts with the project&rsquo;s files, instructions and memory. Claude then tells you what is done and what is waiting on you.</p>
-    <p>A quick question gets answered in the main conversation. New work goes to a new thread, or to one already working in that area. Ask for three unrelated jobs in one message and you get three threads.</p>
+    <p class="lead">A classic project was a folder: instructions, files and a list of chats. You still did every chat yourself, one at a time. The new version is one ongoing conversation that runs the work for you.</p>
+    <p>You tell Claude what needs doing in the project chat. Claude starts a separate thread for each piece of work, runs them side by side, and reports back to you in one place. A thread keeps running after you close your laptop.</p>
+    <p>A quick question gets answered in the project chat. New work goes to a new thread, or to one already working in that area. Ask for three unrelated jobs in one message and you get three threads.</p>
+    <div class="cards" style="margin-top:26px">
+      <div class="card">
+        <p class="tag">Before</p>
+        <h3>Classic project</h3>
+        <p>Instructions and files in one place. Each chat starts from those, and you run each chat yourself. Classic projects keep working, and you can still make new ones.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Now</p>
+        <h3>New project</h3>
+        <p>One project chat where you hand Claude the work. Claude splits it into threads, each one doing one job, and keeps track of what is finished and what needs you.</p>
+      </div>
+      <div class="card">
+        <p class="tag">What it means</p>
+        <h3>Hand over, walk away</h3>
+        <p>You can hand over five jobs in one message, get on with your day, and come back to drafts. The catch: it uses your plan's allowance faster than a single chat.</p>
+      </div>
+    </div>
+
+    <div class="figure plate" role="group" aria-label="How a new project is organised">
+      <svg viewBox="0 0 900 250" role="img" aria-label="You send work to the project chat, which starts threads, and the Overview shows their state">
+        <g font-family="IBM Plex Mono, Courier New, monospace" font-size="13" letter-spacing="2" fill="#F4F1EA">
+          <rect x="20" y="95" width="130" height="60" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <text x="85" y="130" text-anchor="middle">YOU</text>
+          <path d="M150 125 H215" stroke="#5B6B7A" stroke-width="2"/><path d="M207 119 L215 125 L207 131" fill="none" stroke="#5B6B7A" stroke-width="2"/>
+          <rect x="215" y="85" width="190" height="80" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <rect x="215" y="85" width="190" height="8" fill="#FF6F5E"/>
+          <text x="310" y="128" text-anchor="middle">PROJECT CHAT</text>
+          <text x="310" y="150" text-anchor="middle" fill="#C8CDD3" font-size="11">CLAUDE ROUTES THE WORK</text>
+          <path d="M405 125 L470 50 M405 125 H470 M405 125 L470 200" stroke="#5B6B7A" stroke-width="2" fill="none"/>
+          <rect x="470" y="28" width="170" height="44" fill="none" stroke="#F4F1EA" stroke-width="2"/><text x="555" y="55" text-anchor="middle">THREAD · CAPTIONS</text>
+          <rect x="470" y="103" width="170" height="44" fill="none" stroke="#F4F1EA" stroke-width="2"/><text x="555" y="130" text-anchor="middle">THREAD · BOOKINGS</text>
+          <rect x="470" y="178" width="170" height="44" fill="none" stroke="#F4F1EA" stroke-width="2"/><text x="555" y="205" text-anchor="middle">THREAD · EMAIL</text>
+          <path d="M640 50 L705 125 M640 125 H705 M640 200 L705 125" stroke="#5B6B7A" stroke-width="2" fill="none"/>
+          <rect x="705" y="85" width="175" height="80" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <text x="792" y="120" text-anchor="middle">OVERVIEW</text>
+          <text x="792" y="142" text-anchor="middle" fill="#C8CDD3" font-size="11">WHAT NEEDS YOU</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">One message in, several threads out, one place to check.</p>
   </section>
 
+  <!-- ============ 02 WHO HAS IT ============ -->
   <section id="who">
-    <p class="label" data-n="02">Who can get it</p>
+    <p class="label" data-n="02">Who has it, and where</p>
     <ul class="only">
-      <li><strong>Pro and Max plans</strong>, as a public beta. Anthropic is rolling it out in stages, so it may not be on your account yet.</li>
-      <li><strong>Not Team or Enterprise</strong> yet.</li>
-      <li><strong>In Claude Code</strong>: at claude.ai/code, the Code tab of the desktop app, and the Claude mobile app.</li>
+      <li><strong>Every paid plan</strong>, as a public beta: Pro, Max, Ultra, Team and Enterprise.</li>
+      <li><strong>Inside the Claude you already use.</strong> Select <span class="ui">Projects</span> in the left sidebar at claude.ai, at claude.ai/code, in the desktop app or in the mobile app. If you can't see it, open the <span class="ui">More</span> menu.</li>
+      <li><strong>On Team,</strong> it is on unless an Owner has switched it off. <strong>On Enterprise,</strong> it is on once an Owner switches it on. Owners find it in <span class="ui">Organization settings</span>, then <span class="ui">Projects</span>.</li>
+      <li><strong>On Pro, Max and Ultra,</strong> it is rolling out in stages. If it is not on your account yet, join the waitlist at claude.com/form/projects.</li>
     </ul>
-    <p>Look for <span class="ui">Projects</span> in the left sidebar, or under <span class="ui">More</span>. If it is not there, join the waitlist at claude.com/form/projects.</p>
     <div class="flag">
-      <strong>If the button says Get started</strong>
-      <p>You see <span class="ui">Get started</span> instead of <span class="ui">New project</span> when you still have projects in Claude chat. To go further, you first upgrade or archive those projects.</p>
-      <p>If your business runs on those projects, my advice is to stay on the classic version for now. Nothing is lost by waiting.</p>
-    </div>
-    <div class="flag">
-      <strong>If Claude moved a project for you</strong>
-      <p>Anthropic is moving some Pro, Max and Ultra users&rsquo; projects across. A moved project keeps its instructions, files, full chat history and scheduled tasks. If you used the project in the last 30 days, Anthropic emails you first. Nothing is deleted.</p>
+      <strong>Classic projects are still there</strong>
+      <p>You can still make a classic project. In the <span class="ui">New project</span> dialog, switch off <span class="ui">Project coordinator</span>.</p>
     </div>
   </section>
 
-  <section id="differs">
-    <p class="label" data-n="03">How it differs</p>
+  <!-- ============ 03 WHAT CHANGED ============ -->
+  <section id="changed">
+    <p class="label" data-n="03">What changed</p>
     <div class="tablewrap">
-      <table>
-        <thead><tr><th></th><th>Classic project (chat)</th><th>New project (beta)</th></tr></thead>
+      <table class="stack">
+        <thead><tr><th>Part</th><th>Classic project</th><th>New project</th></tr></thead>
         <tbody>
-          <tr><td>Shape</td><td>A folder. You start a new chat for each job.</td><td>One conversation. It starts a thread for each job.</td></tr>
-          <tr><td>Where</td><td>Claude chat and Cowork</td><td>Claude Code: claude.ai/code, the desktop Code tab, the mobile app</td></tr>
-          <tr><td>Plans</td><td>Every plan</td><td>Pro and Max, in beta</td></tr>
-          <tr><td>While you are away</td><td>Only a scheduled task runs</td><td>Threads keep working in the cloud</td></tr>
-          <tr><td>Memory</td><td>Instructions and files you write</td><td>Instructions you write, plus project memory Claude writes itself and you can edit</td></tr>
-          <tr><td>Usage</td><td>One chat at a time</td><td>Each thread is a full session, so it uses your plan limits faster</td></tr>
-          <tr><td>Sharing</td><td>Depends on your plan</td><td>One owner. It cannot be shared</td></tr>
+          <tr><td>Where you talk</td><td data-l="Classic">A new chat for each task</td><td data-l="New">One project chat for everything. Claude decides whether to answer there or start a thread</td></tr>
+          <tr><td>Who does the work</td><td data-l="Classic">You, one chat at a time</td><td data-l="New">Threads, several at once, each one a separate Claude working on one job</td></tr>
+          <tr><td>Instructions</td><td data-l="Classic">Project instructions</td><td data-l="New">The same, in Project settings, General. Every new thread starts from them</td></tr>
+          <tr><td>Memory</td><td data-l="Classic">Project memory</td><td data-l="New">Memory files Claude writes as it works. Ask it to remember a decision and later threads start with it</td></tr>
+          <tr><td>Files</td><td data-l="Classic">Project knowledge</td><td data-l="New">The Context tab: files you add, plus every file a thread makes</td></tr>
+          <tr><td>Keeping track</td><td data-l="Classic">Scrolling your chat list</td><td data-l="New">The Overview pane: what is working, what is finished, what is waiting on you</td></tr>
+          <tr><td>Sharing</td><td data-l="Classic">Can be shared with a team</td><td data-l="New">One person only. A new project can't be shared</td></tr>
+          <tr><td>Usage</td><td data-l="Classic">One chat at a time</td><td data-l="New">Several threads at once, so your limit goes faster, especially on Pro</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h3 style="margin-top:38px">The words you will see</h3>
+    <div class="cards">
+      <div class="card"><h3>Project chat</h3><p>The main conversation. Claude reads what you send and decides where it goes. Anthropic's help pages call Claude in this role the Project coordinator.</p></div>
+      <div class="card"><h3>Thread</h3><p>One piece of work with its own Claude. It reports back to the project chat when it finishes or gets stuck. Open it to read the full result.</p></div>
+      <div class="card"><h3>Overview</h3><p>The pane beside the chat. The Threads tab groups work by state. The Context tab holds your files and everything threads made.</p></div>
+    </div>
   </section>
 
-  <section id="setup">
-    <p class="label" data-n="04">Set one up, step by step</p>
-    <p>Same flow as the classic project: interview for a brief, turn the brief into instructions and a file list, set it up and run a couple of examples, schedule it if it needs a timer, then critique and improve it.</p>
+  <!-- ============ 04 THE STAGES ============ -->
+  <section id="stages">
+    <p class="label" data-n="04">Move across, stage by stage</p>
+    <p class="lead">Do these in order, on a computer, with one project. Stages 1 to 3 move it across. Stages 4 to 8 teach you to run it.</p>
 
-    <div class="stage">
-      <h3>1. Create the project</h3>
-      <ol>
-        <li>Click <span class="ui">Projects</span> in the left sidebar. If you do not see it, click <span class="ui">More</span>.</li>
-        <li>Click <span class="ui">New project</span>.</li>
-        <li>Type a <span class="ui">Name</span>. This is the only box you must fill in.</li>
-        <li>Optional: type a <span class="ui">Goal</span> in one line, for example &ldquo;Reply to website enquiries&rdquo;.</li>
-        <li>Optional: under <span class="ui">Context</span>, click <span class="ui">Add</span> for each file or Google Drive folder you want in the project.</li>
-        <li>Click <span class="ui">Create project</span>.</li>
-        <li>If Claude posts <span class="ui">Setup recommendations</span>, switch off what you do not want. Then click <span class="ui">Update setup</span>.</li>
+    <div class="stage" id="p1">
+      <div class="stage-head"><span class="snum">1</span><h3>Check you have the new Projects</h3></div>
+      <ol class="steps3">
+        <li>Open claude.ai on your computer and sign in.</li>
+        <li>Select <span class="ui">Projects</span> in the left sidebar. If you can't see it, open the <span class="ui">More</span> menu and select <span class="ui">Projects</span>.</li>
+        <li>Select <span class="ui">New project</span>.</li>
+        <li>Look for a switch called <span class="ui">Project coordinator</span> in the dialog. If it is there, you have the new Projects.</li>
+        <li>Close the dialog without creating anything.</li>
       </ol>
-      <p class="note">You do not need a GitHub repository. A project can research, write documents and deliver files without one.</p>
+      <p class="note"><b>Why.</b> On Pro, Max and Ultra, Projects is rolling out in stages. If you don't see it, join the waitlist at claude.com/form/projects. On Team or Enterprise, ask an Owner: the switch is in Organization settings, Projects.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>You can see the Project coordinator switch, or you have joined the waitlist or asked your Owner.</span></label>
     </div>
 
-    <div class="stage">
+    <div class="stage" id="p2">
+      <div class="stage-head"><span class="snum">2</span><h3>Upgrade one classic project</h3></div>
+      <ol class="steps3">
+        <li>Choose the one classic project you use most. Upgrade that one first, not all of them.</li>
+        <li>Go to <span class="ui">Projects</span> on your computer and open that project. The upgrade can't be started in the phone app.</li>
+        <li>Select the upgrade prompt Claude shows on that project.</li>
+        <li>Read the confirmation and confirm.</li>
+        <li>Wait for the new project to open.</li>
+      </ol>
+      <p class="note"><b>Why.</b> The upgrade makes a new project with copies of your instructions, files and memory, and archives the original. You can bring the original back with its <span class="ui">Restore</span> button, but anything you did in the new project stays in the new one.</p>
+      <p class="note"><b>Note.</b> Only the person who created a project can upgrade it. Shared projects, archived projects and some projects with scheduled tasks or a folder on your computer can't be upgraded yet. Claude tells you why when it says no.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>The new project is open and the original shows as archived.</span></label>
+    </div>
+
+    <div class="stage" id="p3">
+      <div class="stage-head"><span class="snum">3</span><h3>Check what came across</h3></div>
+      <ol class="steps3">
+        <li>Open the <span class="ui">Context</span> tab in the Overview pane.</li>
+        <li>Open the file called <span class="ui">UPGRADE-NOTES.md</span> and read it. It lists what came over and what didn't.</li>
+        <li>Select the gear at the top of the project to open <span class="ui">Project settings</span>.</li>
+        <li>Go to <span class="ui">General</span> and read your <span class="ui">Project instructions</span>. Fix anything out of date.</li>
+        <li>Go to <span class="ui">Memory</span> and open <span class="ui">MEMORY.md</span>. Read what Claude knows about you.</li>
+        <li>Open one of your earlier chats from the project and send a short reply to check it picks up where you left off.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Out-of-date rules now reach every thread at once. Five minutes here saves a week of threads working from an old brief.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>You have read the upgrade notes and your instructions say what you want them to say today.</span></label>
+    </div>
+
+    <div class="stage" id="p4">
+      <div class="stage-head"><span class="snum">4</span><h3>Give it a first small job</h3></div>
+      <ol class="steps3">
+        <li>Go back to the project chat.</li>
+        <li>Copy the prompt below and change the details to fit your business.</li>
+        <li>Paste it into the message box and send it.</li>
+        <li>Watch Claude say which threads it started.</li>
+      </ol>
+      <p class="promptlabel">Prompt · first batch</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>I've got three jobs for this week. Please start a separate thread for each:
+
+1. Write five Instagram captions for our next show on Saturday. Use our tone from the project instructions.
+2. Write a reply template for private booking enquiries that asks for the date, the guest count and the venue.
+3. Draft a short email to our members announcing this month's bonus content.
+
+Don't send or post anything. Put each result in a file I can review.</pre>
+      </div>
+      <p class="note"><b>Why.</b> Three unrelated jobs in one message is how you see the new system work. Each becomes its own thread, and each lands as a file in the Context tab.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>Claude has started at least two threads from one message.</span></label>
+    </div>
+
+    <div class="stage" id="p5">
+      <div class="stage-head"><span class="snum">5</span><h3>Read the Overview and answer a thread</h3></div>
+      <ol class="steps3">
+        <li>Select the side panel button at the top right of the project, if the Overview pane is closed.</li>
+        <li>Open the <span class="ui">Threads</span> tab.</li>
+        <li>Look at the <span class="ui">Waiting on you</span> group first.</li>
+        <li>Select a thread to open it.</li>
+        <li>Read the result.</li>
+        <li>Type your feedback in that thread's own message box and send it.</li>
+      </ol>
+      <p class="note"><b>Why.</b> A thread that asks you for approval waits inside that thread. Saying &ldquo;go ahead&rdquo; in the main project chat does not unblock it. Answer it where it asked.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>You have opened a thread and sent feedback from inside it.</span></label>
+    </div>
+
+    <div class="stage" id="p6">
+      <div class="stage-head"><span class="snum">6</span><h3>Tell it how you want it to run</h3></div>
+      <ol class="steps3">
+        <li>Go back to the project chat.</li>
+        <li>Copy the prompt below and change anything that doesn't suit you.</li>
+        <li>Send it.</li>
+      </ol>
+      <p class="promptlabel">Prompt · house rules</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Some rules for how you run this project. Please remember them:
+
+- Propose threads and wait for my go-ahead before starting them.
+- Run no more than two threads at a time.
+- Answer quick questions here instead of starting a thread.
+- Only post when something is finished or needs a decision from me.
+- Never send, post or book anything without asking me first.</pre>
+      </div>
+      <p class="note"><b>Why.</b> Claude saves rules like these to project memory and follows them in later threads. They are not hard limits. For a rule that must never bend, also add it to your Project instructions.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>Claude confirms it has saved your rules.</span></label>
+    </div>
+
+    <div class="stage" id="p7">
+      <div class="stage-head"><span class="snum">7</span><h3>Bring an old chat in</h3></div>
+      <ol class="steps3">
+        <li>Find a chat outside the project that belongs in it.</li>
+        <li>Open that chat's menu.</li>
+        <li>Select <span class="ui">Move to project</span>.</li>
+        <li>Pick the project and confirm.</li>
+      </ol>
+      <p class="note"><b>Why.</b> The chat continues as a thread, with its messages and files. The original goes to Archived in your chat list. Move to project is still rolling out on Pro, Max and Ultra, so you may not see it yet.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>The chat shows as a thread in the project, or you have confirmed the option isn't on your account yet.</span></label>
+    </div>
+
+    <div class="stage" id="p8">
+      <div class="stage-head"><span class="snum">8</span><h3>Keep an eye on usage</h3></div>
+      <ol class="steps3">
+        <li>Open <span class="ui">Project settings</span>.</li>
+        <li>Go to <span class="ui">Usage</span>.</li>
+        <li>Check which threads used the most.</li>
+        <li>Ask Claude to start a fresh thread for new work, instead of reopening an old one that has sat idle.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Every thread is a full Claude session, and several can run at once. On Pro you will hit your limit sooner than you are used to. A thread that stops at the limit carries on by itself when the limit resets. <a href="#usage">More on usage</a> is further down.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="8"><span><b>Done when</b>You have looked at the Usage page once.</span></label>
+    </div>
+  </section>
+
+  <!-- ============ 05 FROM SCRATCH ============ -->
+  <section id="scratch">
+    <p class="label" data-n="05">Start a new one from scratch</p>
+    <p>No classic project to upgrade, or a new job that needs its own project? Same flow as the classic one: interview for a brief, turn the brief into instructions and a file list, set it up and run a couple of examples, schedule it if it needs a timer, then critique and improve it.</p>
+
+    <details class="fold" id="scratch-steps">
+    <summary><span>Show the seven steps</span></summary>
+    <div class="block">
+      <h3>1. Create the project</h3>
+      <ol>
+        <li>Select <span class="ui">Projects</span> in the left sidebar. If you do not see it, open <span class="ui">More</span>.</li>
+        <li>Select <span class="ui">New project</span>. Leave <span class="ui">Project coordinator</span> switched on.</li>
+        <li>Type a <span class="ui">Name</span>.</li>
+        <li>Optional: under <span class="ui">What do you want to work on?</span>, say the job in one line, for example &ldquo;Reply to website enquiries&rdquo;.</li>
+        <li>Optional: under <span class="ui">Context</span>, select the plus for each file, folder or Google Drive folder you want in the project.</li>
+        <li>Select <span class="ui">Create project</span>.</li>
+        <li>If Claude posts <span class="ui">Setup recommendations</span>, switch off what you do not want. Then select <span class="ui">Update setup</span>.</li>
+      </ol>
+      <p class="bnote">You do not need a GitHub repository. A project can research, write documents and deliver files without one.</p>
+    </div>
+
+    <div class="block">
       <h3>2. Interview to get a brief</h3>
       <ol>
         <li>Copy the <a href="../prompts/#talk-it-out">Talk-It-Out prompt</a> from the Prompt Shelf.</li>
-        <li>Paste it into the project conversation. Fill in the job.</li>
-        <li>If a thread card appears under your message, click the card. Answer inside the thread.</li>
+        <li>Paste it into the project chat. Fill in the job.</li>
+        <li>If Claude starts a thread for it, open the thread and answer inside it.</li>
         <li>Answer one question at a time.</li>
         <li>Check the brief it plays back. Then say OK.</li>
       </ol>
     </div>
 
-    <div class="stage">
+    <div class="block">
       <h3>3. Write the instructions and list the files</h3>
       <ol>
         <li>Copy the <a href="../prompts/#project-instructions">Project instructions prompt</a>. Paste it in the same place, with your brief.</li>
         <li>Add one line at the end: <span class="sayit">Then tell me which files this project needs.</span></li>
         <li>Read the draft. Tell it what to change.</li>
-        <li>Click the gear icon in the project header. Click <span class="ui">Project settings</span>, then <span class="ui">Memory</span>, then <span class="ui">Project instructions</span>.</li>
+        <li>Select the gear at the top of the project. Select <span class="ui">Project settings</span>, then <span class="ui">General</span>, then <span class="ui">Project instructions</span>.</li>
         <li>Paste the final instructions into the box. The limit is 16,000 characters.</li>
       </ol>
-      <p class="note">The instructions go to every new thread and to the main conversation.</p>
+      <p class="bnote">The instructions go to every new thread and to the project chat.</p>
     </div>
 
-    <div class="stage">
+    <div class="block">
       <h3>4. Add the files</h3>
       <ol>
-        <li>Click <span class="ui">Overview</span>. Click the <span class="ui">Library</span> tab.</li>
-        <li>Add each file on the list from step 3. One file can be up to 480 MB.</li>
+        <li>Open the <span class="ui">Context</span> tab in the Overview pane.</li>
+        <li>Add each file on the list from step 3.</li>
         <li>When a file changes on your computer, add it again and choose <span class="ui">Replace</span>. The project holds a copy, not the original.</li>
       </ol>
-      <p class="note">Files the threads make for you show up in the <span class="ui">Library</span> too.</p>
+      <p class="bnote">Files the threads make for you show up in the <span class="ui">Context</span> tab too.</p>
     </div>
 
-    <div class="stage">
+    <div class="block">
       <h3>5. Run a couple of examples</h3>
       <ol>
-        <li>Send a small, real job in the project conversation. Use one you have already done, so you can compare.</li>
-        <li>Click the thread card that appears under your message.</li>
+        <li>Send a small, real job in the project chat. Use one you have already done, so you can compare.</li>
+        <li>Open the thread Claude starts for it.</li>
         <li>Read each step. Check the result against what you would have done.</li>
         <li>Run a second, different job the same way.</li>
       </ol>
     </div>
 
-    <div class="stage">
+    <div class="block">
       <h3>6. Schedule it, if it needs a timer</h3>
       <ol>
-        <li>Ask in the project conversation, with a day, a time and the job. For example: <span class="sayit">Every Monday at 7am, list last week&rsquo;s enquiries that still have no reply.</span></li>
-        <li>Click <span class="ui">Overview</span>. Check the job is on the <span class="ui">Scheduled tasks</span> tab.</li>
+        <li>Ask in the project chat, with a day, a time and the job. For example: <span class="sayit">Every Monday at 7am, list last week&rsquo;s enquiries that still have no reply.</span></li>
+        <li>Check it took. In the Overview pane, select the plus after the <span class="ui">Threads</span> and <span class="ui">Context</span> tabs, then <span class="ui">Scheduled tasks</span>.</li>
       </ol>
     </div>
 
-    <div class="stage">
+    <div class="block">
       <h3>7. Critique, improve and stress test</h3>
       <ol>
         <li>When an answer is wrong, run the <a href="../prompts/#redline-the-answer">Redline prompt</a> inside that thread.</li>
         <li>Tell Claude the fix and say <span class="sayit">Remember this for every thread in this project.</span> It goes into project memory.</li>
-        <li>To check what it remembered: click the gear icon, then <span class="ui">Project settings</span>, then <span class="ui">Memory</span>. Read, edit or delete anything under <span class="ui">Auto memory</span>.</li>
+        <li>To check what it remembered: select the gear, then <span class="ui">Project settings</span>, then <span class="ui">Memory</span>. Read what is there. To fix something, tell Claude what to forget and what to remember instead.</li>
         <li>Give it the hardest job you have. Repeat steps 1 to 3 of this block until the answer holds up.</li>
       </ol>
-      <p class="note">The main conversation works from recent messages, recent threads and project memory, not its full history. Anything it must never forget goes in the instructions or project memory.</p>
+      <p class="bnote">The project chat works from recent messages, recent threads and project memory, not its full history. Anything it must never forget goes in the Project instructions or project memory.</p>
     </div>
+    </details>
   </section>
 
+  <!-- ============ 06 THREADS ============ -->
   <section id="threads" class="threads">
-    <p class="label" data-n="05">Finding your threads</p>
+    <p class="label" data-n="06">Finding your threads</p>
     <p class="lead">&ldquo;I used to have separate chats in a project. If it&rsquo;s one conversation now, where do my chats go?&rdquo;</p>
     <p class="big">Your separate chats still exist. They&rsquo;re called threads now.</p>
     <p><strong>Before:</strong> you opened a project and started a new chat for each job.<br><strong>Now:</strong> you talk to one main chat, the coordinator. It starts a thread for each job.</p>
     <p>The project is the office. The coordinator is the front desk. Each thread is a job file. You walk in, tell the front desk what you need, and it opens a new file or pulls out the one you already have.</p>
 
     <h3>How a thread appears</h3>
-    <p>When the coordinator starts a thread, a card appears under your message with the thread&rsquo;s title and status. Click the card to open it.</p>
+    <p>When the coordinator starts a thread, it shows up in the conversation under your message. Click it to open the thread.</p>
 
     <h3>Working inside a thread</h3>
     <p>Open the thread and type in its own message box. That message goes straight to that thread, like your old chats. A message in the main chat only reaches a thread if Claude matches it to that thread.</p>
 
     <h3>Finding a thread later</h3>
-    <p>Three ways:</p>
+    <p>Two ways that always work:</p>
     <ol>
       <li><strong>Overview pane, Threads tab.</strong> Every thread is listed by status: Working, Waiting on you, Ready for review, Landing, Idle, Resolved.</li>
-      <li><strong>The row at the top.</strong> It shows threads you recently opened, updated or pinned. Pin the ones you use often.</li>
       <li><strong>Ask the coordinator.</strong> For example: &ldquo;Open the thread where we did the quote template.&rdquo;</li>
     </ol>
+    <p>If your screen also shows a row of recent threads, pin the ones you use often.</p>
 
     <div class="flag">
       <strong>Watch for this</strong>
@@ -247,22 +565,51 @@
 
     <h3>Good to know</h3>
     <ul>
-      <li>Your Claude chat projects have not changed. They still work the old way until Anthropic upgrades them.</li>
+      <li>A classic project keeps working the old way until you upgrade it.</li>
       <li>A thread stays in the project that started it. You can&rsquo;t move it to another project.</li>
-      <li>Want a side question without cluttering the thread you&rsquo;re in? Type /btw. To branch off a new thread from the current one, type /fork.</li>
-      <li>Threads use the connectors on your Claude account. The main conversation has none, so a job that needs your email or calendar goes to a thread.</li>
+      <li>Threads use the connectors on your Claude account, so a job that needs your email or calendar runs in a thread.</li>
+      <li>A thread you have finished with can be marked Resolved from its menu, by you or by Claude.</li>
     </ul>
   </section>
 
+  <!-- ============ 07 USAGE ============ -->
   <section id="usage">
-    <p class="label" data-n="06">Watch your usage</p>
+    <p class="label" data-n="07">Watch your usage</p>
     <p>Each thread is a full session, so a project uses your plan limits faster than a chat. On Pro you will hit the limit sooner.</p>
     <ul class="only">
-      <li><strong>See what each thread used:</strong> gear icon, then <span class="ui">Project settings</span>, then <span class="ui">Usage</span>.</li>
-      <li><strong>Use a lighter model:</strong> a new project uses Opus everywhere. Change it under <span class="ui">Project settings</span>, then <span class="ui">General</span>: <span class="ui">Thread model</span>, <span class="ui">Thread effort</span>, <span class="ui">Coordinator model</span> and <span class="ui">Coordinator effort</span>. The <a href="../effort/">effort guide</a> says which level suits which job.</li>
-      <li><strong>Stop a project:</strong> <span class="ui">Pause</span>, <span class="ui">Archive</span> and <span class="ui">Delete</span> are at the bottom of <span class="ui">Project settings</span>, then <span class="ui">General</span>. Delete removes the threads, memory and files for good.</li>
+      <li><strong>See what each thread used:</strong> the gear, then <span class="ui">Project settings</span>, then <span class="ui">Usage</span>.</li>
+      <li><strong>Use a lighter model:</strong> go to <span class="ui">Project settings</span>, then <span class="ui">General</span>. <span class="ui">Threads</span> sets the model and effort the threads use. <span class="ui">Coordinator</span> sets the model for the project chat. The <a href="../effort/">effort guide</a> says which level suits which job.</li>
+      <li><strong>Stop a project for a while:</strong> <span class="ui">Pause</span> is under <span class="ui">Project settings</span>, then <span class="ui">Advanced</span>.</li>
+      <li><strong>Finish with a project:</strong> <span class="ui">Archive</span> and <span class="ui">Delete</span> are in the project&rsquo;s menu in the sidebar. Delete removes the threads, memory and files for good, and turns off its scheduled tasks.</li>
     </ul>
-    <p>There is also a cap of 200 new threads a day across all your projects.</p>
+  </section>
+
+  <!-- ============ 08 PROS AND CONS ============ -->
+  <section id="proscons">
+    <p class="label" data-n="08">Where it earns its place</p>
+    <div class="cards">
+      <div class="card yes">
+        <p class="tag">For</p>
+        <ul>
+          <li>Several jobs at once from one message.</li>
+          <li>Work carries on after you close the laptop.</li>
+          <li>One place to see what is done and what needs you.</li>
+          <li>Decisions you ask it to remember reach every later thread.</li>
+        </ul>
+      </div>
+      <div class="card stop">
+        <p class="tag">Against</p>
+        <ul>
+          <li>Uses your plan faster, especially on Pro.</li>
+          <li>Can't be shared with a team member.</li>
+          <li>Still in beta, and rolling out unevenly.</li>
+          <li>More moving parts to check than one chat.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next">
+      <p><b>Next:</b> <a href="../duet/">Claude Duet</a>, the app that messages you first. It can start and message your new projects, and it is easier to trust once you have seen how Claude reports back here.</p>
+    </div>
   </section>
 
   <section id="log">
@@ -271,20 +618,69 @@
       <table>
         <thead><tr><th>Date</th><th>What changed</th></tr></thead>
         <tbody>
+          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>Rewritten for the December rollout. The new Projects is now on every paid plan and inside Claude chat, so the page opens with how to upgrade a classic project and adds eight stages with Done when boxes. The files pane is now called the Context tab, and Project instructions have moved to Project settings, General.</td></tr>
           <tr><td style="white-space:nowrap">22 Nov 2026</td><td>First version.</td></tr>
         </tbody>
       </table>
     </div>
     <div class="sources">
-      <p>Sources: Anthropic, &ldquo;Projects redesigned: from folder to conversation&rdquo; (claude.com/blog/projects-redesigned, 17 Sep 2026), the Claude Projects page of the Claude Code docs (code.claude.com/docs/en/claude-projects), and the help centre article What are projects. Read on 22 Nov 2026. This is a beta, so button names and limits can change. If something on your screen reads differently, go by your screen.</p>
+      <p><b>Where this came from.</b> Checked against Anthropic's own pages on 14 and 15 December 2026. The upgrade offer is what showed on my own account on 15 December. This is a beta, so a button name can change between now and when you read this.</p>
+      <ul>
+        <li>Claude Code docs · <a href="https://code.claude.com/docs/en/claude-projects">Let Claude coordinate ongoing work with Projects</a></li>
+        <li>Claude Help Center · <a href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a></li>
+        <li>Claude Help Center · <a href="https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization">Turn on the new version of projects for your Team or Enterprise organization</a></li>
+        <li>Anthropic, 30 November 2026 · <a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Claude projects now in beta on Team and Enterprise plans</a></li>
+      </ul>
     </div>
   </section>
   </div>
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
-  <span>Last checked · 22 November 2026</span>
+  <span>Last checked · 15 December 2026</span>
   <span><a href="../" style="color:inherit">Members area</a></span>
 </footer>
+<script>
+  // Done when boxes. Remembered on this device only, and the page works the
+  // same when storage is blocked.
+  (function () {
+    var KEY = 'magnum-new-projects-stages';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll('.donewhen input');
+    var out = document.getElementById('progress');
+    function paint() {
+      var n = 0;
+      boxes.forEach(function (b) {
+        var st = b.getAttribute('data-stage');
+        var li = document.querySelector('#plan li[data-stage="' + st + '"]');
+        if (li) { li.classList.toggle('ticked', b.checked); }
+        if (b.checked) { n++; }
+      });
+      out.textContent = n + ' of ' + boxes.length + ' stages ticked.';
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.getAttribute('data-stage')];
+      b.addEventListener('change', function () {
+        saved[b.getAttribute('data-stage')] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+<script>
+  // The from-scratch steps are folded. A link to them opens the fold, and so
+  // does printing, because a closed fold prints nothing.
+  (function () {
+    var fold = document.getElementById('scratch-steps');
+    function open() { if (location.hash === '#scratch' || location.hash === '#scratch-steps') { fold.open = true; } }
+    window.addEventListener('hashchange', open);
+    window.addEventListener('beforeprint', function () { fold.open = true; });
+    open();
+  })();
+</script>
+<script src="../assets/site.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>
