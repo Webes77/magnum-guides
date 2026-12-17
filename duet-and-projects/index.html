@@ -448,6 +448,23 @@ const T = (x, y, s, o) => `<text x="${x}" y="${y}" font-family="${(o&&o.f)||'IBM
 const BOX = (x, y, w, h, fill, stroke) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke||'#1E1B17'}" stroke-width="${stroke?2:4}"/>`;
 const ARR = (x1, y, x2) => `<line x1="${x1}" y1="${y}" x2="${x2 - 8}" y2="${y}" stroke="#FFFFFF" stroke-width="3"/><polygon points="${x2},${y} ${x2 - 8},${y - 6} ${x2 - 8},${y + 6}" fill="#FFFFFF"/>`;
 
+F.memory = ['<svg viewBox="0 0 420 300">' +
+  BOX(20, 40, 160, 140, '#FFFFFF') + T(100, 72, 'DUET', {a:'middle', z:14}) + T(100, 110, 'YOUR ACCOUNT', {a:'middle', z:10, ls:.5}) + T(100, 128, 'MEMORY', {a:'middle', z:10, ls:.5}) + T(100, 158, 'SAME AS THE APP', {a:'middle', z:9, ls:.5, c:'#5B6B7A'}) +
+  ARR(180, 110, 240) + T(210, 96, 'HAND', {a:'middle', z:9, ls:.5, c:'#FFFFFF'}) + T(210, 132, 'IT OVER', {a:'middle', z:9, ls:.5, c:'#FFFFFF'}) +
+  BOX(240, 40, 160, 140, '#FF6F5E') + T(320, 72, 'PROJECT', {a:'middle', z:14}) + T(320, 110, 'ITS OWN', {a:'middle', z:10, ls:.5}) + T(320, 128, 'MEMORY', {a:'middle', z:10, ls:.5}) + T(320, 158, 'SETTINGS · MEMORY', {a:'middle', z:9, ls:.5}) +
+  T(210, 232, 'WORK DONE IN DUET STAYS IN DUET', {a:'middle', c:'#FFFFFF', z:10}) +
+  T(210, 258, 'HAND IT OVER AND THE PROJECT KEEPS IT', {a:'middle', c:'#FF6F5E', z:10}) + '</svg>',
+  'Fig. 05 / two memories<br>The work lives where it was done'];
+
+const DOWN = (y) => `<line x1="210" y1="${y}" x2="210" y2="${y + 8}" stroke="#FFFFFF" stroke-width="3"/><polygon points="210,${y + 16} 204,${y + 8} 216,${y + 8}" fill="#FFFFFF"/>`;
+F.together = ['<svg viewBox="0 0 420 300">' +
+  BOX(20, 14, 380, 42, '#FFFFFF') + T(210, 40, 'A CUSTOMER EMAILS FOR A BIG QUOTE', {a:'middle', z:11, ls:.5}) + DOWN(56) +
+  BOX(20, 74, 380, 42, '#FFFFFF') + T(210, 100, 'DUET FLAGS IT IN YOUR MORNING BRIEF', {a:'middle', z:11, ls:.5}) + DOWN(116) +
+  BOX(20, 134, 380, 42, '#FFFFFF') + T(210, 160, 'YOU SAY YES. DUET HANDS IT OVER', {a:'middle', z:11, ls:.5}) + DOWN(176) +
+  BOX(20, 194, 380, 42, '#FF6F5E') + T(210, 220, 'THE PROJECT DRAFTS IT IN A THREAD', {a:'middle', z:11, ls:.5}) +
+  T(210, 274, 'YOU CHECK IT BEFORE IT GOES', {a:'middle', c:'#FFFFFF', ls:2}) + '</svg>',
+  'Fig. 06 / both together<br>Duet notices. A project does.'];
+
 F.loop = ['<svg viewBox="0 0 420 300">' +
   T(75, 30, 'EVERY FEW HOURS', {a:'middle', c:'#FFFFFF', z:10, ls:.5}) + T(210, 30, 'EACH MORNING', {a:'middle', c:'#FFFFFF', z:10, ls:.5}) +
   BOX(20, 44, 110, 70, '#FFFFFF') + T(75, 75, 'READS YOUR', {a:'middle', z:11}) + T(75, 93, 'APPS', {a:'middle', z:11}) +
@@ -496,10 +513,10 @@ const S = [
  ["Now","Several jobs run at once. Claude messages you.","One message starts several jobs, side by side.","A short brief each morning, with drafts ready.","You read, you decide, you get on with your day."]],
  note:"Two changes make that possible. This walkthrough is a tour of both."},
 
-{sec:"Start here", ic:["Clock","Two tours, six prompts"], h:"Two new ways it <em>works without you</em>", rowhead:["","What it is","Good to know"], rows:[
+{sec:"Start here", ic:["Clock","Two tours, six prompts"], h:"Duet <em>notices</em>. A project <em>does</em>.", rowhead:["","What it is","Good to know"], rows:[
  ["The new Projects","One conversation that splits your work into separate jobs and runs them side by side","Inside the Claude you already use"],
  ["Claude Duet","The app that messages you first: a morning brief and a task list","A separate app, on the Claude account you already have"],
- ["What they share","Your Claude account, and the apps you have connected to it","Duet can start and message your new projects"]]},
+ ["How they fit","Duet spots the work and hands it to a project","Duet can start and message your new projects"]]},
 
 {sec:"The new Projects", ic:["Building","Beta · every paid plan"], h:"Projects now <em>do the work</em>", fig:"np", pts:[
  "A classic project was a folder. You ran every chat yourself.",
@@ -541,10 +558,10 @@ const S = [
 {sec:"Projects · the tour", ic:["Spanner","The gear, top of the project"], h:"Five tabs in <em>Project settings</em>", rowhead:["Tab","What is in it","What to do with it"], rows:[
  ["General","Name, the two model choices, and Project instructions","Keep the instructions current. Every new thread starts from them"],
  ["Memory","The goal, and the notes Claude writes as it works","Read them. Tell Claude what to forget"],
- ["Environment","Settings for software work","Writing documents? Leave it alone"],
+ ["Environment","Settings for work built from files on GitHub","Writing documents? Leave it alone"],
  ["Usage","What each thread used","Check it after your first few jobs"],
  ["Advanced","Restart Claude, and Pause","Pause stops everything until you resume"]],
- note:"Every box, tab and switch is in <a href=\"../new-projects/#parts\">Every part of a project</a>."},
+ note:"Every box, tab and switch: <a href=\"../new-projects/#parts\">Every part of a project</a>. Work built from files on GitHub: <a href=\"../connect-a-repository/\">Connect a repository</a>."},
 
 {sec:"Projects · the tour", ic:["Chat bubble","The one that catches people"], h:"Answer a thread <em>inside the thread</em>", fig:"inside", pts:[
  "A thread that needs your approval waits inside that thread.",
@@ -598,6 +615,21 @@ const S = [
  ["Settings · Rules","What it may do without asking","Start tight, loosen later"],
  ["Settings · Pause","Pause all scheduled tasks","The off switch for a busy week or a holiday"]]},
 
+{sec:"Duet · the tour", ic:["Tick","The Tasks tab"], h:"Tasks: one list <em>you both see</em>", pts:[
+ "Every job you hand it, and every job it starts, goes on the list.",
+ "Active, saved and finished. The ones that need you are highlighted.",
+ "The habit: clear the highlighted ones, ignore the rest."]},
+
+{sec:"Duet · the tour", ic:["Chat bubble","Channels"], h:"Channels: <em>one topic each</em>", pts:[
+ "A separate conversation for each topic, such as quotes, deliveries or suppliers.",
+ "They all share one memory. Nothing said in one is private from the others.",
+ "A channel is not a project. Talk about the work here. Hand the work to a project."]},
+
+{sec:"Duet · the tour", ic:["Tick","Settings, Rules"], h:"Rules: what <em>waits for you</em>", pts:[
+ "Rules are permissions you set once. They live under Settings, Rules.",
+ "It always asks before it sends, pays or deletes. Bookings and calendar changes: add your own rule.",
+ "Start tight. Loosen one rule only after it has done that job well a few times."]},
+
 {sec:"Duet · the tour", ic:["Chat bubble","Send this first"], h:"Ask what it <em>already knows</em>", pts:[
  "What Claude knows about you, and the apps you have connected, carry over. See what it is working from."],
  look:["The <b>apps</b> it can reach. Is one missing?","What it <b>knows about you</b>. Correct anything wrong.","Three jobs it offers. Would you <b>hand them over</b>?"],
@@ -630,6 +662,17 @@ const S = [
  ["For","A brief, not an inbox crawl.","It catches enquiries and follow-ups you would miss.","Drafts are ready before you sit down.","It asks before anything that matters, and you set the rules."],
  ["Against","Read before you approve.","It can misread a thread or misjudge what is urgent.","It checks every few hours, so it is not a live alarm.","Background checks count toward your weekly limit. No phone calls or texts."]],
  note:"Know where the pause switch is before you need it: Settings, Pause all scheduled tasks."},
+
+{sec:"Wrap up", ic:["Database","Where things are kept"], h:"Two memories, <em>not one</em>", fig:"memory", pts:[
+ "Duet shares your account memory, the same as the Claude app.",
+ "Each project keeps its own, under Project settings, Memory.",
+ "Work done in Duet stays in Duet. Hand the job to the project and the project keeps it."],
+ note:"Anything a project must always know goes in the project: its instructions or its memory."},
+
+{sec:"Wrap up", ic:["Envelope","Both, together"], h:"Duet notices. <em>A project does.</em>", fig:"together", pts:[
+ "Duet watches your email and calendar, and flags what needs you.",
+ "You say yes, and it hands the job to the right project.",
+ "The project does the work in a thread. You check it before it goes anywhere."]},
 
 {sec:"Wrap up", ic:["Chat bubble","The question everyone asks"], h:"Chat, project <em>or Duet?</em>", rowhead:["Use","When","For example"], rows:[
  ["A normal chat","A quick question, or one job you finish in one sitting","Tidying up a paragraph"],
