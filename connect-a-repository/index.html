@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/logos/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+<title>Connect a Repository to a Project · Magnum AI</title>
+<meta name="description" content="If your catalogue, website or price lists are built from files on GitHub, a Claude project can work on them directly. How to connect a repository, how a change comes back to you, and how to keep control of what goes live.">
+<meta name="author" content="Magnum AI">
+<link rel="canonical" href="https://webes77.github.io/magnum-guides/connect-a-repository/">
+
+<!-- Social preview. What clients see when this link is shared. -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Magnum AI">
+<meta property="og:title" content="Connect a Repository to a Project">
+<meta property="og:description" content="Let a Claude project work on your catalogue or website files, and check every change before it goes live.">
+<meta property="og:url" content="https://webes77.github.io/magnum-guides/connect-a-repository/">
+<meta property="og:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/connect-a-repository.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connect a Repository to a Project, a Magnum AI guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect a Repository to a Project">
+<meta name="twitter:description" content="Let a Claude project work on your catalogue or website files, and check every change before it goes live.">
+<meta name="twitter:image" content="https://webes77.github.io/magnum-guides/assets/thumbnails/connect-a-repository.jpg">
+<meta name="theme-color" content="#1F2A37">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/prompt.css">
+<style>
+  .sub{font-size:19px;max-width:62ch;margin:0 0 14px;color:var(--on-navy-mute);}
+  .meta{font-family:var(--sans);font-size:14px;color:var(--on-navy-mute);margin:0;}
+  /* A link in body copy. Without this it renders in the browser's default blue. */
+  .wrap p a,.wrap li a,.wrap td a,.sources a{color:var(--coral-text);}
+  section:hover > .label::before,section:focus-within > .label::before{color:var(--rust)}
+  @media(max-width:820px){
+    .label{font-size:27px;gap:0 14px;padding-top:13px;margin-bottom:14px}
+    .label::before{font-size:38px}
+  }
+  .ui{font-weight:600;color:var(--ink)}
+  .sayit{color:var(--ink);font-family:var(--mono);font-size:14px;background:var(--tint);padding:1px 5px}
+
+  /* The short version. The whole page on one screen, for a reader being
+     talked through it in a session. Same component as the other guides. */
+  .short{background:var(--navy);color:var(--on-navy);border:2px solid var(--ink);
+    padding:26px 26px 28px;margin:0 0 44px;}
+  .short h2{color:var(--on-navy);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px;}
+  .short .short-sub{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-bright);margin:0 0 20px;}
+  .short-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;}
+  .short h3{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--on-navy-mute);margin:0 0 12px;}
+  .short ol{margin:0;padding:0;list-style:none;counter-reset:q;}
+  .short ol li{counter-increment:q;position:relative;padding:0 0 0 30px;margin-bottom:9px;
+    font-size:15.5px;line-height:1.45;color:var(--on-navy);}
+  .short ol li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--coral-bright);}
+  .short ol li:last-child{margin-bottom:0;}
+  .short ol li.ticked a{text-decoration:line-through;text-decoration-color:var(--coral-bright);}
+  .wrap .short a{color:var(--on-navy);text-decoration-color:var(--coral-bright);}
+  .wrap .short a:hover,.wrap .short a:focus-visible{color:var(--coral-bright);outline:none;}
+  .short .tail{margin:20px 0 0;font-size:14.5px;color:var(--on-navy-mute);max-width:60ch;}
+  .short .tail b{color:var(--on-navy);}
+  @media(max-width:700px){.short-grid{grid-template-columns:1fr;gap:22px}
+    .short{padding:20px 18px 22px}}
+
+  /* A dated notice. Paper card, coral top rule. */
+  .notice{background:var(--paper-2);border:2px solid var(--ink);border-top:6px solid var(--rust);
+    padding:22px 24px 24px;margin:0 0 44px;}
+  .notice .when{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-text);margin:0 0 10px;max-width:none}
+  .notice h2{font-size:clamp(20px,2.8vw,26px);margin:0 0 12px;}
+  .notice p{font-size:15.5px;color:var(--char);margin:0 0 10px;max-width:66ch;}
+  .notice p:last-child{margin-bottom:0;}
+
+  .only{margin:0 0 20px;padding:0;list-style:none;max-width:64ch}
+  .only li{padding:10px 0 10px 24px;position:relative;border-bottom:1px solid rgba(30,27,23,.12)}
+  .only li::before{content:"\2713";position:absolute;left:0;top:10px;font-family:var(--mono);font-size:13px;color:var(--olive)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .card .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--coral-text);margin:0 0 8px;}
+  td b{color:var(--ink);}
+  table td:first-child{font-weight:600}
+
+  /* A stage: its number, what to do, why, the prompt, then Done when. */
+  .stage{border-top:2px solid var(--ink);padding-top:20px;margin-top:40px;scroll-margin-top:24px;}
+  .stage-head{display:flex;align-items:center;gap:16px;margin:0 0 14px;}
+  .stage-head .snum{font-family:var(--display);font-weight:700;font-size:46px;line-height:.9;color:var(--rust);flex:none;}
+  .stage-head h3{font-size:24px;font-weight:700;line-height:1.08;margin:0;}
+  .steps3{counter-reset:s;list-style:none;margin:0 0 16px;padding:0;max-width:720px}
+  .steps3>li{counter-increment:s;position:relative;padding:0 0 10px 44px;margin:0 0 10px;
+    border-bottom:1px solid rgba(30,27,23,.14);font-size:16px;color:var(--char);}
+  .steps3>li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .steps3>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--coral-text);}
+  .note{font-size:15px;color:var(--char);margin:0 0 12px;max-width:64ch;
+    border-left:3px solid var(--olive);padding-left:14px;}
+  .note b{color:var(--ink);}
+  .promptlabel{font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--coral-text);margin:18px 0 0;max-width:none}
+  .stage .prompt{max-width:720px;margin-top:10px}
+
+  /* Done when. A tick box, remembered on this device only. */
+  .donewhen{display:flex;gap:14px;align-items:flex-start;margin:20px 0 0;padding:16px 18px;
+    background:var(--paper-2);border:2px solid var(--ink);border-left:8px solid var(--rust);
+    cursor:pointer;max-width:720px;}
+  .donewhen input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:24px;height:24px;
+    margin:1px 0 0;border:2px solid var(--ink);background:var(--paper-2);cursor:pointer;
+    display:grid;place-content:center;}
+  .donewhen input::after{content:"";width:12px;height:6px;border-left:3px solid var(--ink);
+    border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px);opacity:0;}
+  .donewhen input:checked{background:var(--coral-bright);}
+  .donewhen input:checked::after{opacity:1;}
+  .donewhen input:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px;}
+  .donewhen span{font-size:15.5px;color:var(--char);}
+  .donewhen b{display:block;font-family:var(--mono);font-size:11px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.16em;color:var(--coral-text);margin-bottom:3px;}
+
+  /* A comparison table that turns into one block per row on a phone,
+     so nothing scrolls sideways. */
+  @media(max-width:600px){
+    .stack{min-width:0}
+    .stack thead{display:none}
+    .stack tr{display:block;padding:12px 0;border-bottom:1px solid rgba(30,27,23,.16)}
+    .stack tbody tr:last-child{border-bottom:none}
+    .stack td{display:block;border:0;padding:3px 16px;font-size:15px}
+    .stack td:first-child{font-family:var(--display);font-size:19px;text-transform:uppercase;color:var(--ink);padding-bottom:6px}
+    .stack td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:11px;
+      letter-spacing:.14em;text-transform:uppercase;color:var(--coral-text);font-weight:500;margin-top:6px}
+  }
+  .next{border:2px solid var(--ink);background:var(--tint);padding:16px 18px;max-width:720px;margin:28px 0 0}
+  .next p{margin:0;font-size:15.5px;color:var(--ink);max-width:none}
+  .wrap .next a{color:var(--ink);text-decoration-color:var(--rust);font-weight:600}
+  @media print{
+    html,body{background:#fff !important}
+    .masthead,footer,.short,.plate{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.prompt,.stage,.block{break-inside:avoid}
+    .copy{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+  /* ---- this page only ------------------------------------------------ */
+  .flag{border-left:5px solid var(--olive);background:#FFFFFF;border-top:1px solid var(--hair);border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px 16px;margin:18px 0 0;max-width:64ch}
+  .flag p{margin:0 0 8px;font-size:15px;color:var(--char);max-width:none}
+  .flag p:last-child{margin-bottom:0}
+  .flag strong{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.16em;display:block;margin-bottom:4px}
+  /* The figure: one message in, several threads out. */
+  .plate{background:var(--navy);border:2px solid var(--ink);padding:22px;margin:30px 0 0}
+  .plate + .cap{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:10px 0 0;max-width:none}
+  /* Starting from scratch: one block per step, numbered steps inside. */
+  .block{background:#FFFFFF;border:2px solid var(--ink);padding:18px 22px 16px;margin:0 0 18px;}
+  .block h3{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.15;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+  .block ol{margin:0;padding:0 0 0 24px}
+  .block li{font-size:15.5px;line-height:1.5;margin:0 0 6px}
+  .block li::marker{font-family:var(--mono);font-size:13px;color:var(--coral-text)}
+  .block .bnote{font-size:14.5px;color:var(--char);border-top:1px solid var(--hair);padding-top:8px;margin:10px 0 0;max-width:none}
+  .threads h3{font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;margin:26px 0 6px;color:var(--ink)}
+  .threads p,.threads li{max-width:64ch}
+  .threads ol,.threads ul{padding-left:24px}
+  .threads li{margin:0 0 6px}
+  .big{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,28px);line-height:1.15;color:var(--ink);text-transform:uppercase;margin:0 0 14px;max-width:none}
+  @media(max-width:560px){.block{padding:16px 16px 14px}}
+  /* The from-scratch steps fold away: most readers are upgrading. */
+  .fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    border:2px solid var(--ink);background:var(--paper-2);padding:14px 18px;margin:0 0 18px;max-width:720px;
+    font-family:var(--mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--ink)}
+  .fold > summary::-webkit-details-marker{display:none}
+  .fold > summary::after{content:"+";font-family:var(--display);font-weight:700;font-size:26px;line-height:.8;color:var(--rust)}
+  .fold[open] > summary::after{content:"\2212"}
+  .fold > summary:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px}
+  @media print{.fold > summary{display:none}}
+  /* Every part of a project: a stack of folds, one per part of the screen. */
+  .parts .fold > summary{margin:0 0 10px}
+  .parts .fold[open]{margin:0 0 30px}
+  .parts .fold[open] > summary{margin-bottom:16px}
+  .parts .fold{scroll-margin-top:24px}
+  .parts .only{max-width:720px}
+  .parts .only li:has(> .sayit:only-child)::before{content:"\201C";font-family:var(--display);font-size:20px;top:8px;color:var(--coral-text)}
+  .parts .note{margin-top:16px}
+  .partsnote{font-size:14.5px;color:var(--mute);margin:22px 0 0;max-width:64ch}
+</style>
+<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/topbar.css">
+</head>
+<body>
+<header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
+<header class="masthead"><div class="wrap">
+    <h1>Connect a repository <em>to a project</em></h1>
+    <p class="sub">If your work is built from files that a computer puts together, such as a catalogue made from a product list, a website or a set of price sheets, a project can work on those files directly. This is how to connect them, how a change gets back to you, and how to keep control of what goes live.</p>
+    <p class="meta">Beta on every paid plan · Checked 17 Dec 2026</p>
+  </div></header>
+  <div class="wrap">
+
+  <figure class="ill">
+    <img src="../assets/illustrations/connect-a-repository.jpg" alt="A cartoon of a designer at a two-screen desk smiling over her coffee as a small robot arm carefully slides a folder back into an open coral filing cabinet behind her." width="1200" height="670" decoding="async">
+    <figcaption>Illustration: Magnum AI</figcaption>
+  </figure>
+
+  <div class="notice" id="notice">
+    <p class="when">New · 17 December 2026</p>
+    <h2>This is the files-and-code side of the new Projects</h2>
+    <p>Most businesses never need it. If your work lives in documents, Google Drive or Canva, use the <span class="ui">Context</span> tab in your project and leave this page alone. <a href="../new-projects/">The new Projects</a> covers everything else.</p>
+    <p>This page is for work that already sits on GitHub, or that someone has built for you out of files and templates.</p>
+  </div>
+
+  <div class="short">
+    <h2>The short version</h2>
+    <p class="short-sub">Seven stages, top to bottom</p>
+    <div class="icorow on-navy"><svg aria-label="Spanner" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 A10 10 0 0 0 21 22 L8 35 A3.5 3.5 0 0 0 13 40 L26 27 A10 10 0 0 0 40 18 L34 22 L28 20 L26 14 Z"/></svg><span>Claude changes a copy. You decide what goes live.</span></div>
+    <div class="short-grid">
+      <div>
+        <h3>The plan</h3>
+        <ol id="plan">
+          <li data-stage="1"><a href="#p1">Check your work is on github.com</a></li>
+          <li data-stage="2"><a href="#p2">Let Claude into that repository</a></li>
+          <li data-stage="3"><a href="#p3">Add the repository to a project</a></li>
+          <li data-stage="4"><a href="#p4">Ask it to explain what is there</a></li>
+          <li data-stage="5"><a href="#p5">Set the house rules</a></li>
+          <li data-stage="6"><a href="#p6">Give it one small change</a></li>
+          <li data-stage="7"><a href="#p7">Check the change and decide</a></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Before you start</h3>
+        <ol>
+          <li>You need the new Projects. If you have not met it yet, read <a href="../new-projects/">The new Projects</a> first.</li>
+          <li>You need a GitHub account that can make changes to the repository.</li>
+          <li>If the repository belongs to a company account on GitHub, its owner may need to do stage 2.</li>
+          <li>Use a computer, not a phone, for the setup.</li>
+          <li>Start with something that does not matter much if a change goes wrong.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="tail"><b id="progress">0 of 7 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
+  </div>
+
+  <!-- ============ 01 WHAT A REPOSITORY IS ============ -->
+  <section id="what">
+    <p class="label" data-n="01">What a repository is</p>
+    <p class="lead">A repository is a folder of files on GitHub that keeps every version of every file. Nothing in it is ever lost: each change is recorded, with who made it and why, and any change can be undone.</p>
+    <p>That record is the reason to connect one. Claude never edits your live files. It works on a copy, tells you what it changed, and waits. You look at the change and decide whether it goes live.</p>
+    <p>GitHub has its own words for these. A <strong>branch</strong> is Claude&rsquo;s working copy. A <strong>pull request</strong> is Claude saying &ldquo;here is my change, please check it&rdquo;. <strong>Merging</strong> is you saying yes, which puts the change into the real files.</p>
+
+    <div class="figure plate" role="group" aria-label="How a change travels from Claude to your live files">
+      <svg viewBox="0 0 900 230" role="img" aria-label="Your files, a working copy, a change to check, and your decision before anything goes live">
+        <g font-family="IBM Plex Mono, Courier New, monospace" font-size="13" letter-spacing="2" fill="#F4F1EA">
+          <rect x="20" y="80" width="160" height="70" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <text x="100" y="112" text-anchor="middle">YOUR FILES</text>
+          <text x="100" y="134" text-anchor="middle" fill="#C8CDD3" font-size="11">THE LIVE VERSION</text>
+          <path d="M180 115 H245" stroke="#5B6B7A" stroke-width="2"/><path d="M237 109 L245 115 L237 121" fill="none" stroke="#5B6B7A" stroke-width="2"/>
+          <rect x="245" y="80" width="180" height="70" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <text x="335" y="112" text-anchor="middle">A COPY</text>
+          <text x="335" y="134" text-anchor="middle" fill="#C8CDD3" font-size="11">CLAUDE WORKS HERE</text>
+          <path d="M425 115 H490" stroke="#5B6B7A" stroke-width="2"/><path d="M482 109 L490 115 L482 121" fill="none" stroke="#5B6B7A" stroke-width="2"/>
+          <rect x="490" y="80" width="180" height="70" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <text x="580" y="112" text-anchor="middle">THE CHANGE</text>
+          <text x="580" y="134" text-anchor="middle" fill="#C8CDD3" font-size="11">WAITING FOR YOU</text>
+          <path d="M670 115 H735" stroke="#5B6B7A" stroke-width="2"/><path d="M727 109 L735 115 L727 121" fill="none" stroke="#5B6B7A" stroke-width="2"/>
+          <rect x="735" y="80" width="145" height="70" fill="none" stroke="#F4F1EA" stroke-width="2"/>
+          <rect x="735" y="80" width="145" height="8" fill="#FF6F5E"/>
+          <text x="807" y="112" text-anchor="middle">YOU SAY YES</text>
+          <text x="807" y="134" text-anchor="middle" fill="#C8CDD3" font-size="11">THEN IT>THEN IT GOES LIVE<#8217;S LIVE</text>
+          <path d="M807 150 V195 H100 V150" fill="none" stroke="#5B6B7A" stroke-width="2" stroke-dasharray="6 6"/>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">Nothing reaches your live files until you say yes.</p>
+  </section>
+
+  <!-- ============ 02 IS IT FOR YOU ============ -->
+  <section id="fit">
+    <p class="label" data-n="02">Is it for you?</p>
+    <p>One question settles it: is your finished work built by a computer from files, or laid out by a person by hand?</p>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th>Your work</th><th>Connect a repository?</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>A catalogue built from a product spreadsheet and page templates</td><td data-l="Connect a repository?">Yes</td><td data-l="Why">Claude can change the product list or a template, and the catalogue rebuilds from it</td></tr>
+          <tr><td>A website someone built for you in code</td><td data-l="Connect a repository?">Yes</td><td data-l="Why">Text, prices and pages are files Claude can change and show you before they go live</td></tr>
+          <tr><td>Price lists, spec sheets or documents made from one set of data</td><td data-l="Connect a repository?">Yes</td><td data-l="Why">Change the data once and every document made from it follows</td></tr>
+          <tr><td>A catalogue laid out by hand in InDesign or Canva</td><td data-l="Connect a repository?">No</td><td data-l="Why">There are no files for Claude to change. Put the product list and copy in the Context tab instead</td></tr>
+          <tr><td>Letters, proposals and reports in Word or Google Docs</td><td data-l="Connect a repository?">No</td><td data-l="Why">Use the Context tab or a Google Drive folder. A repository adds steps for no gain</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="flag">
+      <strong>Not on GitHub yet?</strong>
+      <p>Moving work onto GitHub is a build job, not a setting. If whoever made your catalogue or website keeps it somewhere else, ask them before you start. This page assumes the repository already exists.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 HOW A THREAD WORKS ============ -->
+  <section id="how">
+    <p class="label" data-n="03">What happens when you ask for a change</p>
+    <ol class="only">
+      <li><strong>You ask in the project chat.</strong> Claude starts a thread for the job, the same as any other piece of work.</li>
+      <li><strong>The thread takes its own copy.</strong> It works on a fresh branch started from your main files, on a computer in the cloud. Two threads never trip over each other.</li>
+      <li><strong>It opens a pull request.</strong> It does this when you ask, and it can also open one by itself for a clear fix. The thread moves to <span class="ui">Ready for review</span> in the Overview.</li>
+      <li><strong>It keeps an eye on it.</strong> If an automatic check on GitHub fails, or someone leaves a comment, the thread fixes it and tells you when the change is ready.</li>
+      <li><strong>You decide.</strong> Once you approve the change and it is waiting to go in, the thread moves to <span class="ui">Landing</span>. After it is merged, the thread is marked <span class="ui">Resolved</span>.</li>
+    </ol>
+    <p>A thread with nothing happening for a week is marked Resolved by itself. Its branch and pull request stay on GitHub until someone deletes them.</p>
+  </section>
+
+  <!-- ============ 04 THE STAGES ============ -->
+  <section id="stages">
+    <p class="label" data-n="04">Set it up, one stage at a time</p>
+
+    <div class="stage" id="p1">
+      <div class="stage-head"><span class="snum">1</span><h3>Check your work is on github.com</h3></div>
+      <ol class="steps3">
+        <li>Sign in at github.com.</li>
+        <li>Find the repository that holds your catalogue, website or documents.</li>
+        <li>Check with whoever owns it that your account can make changes to it. GitHub calls this write access.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Projects connect to github.com only. A repository on GitLab, Bitbucket or a company&rsquo;s own GitHub server will not connect.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>You can open the repository on github.com and you can edit it.</span></label>
+    </div>
+
+    <div class="stage" id="p2">
+      <div class="stage-head"><span class="snum">2</span><h3>Let Claude into that repository</h3></div>
+      <ol class="steps3">
+        <li>In Claude, connect your GitHub account when it asks. You will see this the first time you add a repository in stage 3.</li>
+        <li>Install the Claude GitHub App when it asks.</li>
+        <li>Choose <span class="ui">Only select repositories</span> and pick the one repository you need, not all of them.</li>
+        <li>If the repository belongs to a company account, the owner of that account has to approve the install.</li>
+        <li>If your company signs in to GitHub through its own single sign-on, approve that too, or its private repositories will not show up.</li>
+      </ol>
+      <p class="note"><b>Why.</b> A private repository only shows up in Claude once the app is installed on it. Picking one repository keeps Claude out of everything else you have on GitHub. You can add more later at github.com, in your settings under <span class="ui">Applications</span>.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>The Claude GitHub App is installed on your repository and on nothing else.</span></label>
+    </div>
+
+    <div class="stage" id="p3">
+      <div class="stage-head"><span class="snum">3</span><h3>Add the repository to a project</h3></div>
+      <ol class="steps3">
+        <li>For a new project: in the <span class="ui">New project</span> box, go to <span class="ui">Context</span>, select <span class="ui">+</span> and choose your repository.</li>
+        <li>For a project you already have: open <span class="ui">Project settings</span>, then the <span class="ui">Environment</span> tab, and add it there.</li>
+        <li>Or just ask in the project chat: &ldquo;Add the [repository name] repository to this project.&rdquo;</li>
+        <li>If your repository is missing from the list, go back to stage 2. If the box offers <span class="ui">Check again</span>, select it.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Give a project one repository and one kind of work. A catalogue project and a website project are easier to check than one project doing both.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>Your repository shows in the project&rsquo;s Environment tab.</span></label>
+    </div>
+
+    <div class="stage" id="p4">
+      <div class="stage-head"><span class="snum">4</span><h3>Ask it to explain what is there</h3></div>
+      <ol class="steps3">
+        <li>Go to the project chat.</li>
+        <li>Copy the prompt below and put your repository&rsquo;s name in the brackets.</li>
+        <li>Send it and read the answer.</li>
+      </ol>
+      <p class="promptlabel">Prompt · explain the repository</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Answer here in the project chat. Don't start a thread and don't change anything.
+
+Read the [repository name] repository and explain it to me as someone who runs the business, not someone who writes code.
+
+Tell me:
+1. What this repository makes, in one or two sentences.
+2. Which files hold the things I would normally want to change, such as product details, prices, wording or pictures. Give each file's name and what is in it.
+3. Which files I should leave alone, and why.
+4. How a change becomes the finished thing, for example whether the catalogue or website rebuilds by itself.
+
+If you can't tell something from the files, say so. Don't guess.</pre>
+      </div>
+      <p class="note"><b>Why.</b> You need to know where things live before you ask for a change, and so does Claude. The answer also tells you whether Claude has understood your files. If it is wrong here, fix that before you ask it to change anything.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>You know which files hold the things you change most.</span></label>
+    </div>
+
+    <div class="stage" id="p5">
+      <div class="stage-head"><span class="snum">5</span><h3>Set the house rules</h3></div>
+      <ol class="steps3">
+        <li>Copy the prompt below.</li>
+        <li>Change any rule that doesn&rsquo;t suit you.</li>
+        <li>Send it in the project chat.</li>
+      </ol>
+      <p class="promptlabel">Prompt · house rules for the repository</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Save these as house rules for every thread in this project that works on the [repository name] repository.
+
+1. Work on a new branch every time. Never change the main branch directly, because the main branch is what goes live.
+2. When a change is ready, open a pull request and stop. Never merge it. I check every change before it goes live.
+3. Keep each pull request to one job, so I can check it in a few minutes.
+4. In each pull request, say in plain English what you changed, why, and exactly what I should look at to check it.
+5. If a job is unclear, ask me in the thread before you start. Don't guess at prices, product details or wording.
+6. Never put a password, an API key or a customer's personal details in any file.
+
+Reply with each rule in one line so I can see you have saved them.</pre>
+      </div>
+      <p class="note"><b>Why.</b> House rules go into the project&rsquo;s memory, so every thread follows them. They are rules Claude follows, not locks. If you want &ldquo;nothing goes live without my yes&rdquo; enforced by GitHub itself, ask whoever set up the repository to require a review before merging.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>Claude has repeated all six rules back to you.</span></label>
+    </div>
+
+    <div class="stage" id="p6">
+      <div class="stage-head"><span class="snum">6</span><h3>Give it one small change</h3></div>
+      <ol class="steps3">
+        <li>Pick a change that is easy to check and harmless if it goes wrong, such as one line of wording.</li>
+        <li>Copy the prompt below and describe the change in the brackets.</li>
+        <li>Send it in the project chat.</li>
+        <li>When the thread asks which files it plans to change, read its answer and reply in that thread.</li>
+      </ol>
+      <p class="promptlabel">Prompt · first change</p>
+      <div class="prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Start a thread for one small change to the [repository name] repository:
+
+[describe the change and where it goes]
+
+Before you change anything, tell me in the thread which files you plan to change and what the change will look like. Wait for my OK.
+
+Then make the change on a new branch, open a pull request, and tell me what to check. Don't merge it.</pre>
+      </div>
+      <p class="note"><b>Why.</b> Asking for the plan first means a wrong guess costs you one message, not a pull request to unpick. Once you trust how it works on your files, you can skip that step for small jobs.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>The thread shows in the Overview under Ready for review.</span></label>
+    </div>
+
+    <div class="stage" id="p7">
+      <div class="stage-head"><span class="snum">7</span><h3>Check the change and decide</h3></div>
+      <ol class="steps3">
+        <li>Open the thread. It links to its pull request on GitHub.</li>
+        <li>On GitHub, open the <span class="ui">Files changed</span> tab. Red lines are what came out, green lines are what went in.</li>
+        <li>If something is wrong, say so in the thread. Claude fixes it on the same pull request.</li>
+        <li>If it is right, merge the pull request on GitHub yourself.</li>
+        <li>Check the finished catalogue, page or document the way your customers would see it.</li>
+      </ol>
+      <p class="note"><b>Why.</b> Merging is the moment a change goes live, so it stays your job. Reading Files changed takes a minute for a small change, and it is the habit that keeps a wrong price off your website.</p>
+      <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>You have merged one change and checked the finished result.</span></label>
+    </div>
+  </section>
+
+  <!-- ============ 05 THE ENVIRONMENT TAB ============ -->
+  <section id="environment">
+    <p class="label" data-n="05">The Environment tab</p>
+    <p>Open <span class="ui">Project settings</span>, then <span class="ui">Environment</span>. Three things live there.</p>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th>Part</th><th>What it does</th><th>When to touch it</th></tr></thead>
+        <tbody>
+          <tr><td>Repositories</td><td data-l="What it does">The GitHub repositories this project&rsquo;s threads can work on</td><td data-l="When to touch it">When you add or remove a repository</td></tr>
+          <tr><td>Cloud environment</td><td data-l="What it does">The computer each thread runs on: which websites it can reach, which tools it has, and any settings or keys it needs</td><td data-l="When to touch it">Only when a job fails because something is missing. See below</td></tr>
+          <tr><td>Folders Claude can use without asking</td><td data-l="What it does">Folders on your own computer that the project can work in without asking you each time</td><td data-l="When to touch it">When you want the project working on files on your computer, not only on GitHub</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:20px"><strong>Leave the cloud environment alone until something breaks.</strong> Its internet access is set to <span class="ui">Limited</span> to start with, and it can already reach the places most work needs to download its tools from. Change it only when a thread tells you a job needs a website it can&rsquo;t reach, a key it doesn&rsquo;t have, or a tool that isn&rsquo;t installed. For example, if your catalogue pulls product photos from a supplier&rsquo;s website, that website may need adding.</p>
+    <p>A thread does not read the settings file in your repository for these. If a job needs a setting, put it in the cloud environment.</p>
+  </section>
+
+  <!-- ============ 06 THE ADVANCED TAB ============ -->
+  <section id="advanced">
+    <p class="label" data-n="06">The Advanced tab</p>
+    <p>The last tab in <span class="ui">Project settings</span> holds two switches. Both are the same as in any new project.</p>
+    <div class="cards">
+      <div class="card">
+        <p class="tag">If it goes quiet</p>
+        <h3>Restart Claude</h3>
+        <p>Restarts the project chat when it stops answering. Try it before you start a new project.</p>
+      </div>
+      <div class="card">
+        <p class="tag">If you want it to stop</p>
+        <h3>Pause</h3>
+        <p>Pauses the project. Use it when you want nothing running while you are away, or when your usage is running low.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px">Neither one undoes a change. A change that has already been merged is undone on GitHub, and Claude can do that for you as a new pull request: ask it in the project chat to reverse the change. <a href="../new-projects/#parts">Every part of a project</a> goes through the other tabs.</p>
+  </section>
+
+  <!-- ============ 07 KEEP IT SAFE ============ -->
+  <section id="safe">
+    <p class="label" data-n="07">Keep it safe</p>
+    <ul class="only">
+      <li><strong>Your GitHub sign-in never reaches the cloud computer.</strong> Anthropic keeps it encrypted on its own servers, and the thread never sees it.</li>
+      <li><strong>Keys never go in a file.</strong> If a job needs a password or an API key, add it to the cloud environment as a secret. Anything written in a file stays in the repository&rsquo;s history, even after it is deleted.</li>
+      <li><strong>One repository, not all of them.</strong> Install the Claude GitHub App on the repositories a project needs and nothing else.</li>
+      <li><strong>Read every change before you merge it.</strong> That is the whole point of a pull request. Claude being right nine times does not make the tenth one right.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 08 FOR AND AGAINST ============ -->
+  <section id="worth">
+    <p class="label" data-n="08">Is it worth it?</p>
+    <div class="cards">
+      <div class="card">
+        <p class="tag">For</p>
+        <h3>Changes you can trust</h3>
+        <p>Every change is a copy you can check, with a plain explanation of what moved. Nothing is lost, and anything can be undone.</p>
+      </div>
+      <div class="card">
+        <p class="tag">For</p>
+        <h3>Several jobs at once</h3>
+        <p>Ask for three changes in one message and three threads work on them side by side, each on its own copy.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Against</p>
+        <h3>More steps, more usage</h3>
+        <p>Checking pull requests is a new habit, and every thread is a full session that draws on your plan. For one line of wording, editing it yourself is quicker.</p>
+      </div>
+    </div>
+    <div class="next">
+      <p><b>Next:</b> <a href="../new-projects/">The new Projects</a> covers running the project itself: the Overview, threads that wait for you, and usage.</p>
+    </div>
+  </section>
+
+  <section id="log">
+    <p class="label">Update log</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>What changed</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap">17 Dec 2026</td><td>First version.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sources">
+      <p><b>Where this came from.</b> Checked against Anthropic&rsquo;s own pages on 17 December 2026. This is a beta, so a button name can change between now and when you read this. Where a step happens on GitHub, its wording is GitHub&rsquo;s and can move too.</p>
+      <ul>
+        <li>Claude Code docs · <a href="https://code.claude.com/docs/en/projects">Let Claude coordinate ongoing work with Projects</a></li>
+        <li>Claude Code docs · <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Use Claude Code in the cloud</a></li>
+      </ul>
+    </div>
+  </section>
+  </div>
+<footer>
+  <span>Magnum AI · magnumai.com.au</span>
+  <span>Last checked · 17 December 2026</span>
+  <span><a href="../" style="color:inherit">Members area</a></span>
+</footer>
+<script>
+  // Done when boxes. Remembered on this device only, and the page works the
+  // same when storage is blocked.
+  (function () {
+    var KEY = 'magnum-connect-a-repository-stages';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll('.donewhen input');
+    var out = document.getElementById('progress');
+    function paint() {
+      var n = 0;
+      boxes.forEach(function (b) {
+        var st = b.getAttribute('data-stage');
+        var li = document.querySelector('#plan li[data-stage="' + st + '"]');
+        if (li) { li.classList.toggle('ticked', b.checked); }
+        if (b.checked) { n++; }
+      });
+      out.textContent = n + ' of ' + boxes.length + ' stages ticked.';
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.getAttribute('data-stage')];
+      b.addEventListener('change', function () {
+        saved[b.getAttribute('data-stage')] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/menu.js" defer></script>
+</body>
+</html>

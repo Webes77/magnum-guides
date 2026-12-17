@@ -12,6 +12,15 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-12-17',
+    kind: 'New guide',
+    title: 'Connect a repository to a project',
+    url: 'connect-a-repository/',
+    img: 'assets/illustrations/connect-a-repository.jpg',
+    what: 'A new guide for work built from files on GitHub, such as a catalogue made from a product list or a website. Seven stages to connect it to a project, with three prompts to copy.',
+    why: 'A project can change your catalogue or website files for you, and nothing goes live until you have checked the change and said yes.'
+  },
+  {
     date: '2026-12-15',
     kind: 'New prompts',
     title: 'Six prompts for Claude Duet and the new Projects',
