@@ -12,6 +12,15 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-12-20',
+    kind: 'New prompts',
+    title: 'Hand over a job nobody can get wrong',
+    url: 'prompts/#handoff-note',
+    img: 'assets/illustrations/shelf-start.jpg',
+    what: 'A new prompt asks you five questions, one at a time, then writes a handover note and tests it against the afternoon something goes wrong.',
+    why: 'The person covering for you knows the one thing that changes the plan, so a job does not go out the door before it should.'
+  },
+  {
     date: '2026-12-17',
     kind: 'New guide',
     title: 'Connect a repository to a project',
