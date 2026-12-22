@@ -58,13 +58,13 @@ The topic is a starting point. Build the best prompt for it to the standards in
 `notes/prompt-review-standards.md`. Use a shelf card when one fits; otherwise
 write the prompt fresh and list it in the email as a card for the shelf.
 
-The rotation stands at: last issue was group C (issue 18, 16 Dec, topic 14). Next is group A, then D, then A. Topics 3 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
+The rotation stands at: last issue was group A (issue 19, 23 Dec, topic 3). Next is group D, then A, then B. Topics 4 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
 
 ## A. Hands on your stuff (it works on your files, spreadsheets, email or calendar)
 
 1. done 11. It reads your sent emails and learns how you write, so everything after sounds like you.
 2. done 15. A morning brief from your calendar and inbox: the three things that matter today.
-3. next. Find what you've forgotten: unanswered emails, promises you made, things waiting on you.
+3. done 19. Find what you've forgotten: unanswered emails, promises you made, things waiting on you.
 4. next. Find money leaking out: forgotten subscriptions, refunds never claimed, credits about to expire.
 5. next. Clean up any messy folder or desktop, filed by what's inside each file. Nothing deleted.
 6. next. Turn a pile of receipts or documents into one tidy spreadsheet.
