@@ -27,6 +27,8 @@ Front page: 19 is the card, 18 moved into Earlier Field Notes, 15 dropped off (s
 
 WhatsApp message: "Hi everyone, here's this week's Field Note." / "It's a prompt that goes through your inbox before the break and finds everything you promised and haven't done yet. Paste it into Claude or ChatGPT and answer three questions." / the link.
 
+Published: merged to main and deployed on its own commit. MailerLite draft "Field Note 19 · Promises" created, not sent (7 recipients). James's own WhatsApp copy (card picture plus caption) and the "send it" line sent through Blueticks to his number only, both confirmed. No email sent. Nothing has gone to clients.
+
 ## 2026-12-16
 
 Issue 18, Research, at `newsletter/field-note-18-research.html`. Headline "A seller swears by it? Check what's actually proven first" (nine words, coral on "actually proven"). Card picture `assets/illustrations/field-note-18.jpg`, made on fal (Nano Banana 2.1 edit, issues 16 and 14 as style references): a still life, no people, because issue 17's card showed a person. A kitchen bench at night, an appliance brochure open under a coral magnifying glass, a laptop with a blank screen, three blank sticky notes, a half-eaten slice of toast and a cold tea. Australian power point, no readable words. First take used; its white margin was trimmed so it meets the card edge. The stock `topic-14.jpg` was not used because it shows two people.
