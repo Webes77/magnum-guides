@@ -12,6 +12,15 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-12-27',
+    kind: 'New prompts',
+    title: 'Compare two offers, fine print and all',
+    url: 'prompts/#compare-two-offers',
+    img: 'assets/illustrations/shelf-before.jpg',
+    what: 'Attach two leases, loans, quotes or supplier deals. The prompt lines them up, reads the footnotes, and works out what each one costs over the full term.',
+    why: 'You see the fee on the last page before you sign, and you know what it costs to pay late or leave early.'
+  },
+  {
     date: '2026-12-20',
     kind: 'New prompts',
     title: 'Hand over a job nobody can get wrong',
