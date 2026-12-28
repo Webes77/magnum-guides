@@ -77,3 +77,62 @@ Changed: `bots/index.html`, `same-job/index.html`, `ai-tools/index.html`, `ai-to
 NEW THINGS WORTH KNOWING
 - Claude's combined Chat and task-work screen is now live for every Team account, not only Pro and Max. Anthropic, update of 12 Nov 2026.
 - Grok Bot 1.0 can join Microsoft Teams calls and be shared by a whole team, not just one person. xAI, November 2026.
+
+## 2026-12-29 (fourth run, first weekly run)
+
+116 rows checked, each against a source opened in this run, nearly all the vendor's or regulator's own page fetched directly. Order worked out by script. A (flagged rows that name or affect a live page): 103, 105, 127, 159, 163, 183, 187, 195, 196, 199, 200, 208, 220, 224, 225, 231, plus 119 and 124. B (beta pages and dated notices): 17, 52, 64, 87, 106, 110, 124, 129, 155, 156, 157, 161, 175 to 181, 203 to 219, 223, 229. C (changed since 1 Dec): 188, 189, 202, 221, 222, 227. D: the 50 oldest, 21, 22, 1, 4, 7, 10, 12, 13, 14, 20, 2, 9, 19, 26, 27, 31, 32, 33, 39 to 48, 49, 50, 51, 55, 56, 57, 60, 63, 66, 68 to 74, 75, 77, 79, 80, 81, 59. Rows 16, 37, 85 and 97 were touched because a checked row proved them out of date. Oldest Last checked date left: 2026-10-04 (row 82), then 2026-10-11 (rows 86, 88 to 96, 98, 99, 101). Flagged rows about products no page teaches (141, 143, 165 to 167, 182, 184, 186, 190 to 194, 197, 198, 201, 226, 228, 230, 232, 233) wait their turn in D.
+
+Deck check PASS at every size and on the phone page. Style checker shows no new finding on any changed page. No price, prompt text, URL or id changed. `ai-tools/` not changed.
+
+FALSE
+- 188, 85, 16. `bots` In ChatGPT slide said Dots was on Pro and Business Premium and not in every country, and that a plan below Pro had only ChatGPT Work. openai.com/index/introducing-dots, update of 14 Dec 2026 (A): Plus, Pro and all Business plans, worldwide. Two slide lines corrected.
+- 17. `bots` Grok Bot slide said "the top Grok plan and two Cursor plans". docs.x.ai and x.ai/bot (A): Premium, Super and Ultra plans. One line corrected.
+- 37, 41. ChatGPT Business no longer needs two seats. help.openai.com 8980713 (A): a workspace can start with 1 paid seat. Claude Team still 2. `team-seats` short version, cost table, setup step and catch list corrected. A seat count, not a price.
+- 42. A pending invite takes a seat on Claude only. help.openai.com 8542216 (A): "Sending an invitation does not purchase or reserve a seat." `team-seats` Setup corrected.
+- 45. Moving a personal ChatGPT account onto Business copies the chats and leaves the personal account open and billing. help.openai.com 8801890 (A). Claude still closes it. `team-seats` Memory and leavers corrected.
+- 55. `cowork` step 02 said Claude creates no folder and has no default location. claude.com/docs/cowork/overview (A): the desktop app keeps a Storage folder. Now says Claude only reaches folders you grant.
+- 84. `social` Connect Buffer said Instagram must be linked to a Facebook Page. support.buffer.com (A): optional. "Must" removed.
+- 211, 213. `duet-and-projects` Rules slide said Duet "always asks before it sends, pays or deletes". claude.com/product/claude-duet and support 17631495 (A): designed to ask, and "won't always ask" on a task you have scheduled. Now "It is built to ask". The shelf card hook and the deck index line ("never sends without you") describe what the prompt asks for and were left, flagged here only.
+
+MOVED
+- 2. The training switch is labelled "Help improve our AI models" on Anthropic's help page (privacy.claude.com 12109829, A). `make-claude-yours` and `privacy/` (table, step and sources) now carry both labels.
+- 234 (new row). The account instructions box is under Settings, Your Claude, headed Instructions (support.claude.com 10185728, A). `make-claude-yours` (four lines, none inside a prompt) and `fine-tune` (three by-hand steps) corrected to give both layouts.
+- 50. Memory is under Settings, Your Claude (support 11817273, A). `cowork` section 02 and `privacy/` section 04 corrected.
+- 52. Web and mobile are on every paid plan, beta on Team only (support 15520349, A). `cowork` section 03.
+- 59. A scheduled task that uses a folder on the computer needs the computer awake and the app open (claude.com/docs/cowork/scheduled-tasks, A). `cowork` step 06 and section 02 table. The scheduled-job prompt was not touched.
+- 60. Connectors are added from Plugins in the sidebar, or Customize, Connectors (A). `cowork` short version and step 04, `ba-growth` section 6.
+- 66. The merge is on by default for Enterprise since 16 Nov and Team since 1 Dec 2026 (support 17444462, 18342806, A); thirty days' notice is on no current page. `cowork` notice.
+- 79. Anthropic now calls a cloud routine a cloud scheduled task; the old name still works (code.claude.com/docs/en/routines, A). One line added on `agent-workforce`. Prompts 2.3, 4.4, 5.5, their shelf twins and one `brand-dna` prompt still say cloud routine and were not touched.
+- 235 (new row). `runs-without-you` said "the Schedule tab"; it is Scheduled in the sidebar, then New task (support 13854387, A).
+- 207. Move to project is on Pro, Max, Ultra and Team, not Enterprise (code.claude.com/docs/en/projects, A). `new-projects/` stage 7.
+- 214. The thread menu option is Delete, not Delete thread (same docs). `new-projects/` section 08.
+- 68, 97. Buffer is in Claude's directory (claude.com/connectors/buffer, A, listed August 2026). `social` Connect Buffer now says search for Buffer in Claude's connectors.
+- 222. Gemini's Mac control is free in four countries, Australia not among them (gemini.google release notes, A). `same-job/` line now says "on some plans and in some countries".
+- 155, 156, 124. Register only: Sheets and Whiteboards are generally available on every plan; Claude Meetings joins calls with outside guests by default on Team; Duet has no waitlist.
+
+NOT VERIFIED
+- 81. "It asks before it connects, saves or schedules anything" holds only in Manual mode; the docs do not say which mode the desktop Code tab starts in. Row now starts Unsettled.
+- 105. Wix's AUD entry price: the plans page showed 17.77 including GST with no currency or term; the tile says about A$16. Not touched.
+- 196. The free weekly Duet credit is on no Anthropic page and not on the site.
+- 41. Whether ChatGPT Business needs a business email. The page now asks it of Claude only.
+- 69. Canva Pro's price (canva.com refused the fetch).
+- 11 is a closed exception and was not in this run's order.
+
+HOLDS
+- 1, 4, 7, 9, 10, 19, 26, 27, 31, 32, 33, 127. Anthropic, OpenAI and Google help pages (A).
+- 39, 40, 43, 44, 46, 47, 48. Claude and ChatGPT help centres (A). Seat prices match on both vendors; none touched.
+- 195. Settled from claude.com/pricing (A): Ultra USD $200; Fable on Pro by usage credits. No page says otherwise.
+- 12, 13, 14, 49, 51, 56, 57, 63, 75, 77, 80, 87, 110, 223, 224, 225, 227. Anthropic support, docs, changelog and blog (A).
+- 64, 175 to 181, 203 to 206, 208, 215 to 219. Anthropic's Projects docs and help articles read in full (A).
+- 119, 209, 210, 212, 229. Anthropic's Duet help article, product page and launch articles (A). First check against Anthropic's own pages.
+- 129, 157, 159, 161, 183, 187, 200, 220, 221, 231. OpenAI, Google, Microsoft and xAI pages (A).
+- 20, 21, 22, 70 to 74, 83, 103, 106, 163, 189, 199, 202. Vendor and regulator pages (A), except 70 and 189 (C).
+
+For James to decide (in the email): `cowork/` needs a rebuild now the merge has landed on Team and Enterprise. Also noted, no action taken: `new-projects/` does not say that Anthropic deletes a moved chat's archived original after 14 days, that Anthropic is moving some Pro, Max and Ultra projects across itself, or that deleting the original project after an upgrade deletes its chats; the Duet guide still shows "Checked 15 Dec 2026" after its 27 Dec change; the Mac Duet app needs Apple silicon; the Small Business plugin is at version 1.35.4.
+
+Changed: `agent-workforce`, `ba-growth`, `bots`, `cowork`, `duet-and-projects`, `fine-tune`, `make-claude-yours`, `new-projects`, `privacy`, `runs-without-you`, `same-job`, `social`, `team-seats` (all `index.html`), `notes/fact-register.md`. Branch `fact-check/2026-12-29`.
+
+NEW THINGS WORTH KNOWING
+- ChatGPT's Dots, the agent that works between your chats, is now on the Plus plan worldwide, and you can forward it an email. OpenAI, 14 Dec 2026.
+- Claude Sheets is out of beta on every plan including Free: ask in a chat for a tracker or a budget and get a working spreadsheet. Anthropic changelog, 17 Dec 2026.
+- Claude's cloud browser can save a login once and sign in for you on later visits. Anthropic changelog, 18 Dec 2026.
