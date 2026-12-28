@@ -1,29 +1,28 @@
 # Fact check: the routine prompt
 
 A Claude Code routine that works `notes/fact-register.md` and nothing else,
-on the first of every month. It opens a branch with its corrections and,
-since 1 Dec 2026 at James's word, merges that branch to main itself when
+every Tuesday at 7am Gold Coast time. It opens a branch with its corrections
+and, since 1 Dec 2026 at James's word, merges that branch to main itself when
 every check passes, then emails James what changed and how to undo it.
 Anything it could not safely publish (a price, a prompt, a failed check)
 stays on the branch and waits for his yes.
 
-Monthly, not quarterly, because AI product menus move inside a quarter.
-Everything in the register is dated, and the cost of a stale slide is a
-client following instructions that no longer match their screen.
+Weekly since 28 Dec 2026, at James's word. It ran monthly before that, and
+the 1 Dec run took about three minutes and checked 33 of the 230-odd rows,
+so at least 47 had not been looked at since September. It now does at least
+60 a run, which gets round the whole register about once a month, opens the
+vendor's own page instead of relying on search snippets, needs proper proof
+before it changes a page, and reads each fix back. A quiet week sends no
+email.
 
-The live routine is `trig_01Ug88bf3JAkccEhX6f7Nd2x`, "Members area fact
-check", created 13 Sep 2026, cron `0 21 1 * *`, which is the 1st of each
-month at 21:00 UTC, 7am Gold Coast on the 2nd. Fresh session each fire.
-First run 1 Oct 2026. Push and push notifications are both on.
-
-Change this file first, then push the prompt to the live routine with
-`update_trigger`, then read it back with `list_triggers` and confirm the
-changed line is there. If the two differ, the routine is what actually ran.
+The live routine is `trig_01Ug88bf3JAkccEhX6f7Nd2x`. Its own prompt is a
+short pointer that reads this file from main, so this file is the only copy:
+edit it, push main, and the next run uses it.
 
 It has its repository, Google Drive and Microsoft 365 attached, and ran on
 1 Oct, 1 Nov and 1 Dec 2026.
 
-Since 15 Dec 2026, at James's word, a run works the register in a fixed
+Since 15 Dec 2026, a run works the register in a fixed
 order instead of choosing rows by topic: rows the Sunday Brief flagged
 first, then rows for beta pages, then rows changed since the last run,
 then the rest by oldest check date. The 1 Dec run searched 33 of about
@@ -44,16 +43,16 @@ audit anything that is not on that list. The register deliberately leaves
 out teaching and method. Those can date too, but whether a technique
 still earns its place is James's judgement, not a fact for you to check.
 
-You will not reach every row in one run. The register is past 200 rows,
-so the order you work in decides what gets checked. Work in this order
-and do not skip ahead:
+You run every week, and four runs in a row must get round the whole
+register. Work in this order and do not skip ahead:
 
 A. Flagged rows. Between your runs the Sunday Brief adds rows when a
    newsletter reports that something changed. They say "Unsettled" or
    "Recorded without being taught", or carry a grade of C or D beside a
-   note that a page says otherwise. Do every one of them, every run. For
-   each, open the page the row names, then search the site for any other
-   page that teaches the same product, and settle whether the live page
+   note that a page says otherwise. Do every one that names or affects a
+   live page, every run. One about a product no page teaches waits its
+   turn in D. For each, open the page the row names, then search the
+   site for any other page that teaches the same product, and settle whether the live page
    is still right. A flagged row that contradicts a live page is the
    most urgent thing in the register: a client is reading something a
    newsletter has already said is out of date.
@@ -62,18 +61,32 @@ B. Rows for any page that calls itself a beta, a preview or a research
    Those products move inside a month.
 C. Rows added or edited since the date of the last entry in
    notes/fact-check-log.md.
-D. Everything else, oldest Last checked date first, as far as the run
-   reaches, so no row is passed over two runs in a row.
+D. Everything else, oldest Last checked date first. Do at least 50 rows
+   from D every run, however many A, B and C took, and at least 60 rows in
+   all.
 
-Finish A, B and C before you start D. In the log, say which rows A, B
-and C covered and how far through D you got.
+Finish A, B and C before you start D. Before you begin, write a script
+that reads the register and prints the rows in this order with their
+dates, so the order is worked out and not remembered. A row counts as
+checked only when you opened or searched a source for that row in this
+run. Never change a Last checked date on a row you did not check, and
+never write a verdict from memory. Rows about the same product can share
+one source page, but read that page against each row on its own. Take the
+time this needs: a run of a few minutes has not done the job. If you
+truly cannot reach 60, log how many you did and which rows were left, and
+the next run starts there. In the log, say which rows A, B and C covered,
+how many D covered, and the oldest Last checked date left.
 
 For each row:
 
-1. Search for the vendor's own page first. support.claude.com,
-   privacy.claude.com, docs.anthropic.com, help.openai.com and the rest
-   cannot be fetched directly from the sandbox, but WebSearch returns
-   their content, so quote what the result shows and grade it A.
+1. Open the vendor's own page and read it. Fetch it with WebFetch or with
+   curl -sL -A "Mozilla/5.0". On 28 Dec 2026 support.claude.com,
+   privacy.claude.com, claude.com/pricing, code.claude.com/docs,
+   help.openai.com and openai.com all opened from here, so try the page
+   every time before you say it is blocked. Use WebSearch to find the
+   right page, and as the fallback when a page will not open; then quote
+   what the result shows. Grade the vendor's own words A. Check the page
+   is the current one, because vendors leave old versions up.
 2. Search for the strongest evidence against the claim before the
    evidence for it. A claim that has quietly changed usually shows up
    first in someone complaining that the old instruction no longer works.
@@ -84,11 +97,23 @@ For each row:
    FALSE. No longer true.
    NOT VERIFIED. You could not confirm it either way. Say what you
    searched for.
+5. Before you call a row MOVED or FALSE, prove it. You need either the
+   vendor's own current page saying so, or two separate sources that agree
+   and are not copies of each other. One blog, one newsletter or one search
+   snippet is not enough. If you cannot get that, the row is NOT VERIFIED:
+   leave the page as it is, start the register row with "Unsettled." and
+   say what you found, so next week's run takes it first.
 
 Then write the corrections. For every MOVED or FALSE row, open the file
 the register names, find the exact line, and write the smallest edit that
 makes it true. Keep the voice of the surrounding text. Do not rewrite a
 slide because you would have written it differently.
+
+After every edit, read the changed lines back on the page as a client
+would. Check the new wording against the source once more, word for word.
+Then search the whole site for the old wording and the old fact, including
+the Prompt Shelf, the decks and any figure or table on the same page, and
+fix every other place that says it. Add those places to the register row.
 
 Sometimes a product has changed shape, not a label, and a page needs more
 than a line or two to be true again. Fix the lines that are now false so
@@ -139,7 +164,8 @@ Output, in this order:
 3. Publish it yourself when it is safe. James said on 1 Dec 2026 that
    fact check fixes go live without his approval. Merge the branch into
    main and push main only when every one of these is true:
-   - The branch changes only the lines the register points at, plus
+   - The branch changes only the lines the register points at, the same
+     wrong fact found elsewhere on the site, plus
      notes/fact-register.md and notes/fact-check-log.md.
    - No price changed, no prompt text changed, no URL or id changed.
    - If a deck changed, node tools/check-decks.js against a local server
@@ -152,8 +178,11 @@ Output, in this order:
    alone: the branch stays for James and the email opens by saying so.
    If one edit is unsafe (a price or a prompt), take that edit off the
    branch, flag it for James, and still publish the rest.
-4. An email to james@magnumai.com.au, written under WRITING TO JAMES at
-   the foot of this prompt. Subject: "Fact check, <month>: <n> fixed
+4. An email to james@magnumai.com.au, only when a fix went live,
+   something was held back for him, or the run could not finish or could
+   not publish. In a week with none of those, send nothing at all. It is
+   written under WRITING TO JAMES at
+   the foot of this prompt. Subject: "Fact check, <D Month>: <n> fixed
    and live, <n> waiting on you". Up to two blocks, headings exactly as
    written, each followed by its one line before any content.
 
@@ -175,17 +204,15 @@ Output, in this order:
    because a check failed, this block is left out and the decision
    block says which check failed.
 
-   NOT VERIFIED rows go in the log only, never in the email. If every
-   row holds, the whole email is the line NOTHING HAS GONE OUT OF DATE,
-   followed only by NEW THINGS WORTH KNOWING if it has anything. A quiet
-   month reads as one line, not a report.
+   NOT VERIFIED rows go in the log only, never in the email. A week where
+   every row holds sends no email.
 
    NEW THINGS WORTH KNOWING
-   Under it: "Shipped this month. Nothing to do, just worth knowing."
+   Under it: "Newly shipped. Nothing to do, just worth knowing."
    Then at most three newly shipped things, one line each, in the words
    you would use to a client, with the source and its date. If nothing
-   cleared the bar, write "Nothing this month". Nothing beats padding it.
-   The same lines go at the end of the log entry, and the email ends with
+   cleared the bar, leave the block out. These never cause an email on
+   their own. The same lines go at the end of the log entry, and the email ends with
    one plain line naming that log file.
 
 Two standing exceptions, both in the register. Row 11, Record a skill, has
