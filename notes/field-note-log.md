@@ -27,6 +27,8 @@ Front page: 20 is the card, 19 moved into Earlier Field Notes, 16 dropped off (s
 
 WhatsApp message: "Hi everyone, here's this week's Field Note." / "It's a prompt that reads your calendar for the year and shows where your time really went. Paste it into Claude or ChatGPT and answer three questions." / the link.
 
+Published: merged to main as `cb36094`, Pages deploy for that exact commit confirmed successful. MailerLite draft "Field Note 20 · Year in review" created (7 recipients), not sent or scheduled. James's own WhatsApp copy could not go: Blueticks reported no WhatsApp connected to the account, so nothing was sent on WhatsApp and the fallback email ("Field Note 20 is ready ... type: send it") went to James from Outlook. When he types send it, Blueticks must be reconnected first. Nothing has gone to clients.
+
 ## 2026-12-23
 
 Sent at James's yes, 6:57 to 7:05am Brisbane: single WhatsApp messages (card picture plus caption) to the Field Note list of 32, and the MailerLite email to 7 subscribers, with one soft bounce. The last of the 32 timed out on the first try, was checked in the chat itself before any repeat, and was repeated unchanged once Blueticks allowed it. At 7:06am it was still pending in WhatsApp (ack 0) and not visible in the chat, so count 31 sent and one unconfirmed. Do not resend it without checking the chat first.
