@@ -58,7 +58,7 @@ The topic is a starting point. Build the best prompt for it to the standards in
 `notes/prompt-review-standards.md`. Use a shelf card when one fits; otherwise
 write the prompt fresh and list it in the email as a card for the shelf.
 
-The rotation stands at: last issue was group A (issue 19, 23 Dec, topic 3). Next is group D, then A, then B. Topics 4 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topic 21 in group D was tried on 18 Nov and dropped; it stays next.
+The rotation stands at: last issue was group D (issue 20, 30 Dec, topic 26). Next is group A, then B, then A. Topics 4 to 8 and 27 in group A were passed over on 9 Dec as too close to issues 14 to 16 (see the log); they stay next. Topics 21, 23, 24 and 25 in group D were passed over on 30 Dec under the cutting-edge tests (see the log); they stay next.
 
 ## A. Hands on your stuff (it works on your files, spreadsheets, email or calendar)
 
@@ -102,4 +102,4 @@ The rotation stands at: last issue was group A (issue 19, 23 Dec, topic 3). Next
 23. next. Get more from any appointment (doctor, accountant, bank): it writes your questions beforehand.
 24. next. A week of meals from a photo of what's in your fridge and pantry.
 25. next. Fix anything: photograph the broken thing or the error message, get the fix step by step.
-26. next. A yearly review of your life and business: what worked, what drained you, what to change.
+26. done 20. A yearly review of your life and business: what worked, what drained you, what to change.
