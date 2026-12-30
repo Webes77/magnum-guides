@@ -892,7 +892,7 @@ After each interview I will paste my notes with the name left out.
 Then show me the lines that prove or disprove each outcome, anything
 that should not count either way, and two follow-up questions. Wait
 for my notes before you do that.`},
-{kind:'prompt', id:'survey-themes', works:'any', sec:'From the Sunday Brief', title:'Sort customer comments into themes you can count', where:'When you have a pile of survey answers, reviews or feedback forms', hook:"What your customers keep saying, counted, in ten minutes.", added:'2026-12-06', levers:['Role','Context','Constraints','Tone','Format','Output'],
+{kind:'prompt', id:'survey-themes', works:'any', when:'start', sec:'From the Sunday Brief', title:'Sort customer comments into themes you can count', where:'When you have a pile of survey answers, reviews or feedback forms', hook:"What your customers keep saying, counted, in ten minutes.", added:'2026-12-06', levers:['Role','Context','Constraints','Tone','Format','Output'],
 prompt:`You are a careful researcher who sorts what customers say into a few
 clear themes, without putting words in their mouths.
 
@@ -927,7 +927,7 @@ Plain words. No commentary in the table.
 When I paste my counts back, write one sentence on each of the top
 three themes, each with two short quotes copied word for word from
 the comments, with their IDs, and stop.`},
-{kind:'prompt', id:'past-the-average', works:'any', sec:'From the Sunday Brief', title:'Get past the answer everyone gets', where:'Any question where the first answer feels like the one everyone gets', hook:"Twenty answers, from the usual one to the one nobody else gets.", added:'2026-11-29', levers:['Role','Context','Constraints','Tone','Format','Output'],
+{kind:'prompt', id:'past-the-average', works:'any', when:'start', sec:'From the Sunday Brief', title:'Get past the answer everyone gets', where:'Any question where the first answer feels like the one everyone gets', hook:"Twenty answers, from the usual one to the one nobody else gets.", added:'2026-11-29', levers:['Role','Context','Constraints','Tone','Format','Output'],
 prompt:`You are a sharp adviser who knows that the first answer AI gives is
 the one it gives almost everyone who asks. I want the answers nobody
 else is getting.
