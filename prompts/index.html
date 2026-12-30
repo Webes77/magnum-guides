@@ -450,36 +450,174 @@ mark.ph{background:var(--tint);color:inherit;padding:0 2px}
 </style>
 <link rel="stylesheet" href="../assets/illustration.css">
 <link rel="stylesheet" href="../assets/topbar.css">
+<style>
+/* CALM SHELF, from 30 Dec. Search first, one list of shelves, one prompt at a
+   time. Nothing you read is under 16px, no tiny capital labels, no boxes in
+   boxes. It sits last so it wins; the older rules above still place things. */
+html{overflow-x:clip}
+body{font-size:18px}
+.masthead{border-bottom:0;padding:54px 0 60px}
+.masthead h1{font-size:clamp(46px,7vw,80px);line-height:1;margin:0;color:#FFFFFF}
+.masthead h1 em{color:var(--coral-bright)}
+.masthead p{font-size:20px;color:#F4F1EA;margin:14px 0 28px}
+.masthead .search{display:block;max-width:640px;margin:0;border:0;padding:0;background:none}
+.search:focus-within{outline:0}
+.search label{display:block;font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;color:#F4F1EA;margin-bottom:8px}
+.search input{display:block;width:100%;background:#FFFFFF;font-size:20px;font-weight:500;padding:17px 18px;border-radius:0;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--mute);opacity:1}
+.search input:focus{outline:4px solid var(--coral-bright)}
+.oncard .masthead{display:none}
+main{padding:0 0 60px}
+.wrap{max-width:1000px}
+.clist{display:block;margin:0 0 56px}
+.cfirst{background:var(--tint);margin:0 calc(50% - 50vw) 60px;padding:52px calc(50vw - 50%) 56px}
+.cfirst h2,.ch{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,44px);line-height:1.05;text-transform:uppercase;margin:0 0 26px}
+.ch{margin:56px 0 24px}
+.cfirst+.ch{margin-top:0}
+.cfirst ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cfirst a{display:block;text-decoration:none;color:var(--ink)}
+.cfirst b{display:block;font-size:24px;line-height:1.2;text-decoration:underline;text-decoration-color:var(--rust);text-decoration-thickness:3px;text-underline-offset:6px;margin-bottom:12px}
+.cfirst a:hover b{text-decoration-color:var(--ink)}
+.cgroup{border:0;border-top:2px solid var(--ink);background:none}
+.ch+.cgroup{border-top-width:2px}
+.cgroup:has(+.ch),.cgroup:last-child{border-bottom:2px solid var(--ink)}
+.cgroup summary{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:26px;align-items:center;padding:16px 0}
+.cgroup summary::after{content:"+";font-family:var(--display);font-size:40px;line-height:1;color:var(--coral-text)}
+.cgroup[open] summary::after{content:"\2212"}
+.cgroup .cpic{aspect-ratio:16/9;border:0;background:var(--navy)}
+.cgroup .cbar,.cgroup summary:hover .cbar{display:block;background:none;color:var(--ink);padding:0;border:0}
+.cgroup .cbar b{display:block;font-size:28px;line-height:1.15;text-transform:none;letter-spacing:0}
+.cgroup summary:hover .cbar b{color:var(--coral-text)}
+.cgroup .cbar small{display:block;font-size:18px;line-height:1.4;margin-top:4px}
+.cgroup .cbar span.cn{display:block;font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:4px}
+.cgroup .cbar span.cn::after,.cgroup[open] .cbar span.cn::after{content:none}
+.cgroup ul{padding:0 0 26px 226px}
+.citem{font-size:19px;padding:14px 0;gap:16px;border-color:rgba(30,27,23,.18)}
+.citem b{font-weight:600}
+.citem i{font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none}
+.citem::after{font-size:26px}
+.cnone{font-size:20px;padding:48px 0;margin:0}
+/* The primers, folded, at the foot */
+.about.primer{max-width:none;border:0;border-top:2px solid var(--ink);background:none;padding:0;margin:0}
+.about.primer+.about.primer{margin:0;border-bottom:2px solid var(--ink)}
+.about.primer summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
+.about.primer summary::-webkit-details-marker{display:none}
+.about.primer summary::after{content:"+";font-family:var(--display);font-size:40px;line-height:1;color:var(--coral-text)}
+.about.primer[open] summary::after{content:"\2212"}
+.about.primer h2{font-size:26px;text-transform:none;margin:0;line-height:1.2}
+.about.primer>p,.about ol.levers-list{max-width:40em}
+.about.primer>p{font-size:18px;margin:0 0 16px}
+.about.primer>p:last-child{padding-bottom:14px}
+.about ol.levers-list li{font-size:18px;padding:14px 0}
+.about ol.levers-list li i{font-size:20px;text-transform:none;letter-spacing:0;color:var(--coral-text)}
+/* No second copy of the picture at the foot */
+.ill{display:none}
+/* ONE PROMPT */
+.cback{position:static;border:0;padding:22px 0 0;margin:0 0 20px;background:none}
+.cback a,.cback a:hover{background:none;border:0;padding:6px 0;color:var(--coral-text);font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:4px}
+/* A long scroll margin keeps a card link at the top of the page, title showing. */
+.pane{scroll-margin-top:1200px}
+#shelf{margin:0 auto}
+#shelf .grid{max-width:none}
+#shelf section,#shelf .subgroup{margin-bottom:0}
+.pane{border:0;background:none}
+.pane-head{display:block;background:none;color:var(--ink);border:0;padding:0 0 28px}
+.pane-head h3{font-size:clamp(36px,5.4vw,56px);font-weight:700;line-height:1.04;letter-spacing:0}
+.pane-head h3 a:hover{color:inherit}
+.pane-head .hook{color:var(--ink);font-size:21px;line-height:1.4;margin-top:14px;max-width:34em}
+.pane-head .where{color:var(--ink);font-size:18px;font-weight:500;margin-top:8px;max-width:38em}
+.pane-head .meta{margin-top:8px}
+.pane-head .meta i.wany,.pane-head .meta i.wcl{background:none;border:0;padding:0;color:var(--mute);font-family:var(--sans);font-weight:500;font-size:17px;letter-spacing:0;text-transform:none}
+.pane-head .meta i.new{display:none}
+.btns{margin-top:24px;gap:22px;align-items:center;flex-direction:row-reverse;justify-content:flex-end}
+.copy,.expand,.pane-head .copy:hover{font-family:var(--sans);font-weight:700;font-size:19px;line-height:1.3;letter-spacing:0;text-transform:none}
+.copy{border:0;padding:16px 28px}
+.pane-head .copy:hover{background:var(--ink);color:#FFFFFF}
+.copy.done,.pane-head .copy.done{background:var(--navy);color:#FFFFFF}
+.expand,.expand:hover{border:0;padding:10px 0;font-weight:600;font-size:18px;color:var(--coral-text);text-decoration:underline;text-underline-offset:4px}
+#reader .expand{color:#FFFFFF}
+.reasons{border:0;border-top:2px solid var(--ink);background:none}
+.reasons summary{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:0;text-transform:none;padding:18px 0}
+.reasons summary::after{content:"+";font-size:36px;line-height:1}
+.reasons[open] summary::after{content:"\2212"}
+.brief{background:none;padding:0 0 26px}
+.reasons .brief{padding-top:0}
+.brief .bq{font-size:22px}
+.brief .bq span,.brief .brow span,.bslabel{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+.brief .brow p,.bsteps li{font-size:18px}
+.plabel{background:none;border-top:2px solid var(--ink);padding:18px 0 0;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.plabel.steps-label{color:var(--ink)}
+.plabel span{font-family:var(--sans);font-weight:500;font-size:17px;letter-spacing:0;text-transform:none;color:var(--mute)}
+.pnote{background:none;padding:6px 0 0;font-size:17px;max-width:40em}
+.pnote b{font-size:16px}
+.prewrap{border:2px solid var(--ink);margin-top:16px}
+.prewrap pre{font-size:17px;line-height:1.65;padding:24px 26px 34px;max-height:none}
+.prewrap::after{content:none}
+.pane .steps{background:none;padding:14px 0 0}
+.steps li{font-size:19px;padding:16px 0;grid-template-columns:52px 1fr}
+.steps li::before{content:counter(s);font-weight:700;font-size:34px;line-height:.9}
+.steps li b{font-family:var(--sans);font-weight:700;font-size:inherit;letter-spacing:0;border:0;background:none;padding:0}
+.filler,.builder{background:none;border:0;border-top:2px solid var(--ink);padding:18px 0 28px}
+.flabel{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.flabel span{font-family:var(--sans);font-weight:500;font-size:17px;letter-spacing:0}
+.fgrid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 24px}
+.fgrid label>span{font-size:17px}
+.fgrid input,.fgrid select{font-family:var(--sans);font-size:18px;font-weight:500;background:#FFFFFF;border-color:var(--ink);padding:12px;border-radius:0}
+.fgrid input::placeholder{color:transparent}
+.bhint,.bfoot{font-size:18px}
+.blever{font-size:22px;letter-spacing:0;text-transform:none}
+.brow6{padding:18px 0}
+.brow6 p{font-family:var(--sans);font-size:19px}
+footer .wrap{font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none}
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .masthead{padding:36px 0 40px}
+  .cfirst{padding-top:44px;padding-bottom:48px;margin-bottom:48px}
+  .cfirst ol{grid-template-columns:1fr;gap:24px}
+  .cgroup summary{grid-template-columns:104px minmax(0,1fr) auto;gap:16px;padding:14px 0}
+  .cgroup .cpic{aspect-ratio:1/1}
+  .cgroup .cpic img{height:104%}
+  .cgroup .cbar b{font-size:23px}
+  .cgroup .cbar small{font-size:16px}
+  .cgroup ul{padding:0 0 20px}
+  .citem{font-size:18px}
+  .btns{flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .copy{font-size:20px}
+  .expand{align-self:flex-start}
+  .prewrap{margin:14px -20px 0;border-width:2px 0}
+  .prewrap pre{padding:22px 20px 30px;font-size:16px}
+  .brow6 p{font-size:18px}
+}
+</style>
 </head>
 <body style="background:#FFFFFF">
 <header class="mtb"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/" aria-current="page">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 
 <header class="masthead">
   <div class="wrap">
-    <div class="brand">Magnum AI</div>
-    <h1>Prompt<br><em>Shelf</em></h1>
-    <p>Every prompt from the courses, in one place and ready to copy. Take one, change the bracketed bits, use it today.</p>
+    <h1>Prompt <em>Shelf</em></h1>
+    <p>Find the job. Copy the prompt. Use it today.</p>
+    <div class="search" role="search"><label for="q">Find a prompt</label><input id="q" type="search" autocomplete="off"></div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <a class="back" href="../index.html">&larr; Back to the members area</a>
   <figure class="ill">
     <img src="../assets/illustrations/prompts.jpg" alt="A cartoon café worker reaches for one jar on a long shelf of jars while a colleague waits with his cup." width="1376" height="768" decoding="async">
     <figcaption>Illustration: Magnum AI</figcaption>
   </figure>
 
-  <div class="about primer">
-    <h2>How to use the <em>shelf</em></h2>
+  <details class="about primer">
+    <summary><h2>How to use the shelf</h2></summary>
     <p class="pintro">Pick the job in front of you and find the card for it. Copy the prompt, paste it into a new chat and send. Most people only ask AI to find or write something. These cards also get it to summarise, interview, analyse, coach and critique.</p>
     <p>Not sure yet what you want? Run <a href="#talk-it-out">Talk-It-Out</a>. It asks you questions one at a time until it has the whole brief. It's like letting a new staff member interview you instead of handing them a manual they'll skim.</p>
     <p>Want the same expert every time? Four of the cards come from my Role Pack library. Paste one into a project and it stays that expert whenever you open it.</p>
-    <p>Writing a brief for one job from scratch? Use the checklist in the next box.</p>
-  </div>
+    <p>Writing a brief for one job from scratch? Use the checklist below.</p>
+  </details>
 
-  <div class="about primer checklist">
-    <h2>A checklist for briefing <em>one task</em></h2>
+  <details class="about primer checklist">
+    <summary><h2>A checklist for briefing one task</h2></summary>
     <p class="pintro">Six lines, one per lever, top to bottom. Fill in the blanks and send. Nothing to say on a line? Leave it out. When an answer comes back weak, look for the thin line.</p>
     <ol class="levers-list">
       <li><i>Role</i><span><b>You are a ___ who works with ___.</b> A real job and its field. Nothing more.</span></li>
@@ -490,7 +628,7 @@ mark.ph{background:var(--tint);color:inherit;padding:0 2px}
       <li><i>Output</i><span><b>Give me ___. Then stop.</b> The finished thing, and where it ends. Without a stopping point, it pads.</span></li>
     </ol>
     <p><a href="#six-lines">Fill in six lines</a> is the blank version to copy. <a href="../ai-foundations/">Session one</a> teaches all six properly.</p>
-  </div>
+  </details>
 
   <div class="about" id="howto" hidden>
     <h2>How to use <em>a card</em></h2>
@@ -508,7 +646,6 @@ mark.ph{background:var(--tint);color:inherit;padding:0 2px}
     <div class="sindex" id="sindex" hidden></div>
   </div>
 
-  <div class="search" role="search"><label for="q">Search the shelf</label><input id="q" type="search" autocomplete="off" placeholder="Try quote, invoice, Instagram, meeting"></div>
 
   <div class="vault" id="vault" aria-label="Choose a moment or an area">
     <div class="label">Where are you?</div>
@@ -4288,16 +4425,16 @@ checkMore();
   window.removeEventListener('hashchange',openHash); openHash=()=>false;
   const main=document.querySelector('main');
   const q0=document.getElementById('q'),q=q0.cloneNode(true);q0.replaceWith(q);
-  q.placeholder='quote, email, Instagram, meeting';
+  q.placeholder='quote, email, meeting';
   document.querySelector('.search label').textContent='Find a prompt';
   const shelf=document.getElementById('shelf');
   // contents list
   const list=document.createElement('div');list.className='clist';list.id='clist';
   const AREA_NOTE={research:'Before you commit money, time or your reputation.',learning:'Turn any AI into a tutor for something new.',workforce:'Build a team of AI agents in Claude Code, step by step.'};
-  const BUB='<svg aria-label="Chat bubble" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H40 A2 2 0 0 1 42 12 V30 A2 2 0 0 1 40 32 H22 L14 40 V32 H8 A2 2 0 0 1 6 30 V12 A2 2 0 0 1 8 10 Z"/><path d="M14 19 H34 M14 25 H26"/></svg>',TICK='<svg aria-label="Tick" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M15 24 L21 31 L33 17"/></svg>';
-  const item=c=>{const w=(c.works||'').split(':')[0];return `<li><a class="citem" href="#${esc(c.id)}" data-id="${esc(c.id)}">${c.kind==='recipe'?TICK:BUB}<b>${esc(c.title)}</b>${w==='claude'?'<i>Claude only</i>':''}</a></li>`;};
-  const PIC={start:'start','before-acting':'before',setup:'setup',weekly:'weekly',monthly:'monthly',research:'research',learning:'learning',workforce:'workforce'};
-  const group=(key,name,note,cards)=>cards.length?`<details class="cgroup"><summary>${PIC[key]?`<span class="cpic"><img src="../assets/illustrations/shelf-${PIC[key]}.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>`:''}<span class="cbar"><b>${esc(name)}</b><span>${cards.length}</span></span></summary><ul>${cards.map(item).join('')}</ul></details>`:'';
+  const item=c=>{const w=(c.works||'').split(':')[0],n=[c.kind==='recipe'?'Steps':'',w==='claude'?'Claude only':''].filter(Boolean).join(', ');return `<li><a class="citem" href="#${esc(c.id)}" data-id="${esc(c.id)}"><b>${esc(c.title)}</b>${n?`<i>${n}</i>`:''}</a></li>`;};
+  const PIC={start:'start','before-acting':'before',setup:'setup',weekly:'weekly',monthly:'monthly',research:'research',learning:'learning',workforce:'workforce','new':'new'};
+  const LINE={start:'Paste one of these first.','before-acting':'Check it before you send, sign or pay.',setup:'Do it once, then leave it alone.',weekly:'Jobs that come round each week.',monthly:'Jobs that come round each month.','new':'Just added.'};
+  const group=(key,name,note,cards)=>cards.length?`<details class="cgroup"><summary><span class="cpic">${PIC[key]?`<img src="../assets/illustrations/${key==='new'?'prompts':'shelf-'+PIC[key]}.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">`:''}</span><span class="cbar"><b>${esc(name)}</b><small>${esc(LINE[key]||note)}</small><span class="cn">${cards.length} prompts</span></span></summary><ul>${cards.map(item).join('')}</ul></details>`:'';
   // Shelf order, 17 Nov: the way to work first, then everyday jobs, then specialist ones.
   // A card not listed here (a new Sunday Brief card) lands at the end of its shelf.
   const ORDER={
@@ -4307,42 +4444,46 @@ checkMore();
     weekly:['monday-brief','scheduled-review','scheduled-job','projects-first-batch','coach-my-calls','week-to-timesheet','week-in-the-queue','social-autopilot','friday-enquiries-bot'],
     monthly:['monthly-review','business-folder-audit','find-the-leaks','warm-contacts','folder-to-spreadsheet','voice-tune','ai-search-check']};
   const ordered=(k,cards)=>{const o=ORDER[k]||[],at=c=>{const i=o.indexOf(c.id);return i<0?o.length+S.indexOf(c):i;};return cards.slice().sort((a,b)=>at(a)-at(b));};
-  list.innerHTML=`<p class="chow">Pick a shelf, then tap the job you need.<span>${BUB} A prompt to copy</span><span>${TICK} Steps to follow</span></p>`+present.when.map(k=>group(k,label(WHENS,k),WHEN_NOTES[k]||'',ordered(k,S.filter(c=>!c.station&&whenOf(c)===k)))).join('')+
-    stationKeys.map(k=>group(k,label(STATIONS,k),AREA_NOTE[k]||'',S.filter(c=>c.station===k))).join('');
+  const first=['talk-it-out','fix-the-yes-man','six-lines'].map(id=>S.find(c=>c.id===id)).filter(Boolean);
+  list.innerHTML=`<div class="cfirst"><h2>Not sure? Start with one of these</h2><ol>${first.map(c=>`<li><a href="#${esc(c.id)}"><b>${esc(c.title)}</b><span>${esc(c.hook||'')}</span></a></li>`).join('')}</ol></div>`+
+    '<h2 class="ch">What are you doing?</h2>'+present.when.map(k=>group(k,label(WHENS,k),WHEN_NOTES[k]||'',ordered(k,S.filter(c=>!c.station&&whenOf(c)===k)))).join('')+
+    '<h2 class="ch">Or pick a subject</h2>'+stationKeys.map(k=>group(k,label(STATIONS,k),AREA_NOTE[k]||'',S.filter(c=>c.station===k))).join('');
   const none=document.createElement('p');none.className='cnone';none.hidden=true;none.textContent='Nothing matches that. Try one plain word, like quote or email.';
-  const back=document.createElement('div');back.className='cback';back.hidden=true;back.innerHTML='<a href="#">&larr; All prompts</a><span id="cwhere"></span>';
+  const back=document.createElement('div');back.className='cback';back.hidden=true;back.innerHTML='<a href="#">&larr; All prompts</a>';
   const search=document.querySelector('.search');
-  search.after(none);none.after(list);shelf.before(back);
+  shelf.before(none);shelf.before(list);shelf.before(back);
   // the primers move under the list, so the list is the first thing you meet
   const ill=document.querySelector('.ill');const ab=[...document.querySelectorAll('.about.primer')];[...ab].reverse().forEach(a=>shelf.after(a));if(ill){ab.push(ill);shelf.after(ill);}
   let listY=0;
   function showList(){
-    back.hidden=true;shelf.hidden=true;search.hidden=false;list.hidden=false;ab.forEach(a=>a.hidden=false);
+    document.body.classList.remove('oncard');back.hidden=true;shelf.hidden=true;search.hidden=false;list.hidden=false;ab.forEach(a=>a.hidden=false);
     filterList();window.scrollTo({top:listY,behavior:'instant'});
   }
   function showCard(id){
     const c=S.find(x=>x.id===id),pane=document.getElementById(id);if(!c||!pane)return showList();
     if(!list.hidden)listY=window.scrollY;
     list.hidden=true;none.hidden=true;search.hidden=true;ab.forEach(a=>a.hidden=true);
-    shelf.hidden=false;
+    document.body.classList.add('oncard');shelf.hidden=false;
     document.querySelectorAll('#shelf .pane').forEach(p=>p.hidden=p!==pane);
     document.querySelectorAll('#shelf .subgroup').forEach(g=>g.hidden=!g.contains(pane));
     document.querySelectorAll('#shelf section').forEach(sec=>sec.hidden=!sec.contains(pane));
-    document.getElementById('cwhere').textContent=c.station?label(STATIONS,c.station):label(WHENS,whenOf(c));
     back.hidden=false;
-    window.scrollTo({top:back.getBoundingClientRect().top+window.scrollY-8,behavior:'instant'});
+    window.scrollTo({top:0,behavior:'instant'});
     checkMore();
   }
   let searched=false;
   function filterList(){
     const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
     list.querySelectorAll('.citem').forEach(a=>{const li=a.parentNode;const c=S.find(x=>x.id===a.dataset.id),hay=[c.title,c.hook,c.where,c.sec].join(' ').toLowerCase();const ok=words.every(w=>hay.includes(w));li.hidden=!ok;if(ok)n++;});
-    list.querySelectorAll('.cgroup').forEach(g=>{const k=g.querySelectorAll('li:not([hidden])').length;g.hidden=!k;g.querySelector('.cbar span').textContent=k;if(words.length)g.open=k>0;else if(searched)g.open=false;});searched=words.length>0;
+    list.querySelectorAll('.cgroup').forEach(g=>{const k=g.querySelectorAll('li:not([hidden])').length;g.hidden=!k;g.querySelector('.cn').textContent=k+(k===1?' prompt':' prompts');if(words.length)g.open=k>0;else if(searched)g.open=false;});searched=words.length>0;
+    list.querySelectorAll('.cfirst,.ch').forEach(x=>x.hidden=words.length>0);
     none.hidden=n>0;
   }
   q.addEventListener('input',filterList);
   function route(){const h=decodeURIComponent(location.hash.slice(1));h?showCard(h):showList();}
   window.addEventListener('hashchange',route);
+  // The front page sends its search here as ?q=
+  const asked=new URLSearchParams(location.search).get('q');if(asked)q.value=asked;
   route();
 })();
 </script>
