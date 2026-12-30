@@ -53,7 +53,8 @@ These are absolute. Do not relitigate them.
    content never was headcount of exactly one; it was scale and permanent
    complexity, and that half stands.
 8. Never change a URL after it has been sent to a client.
-9. Never commit scope or pricing without James signing off.
+9. Never commit scope or pricing without James signing off. This means
+   Magnum's own. A vendor's price that has changed gets updated.
 10. Anything interface-heavy about Claude, Cowork, or Anthropic products is
     search-verified before it ships. Training knowledge is months behind.
     The primary docs (`support.claude.com`, `anthropic.com`) are blocked from
@@ -73,6 +74,12 @@ These are absolute. Do not relitigate them.
     Anthropic's own current documentation. The one genuine gap was settled
     in one sentence from James's own memory. Ask him a question when only he
     holds the answer, and make it a question, not a task.
+    No out-of-date information stays live. James, 30 Dec 2026: "We will not
+    keep any out-of-date or old information." A session or routine that
+    proves something stale fixes it in the same run: labels, menu paths,
+    dated notices, old product names, facts inside prompts, vendor prices,
+    whole pages. It does not log it, park it or ask him first. It reports
+    what it did. Hard rules 8 and 9 still hold.
 11. A prompt on a slide is never shrunk, condensed, cut or reflowed to make
     it fit. Prompt text holds a floor of 15 real pixels at any window size
     (14 for the points beside it); a small window scrolls the pane and
@@ -4462,3 +4469,5 @@ The walkthrough deck is 27 slides and runs Projects first, then Duet, on James's
 **The Field Note goes out as one bulk WhatsApp send, 28 Dec, on James's word.** His app only offers Allow once, so 32 single messages meant 32 approvals. When he types send it, Remy's run now creates one Blueticks campaign to the Field Note list (picture in `media_url`, message in `text`, never `media_caption`), which he approves once. It carries the Powered by Blueticks line, which he accepted. His own WhatsApp copy still comes first and nothing goes to clients without his yes. This replaces the single-messages rule of 22 Nov. The same day the live task (`trig_016pPJPsm8D3yUZs81wquraU`) became a short pointer that reads `notes/field-note-prompt.md` from main, the way the newsletter tasks do, so **that file is now the only copy: edit it, push main, and the next run uses it.** `notes/field-note-paste-in.txt` is a plain copy of the body.
 
 **The fact check is weekly, 28 Dec, on James's word.** Tuesdays 7am Gold Coast, at least 60 rows a run (50 of them the oldest), so the whole register gets checked about once a month; the 1 Dec run took about three minutes and did 33 of 233. It opens the vendor's own page first: Anthropic's, OpenAI's, Buffer's and Wispr's pages all opened from the sandbox on 28 Dec, so the older notes here saying those hosts are blocked are out of date. A page changes only on the vendor's own words or two separate sources, each fix is read back and the rest of the site searched for the same mistake, and a quiet week sends no email. The live task (`trig_01Ug88bf3JAkccEhX6f7Nd2x`) is a pointer to `notes/fact-check-prompt.md` on main, which is the only copy.
+
+**The Task Work guide is rebuilt for the merged Claude, 30 Dec, on James's word, and out-of-date information no longer waits for him.** `cowork/` keeps its URL, ids, five prompts and look. Chat and Cowork are one Claude, so there is no mode to pick; one short line covers accounts that still show both, because Pro, Max and Ultra are still being moved in stages. Two errors nobody had caught came out in the rebuild: the page said nothing is copied when you grant a folder (Claude takes a copy of each file it reads), and that Claude asks before each step (most accounts now start on Auto, so step 3 is now Set it to Manual). A scheduled job that uses a folder on the computer needs it awake, so the scheduled-job prompt now offers a Google Drive folder. The old name went from the other pages, four prompt labels ("Runs as a task"), Fine-Tune's audit prompt, one deck figure and five share cards, all re-rendered. "Cloud routine" is "cloud scheduled task" in `agent-workforce/`, its three shelf twins and one `brand-dna/` prompt. `new-projects/` and `duet/` gained what the 29 Dec check had only noted. Hard rules 9 and 10 and `notes/fact-check-prompt.md` carry the new rule: the Tuesday run rebuilds stale pages, corrects facts inside prompts and updates vendor prices itself, and only Magnum's own prices and failed checks go to James. Not done: the Brand DNA kit and Brand Studio prompt copies in Drive still say "cloud routine", which Claude still understands.

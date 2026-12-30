@@ -192,7 +192,7 @@
 <header class="masthead"><div class="wrap">
     <h1>The new Projects <em>(beta)</em></h1>
     <p class="sub">A project used to hold your files. Now it takes a job, splits it into pieces and works through them while you do something else. This is what changed, how to move a project you already have across, and how to run it.</p>
-    <p class="meta">Beta on every paid plan · Checked 15 Dec 2026</p>
+    <p class="meta">Beta on every paid plan · Checked 30 Dec 2026</p>
   </div></header>
   <div class="wrap">
 
@@ -206,7 +206,7 @@
     <h2>If you already use projects in chat, start here</h2>
     <p>The new Projects now sits inside the Claude you already use, on every paid plan. When I opened Projects on 15 December, Claude offered to upgrade my classic projects. Expect the same on yours.</p>
     <p>Upgrading copies your instructions, files and memory into a new project. Your original is archived, not deleted, and its <span class="ui">Restore</span> button brings it back. <a href="#p2">Stage 2</a> walks you through it.</p>
-    <p>You do not have to upgrade. Classic projects keep working, and <a href="../projects/">Set Up a Project Properly</a> still teaches them.</p>
+    <p>You do not have to upgrade today. Classic projects keep working, but on Pro, Max and Ultra Anthropic has started moving some across itself. If you used the project in the last 30 days, it emails you first. Until then, <a href="../projects/">Set Up a Project Properly</a> still teaches them.</p>
   </div>
 
   <div class="short">
@@ -380,7 +380,7 @@
         <li>Read the confirmation and confirm.</li>
         <li>Wait for the new project to open.</li>
       </ol>
-      <p class="note"><b>Why.</b> The upgrade makes a new project with copies of your instructions, files and memory, and archives the original. You can bring the original back with its <span class="ui">Restore</span> button, but anything you did in the new project stays in the new one.</p>
+      <p class="note"><b>Why.</b> The upgrade makes a new project with copies of your instructions, files and memory, and archives the original. You can bring the original back with its <span class="ui">Restore</span> button, but anything you did in the new project stays in the new one. Do not delete the original. Its old chats would be deleted for good, from the new project too.</p>
       <p class="note"><b>Note.</b> Only the person who created a project can upgrade it. Shared projects, archived projects and some projects with scheduled tasks or a folder on your computer can't be upgraded yet. Claude tells you why when it says no.</p>
       <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>The new project is open and the original shows as archived.</span></label>
     </div>
@@ -466,7 +466,7 @@ Don't send or post anything. Put each result in a file I can review.</pre>
         <li>Select <span class="ui">Move to project</span>.</li>
         <li>Pick the project and confirm.</li>
       </ol>
-      <p class="note"><b>Why.</b> The chat continues as a thread, with its messages and files. The original goes to Archived in your chat list. Move to project is on Pro, Max, Ultra and Team plans once you have the new Projects. It is not on Enterprise.</p>
+      <p class="note"><b>Why.</b> The chat continues as a thread, with its messages and files. The original goes to Archived in your chat list, and Claude deletes it 14 days later at the earliest. The thread stays. Move to project is on Pro, Max, Ultra and Team plans once you have the new Projects. It is not on Enterprise.</p>
       <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>The chat shows as a thread in the project, or you have confirmed the option isn't on your account yet.</span></label>
     </div>
 
@@ -683,7 +683,7 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <table class="stack">
         <thead><tr><th>Tab</th><th>What is in it</th><th>What to do with it</th></tr></thead>
         <tbody>
-          <tr><td>General</td><td data-l="What is in it">Name and icon. <b>Coordinator</b>: the model for the project chat. <b>Threads</b>: the model and effort for new threads. <b>Project instructions</b>, up to 16,000 characters. <b>Continue threads automatically when usage limits reset</b>, on by default</td><td data-l="What to do with it">Keep the instructions current: every new thread starts from them. Pick a lighter model for Threads if usage is tight. Switch the last one off if you do not want work restarting by itself</td></tr>
+          <tr><td>General</td><td data-l="What is in it">Name and icon. <b>Coordinator</b>: the model for the project chat. <b>Threads</b>: the model and effort for new threads. <b>Project instructions</b>, up to 16,000 characters. <b>Continue threads automatically when usage limits reset</b>, on by default. <b>Let this project and other projects message each other</b>, on by default. <b>Let Claude access this project from elsewhere</b>, off by default</td><td data-l="What to do with it">Keep the instructions current: every new thread starts from them. Pick a lighter model for Threads if usage is tight. Switch the last one off if you do not want work restarting by itself</td></tr>
           <tr><td>Memory</td><td data-l="What is in it"><b>Initial goal</b>, one line. The memory files Claude writes as it works, listed under Auto memory, with MEMORY.md as the index</td><td data-l="What to do with it">Read them now and then. You can delete any file except MEMORY.md. To change what it knows, tell Claude what to forget and what to remember instead</td></tr>
           <tr><td>Environment</td><td data-l="What is in it">The repositories and cloud environment threads use, and the folders on your computer Claude may use without asking</td><td data-l="What to do with it">For software work and for threads on your own computer. A project that writes documents can leave this tab alone</td></tr>
           <tr><td>Usage</td><td data-l="What is in it">How much each thread used, and how much went to the project chat</td><td data-l="What to do with it">Check it after your first few jobs, then when you get near a limit</td></tr>
@@ -711,7 +711,7 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <li><strong>Folders.</strong> A project holds up to 10 folders and Google Drive folders combined. Single files do not count toward that. Hidden files in a folder are not added.</li>
       <li><strong>Copies, not links.</strong> A file you upload is a copy. When it changes on your computer, upload it again and choose <span class="ui">Replace</span>.</li>
       <li><strong>Connectors, skills and plugins.</strong> Threads use the connectors on your Claude account, and load the skills and plugins you have switched on there. There is nothing to add per project.</li>
-      <li><strong>Old chats.</strong> <span class="ui">Move to project</span> in a chat&rsquo;s menu brings it in as a thread. The original goes to Archived in your chat list, where you can delete it but can&rsquo;t unarchive it.</li>
+      <li><strong>Old chats.</strong> <span class="ui">Move to project</span> in a chat&rsquo;s menu brings it in as a thread. The original goes to Archived in your chat list, where you can&rsquo;t unarchive it. Claude deletes it 14 days later at the earliest, and the thread stays.</li>
     </ul>
     </details>
 
@@ -806,6 +806,7 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <table>
         <thead><tr><th>Date</th><th>What changed</th></tr></thead>
         <tbody>
+          <tr><td style="white-space:nowrap">30 Dec 2026</td><td>Checked against Anthropic&rsquo;s pages again. Added what happens to a chat you move in, why not to delete the original after an upgrade, two new switches under General, and that Anthropic now moves some projects itself.</td></tr>
           <tr><td style="white-space:nowrap">15 Dec 2026</td><td>Added two sections. Chat, project or Duet? says when to use each. Every part of a project goes through each box, tab and switch, checked against Anthropic&rsquo;s page the same day.</td></tr>
           <tr><td style="white-space:nowrap">15 Dec 2026</td><td>Rewritten for the December rollout. The new Projects is now on every paid plan and inside Claude chat, so the page opens with how to upgrade a classic project and adds eight stages with Done when boxes. The files pane is now called the Context tab, and Project instructions have moved to Project settings, General.</td></tr>
           <tr><td style="white-space:nowrap">22 Nov 2026</td><td>First version.</td></tr>
@@ -825,7 +826,7 @@ Don't send or post anything. Put each result in a file I can review.</pre>
   </div>
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
-  <span>Last checked · 15 December 2026</span>
+  <span>Last checked · 30 December 2026</span>
   <span><a href="../" style="color:inherit">Members area</a></span>
 </footer>
 <script>
