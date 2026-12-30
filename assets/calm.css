@@ -1,4 +1,4 @@
-/* Calm reading layout, trial on effort/ from 30 Dec 2026.
+/* Calm reading layout for the guides, from 30 Dec 2026. Approved by James on effort/.
    Loaded after site.css. The rules, so a page stays easy to read:
    1. One idea per band. Each band has its own ground, so you can see where you are.
    2. Nothing you read is under 17px. No tiny capital labels.
@@ -16,7 +16,7 @@ body.calm{font-size:18px;line-height:1.6;padding-bottom:0}
 .band.tint{background:var(--tint)}
 .band.navy{background:var(--navy);color:#F4F1EA}
 .band h2{font-size:clamp(34px,5.4vw,50px);font-weight:700;line-height:1.02;margin:0 0 14px;max-width:18em}
-.band.navy h2{color:#F4F1EA}
+.band.navy h2,.calm .band.navy p.label,.calm .band.navy .intro{color:#F4F1EA}
 .band .open{font-size:20px;line-height:1.5;margin:0 0 34px;max-width:34em}
 .band p a,.band li a{color:var(--coral-text)}
 .band.navy p a{color:var(--coral-bright)}
@@ -33,9 +33,9 @@ body.calm{font-size:18px;line-height:1.6;padding-bottom:0}
 .answers span{font-size:19px;order:1}
 .answers li{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .answers b small{display:block;font-family:var(--sans);font-weight:500;font-size:18px;line-height:1.5;color:#F4F1EA;margin-top:6px}
-.steps3{counter-reset:n;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.steps3 li{counter-increment:n;font-size:20px;line-height:1.45}
-.steps3 li::before{content:counter(n);display:block;font-family:var(--display);font-weight:700;font-size:64px;line-height:1;color:var(--rust);margin-bottom:12px}
+.rules3{counter-reset:n;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.rules3 li{counter-increment:n;font-size:20px;line-height:1.45}
+.rules3 li::before{content:counter(n);display:block;font-family:var(--display);font-weight:700;font-size:64px;line-height:1;color:var(--rust);margin-bottom:12px}
 /* Two tools side by side, still two columns on a phone. */
 .calm .match{min-width:0;table-layout:fixed}
 .calm .match th{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:0;text-transform:none;color:var(--ink);padding:0 16px 14px 0;border-bottom:3px solid var(--ink)}
@@ -61,10 +61,89 @@ body.calm{font-size:18px;line-height:1.6;padding-bottom:0}
 @media(max-width:700px){
   .band{padding:52px 20px 56px}
   .pairs li,.answers li{grid-template-columns:1fr}
-  .steps3{grid-template-columns:1fr;gap:26px}
-  .steps3 li{display:grid;grid-template-columns:52px 1fr;align-items:start}
-  .steps3 li::before{font-size:46px;margin:0}
+  .rules3{grid-template-columns:1fr;gap:26px}
+  .rules3 li{display:grid;grid-template-columns:52px 1fr;align-items:start}
+  .rules3 li::before{font-size:46px;margin:0}
   .calm .match th,.calm .match td{font-size:22px}
   .calm .hero img{width:calc(100% + 40px);max-width:none;margin:0 -20px;aspect-ratio:16/9}
+}
+/* ---- the older guide parts, calmed ------------------------------------ */
+.calm .label,.calm .band p.label{display:block;border:0;padding:0;font-size:clamp(34px,5.4vw,50px);font-weight:700;line-height:1.02;margin:0 0 14px;max-width:18em;text-wrap:balance}
+.calm .label::before{display:none}
+.calm .label+h2{font-family:var(--sans);font-size:20px;font-weight:500;line-height:1.5;letter-spacing:0;text-transform:none;margin:0 0 26px;max-width:34em}
+.calm .band h3{text-transform:none;font-size:28px;line-height:1.12}
+.calm .band p,.calm .band p.lead{font-size:18px;max-width:38em}
+.calm .band .open,.calm .band .label+h2{font-size:20px}
+.calm .band h3{margin:44px 0 16px}
+.calm .band .card h3,.calm .band .say h3{margin:0}
+.calm .band .folds .in h3{margin:24px 0 8px;font-size:22px}
+.calm .folds .in ul.pairs,.calm .folds .in .steps,.calm .folds .in .steps3,.calm .folds .in .card ul{padding-left:0}
+.calm .folds .in .pairs li,.calm .folds .in .card li{margin-bottom:0}
+.calm .cards{display:block}
+.calm .card{background:none;border:0;border-top:1px solid rgba(30,27,23,.18);padding:22px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 36px;align-content:start}
+.calm .card:first-child{border-top:0;padding-top:0}
+.calm .card .tag{grid-column:1;font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;color:var(--coral-text);margin:0}
+.calm .card h3{grid-column:1;margin:0;align-self:start}
+.calm .card>p:not(.tag),.calm .card>ul{grid-column:2;grid-row:1/span 2;font-size:18px;color:var(--ink)}
+.calm .card li{font-size:18px;color:var(--ink);padding:10px 0 10px 32px}
+.calm .card li:first-child{padding-top:0}
+.calm .card li::before{top:10px;font-size:18px}
+.calm .card li:first-child::before{top:0}
+.calm .card.hl{background:none}
+.calm .say,.calm .flag,.calm .gate{background:var(--tint);border:0;padding:22px 24px;margin:28px 0 0;max-width:38em;font-size:18px;color:var(--ink)}
+.calm .band.tint .say,.calm .band.tint .flag{background:#FFFFFF}
+.calm .say strong,.calm .flag strong,.calm .gate b{display:block;font-family:var(--display);font-weight:600;font-size:23px;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 6px}
+.calm .steps,.calm .steps3{list-style:none;counter-reset:s;margin:0 0 10px;padding:0;max-width:40em}
+.calm .steps>li,.calm .steps3>li{counter-increment:s;position:relative;padding:0 0 22px 54px;margin:0;border:0;font-size:18px;color:var(--ink)}
+.calm .steps>li::before,.calm .steps3>li::before{content:counter(s);position:absolute;left:0;top:-3px;font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:0;color:var(--rust)}
+.calm .band .steps h3,.calm .band .folds .in .steps h3{font-size:23px;margin:0 0 6px}
+.calm .steps p{font-size:18px;color:var(--ink);margin:0 0 8px}
+.calm .band .say a,.calm .band .flag a{color:var(--ink)}
+.calm .path{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.4;background:var(--tint);border:0;display:block;width:fit-content;padding:6px 12px;margin:0 0 10px}
+.calm .swipe{display:none}
+.calm .tablewrap{border:0;background:none}
+.calm th{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);padding:0 20px 12px 0}
+.calm td{font-size:18px;color:var(--ink);padding:18px 20px 18px 0}
+.calm td b{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.15}
+.calm .sources{border:0;padding:0;margin:0}
+.calm .sources p,.calm .sources li{font-size:17px}
+.calm .roster{list-style:none;margin:0;padding:0;border:0}
+.calm .roster li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 36px;padding:20px 0;border:0;border-top:1px solid rgba(30,27,23,.18)}
+.calm .roster li:first-child{border-top:0;padding-top:0}
+.calm .roster .who{font-family:var(--display);font-weight:600;line-height:1.1;font-size:28px}
+.calm .band .roster p{margin:0}
+.calm .roster .who span{display:block;font-family:var(--sans);font-weight:500;font-size:17px;letter-spacing:0;text-transform:none;color:var(--coral-text);margin:2px 0 0}
+.calm .roster p{font-size:18px;color:var(--ink)}
+.calm .note{border:0;padding:0;font-size:18px;color:var(--ink);margin:0 0 6px;max-width:38em}
+.calm .promptcard{scroll-margin-top:70px}
+.calm .promptcard summary b{color:var(--coral-text);margin-right:8px}
+.calm .promptcard summary small{display:block;font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.4;margin-top:4px;color:var(--ink)}
+.calm .promptcard .in{max-width:none}
+.calm .donewhen{background:var(--tint);border:0;padding:22px 24px;margin:26px 0 0;max-width:none}
+.calm .band.tint .donewhen{background:#FFFFFF}
+.calm .donewhen input{width:30px;height:30px}
+.calm .donewhen span{font-size:18px;color:var(--ink)}
+.calm .donewhen b{font-family:var(--display);font-weight:600;font-size:23px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 4px}
+.calm .figure{margin:28px 0 0}
+.calm figcaption{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
+/* The prompt card: plain header, and the text folds when the prompt has a fold. */
+html body.calm .prompt{margin:18px 0 22px}
+html body.calm .prompt::before{font:600 21px/1.2 var(--display);letter-spacing:0;text-transform:none;color:#F4F1EA;min-height:60px}
+html body.calm .prompt>.copy{font:600 17px/1 var(--sans);letter-spacing:0;text-transform:none;padding:12px 18px}
+html body.calm .prompt pre{font-size:16px}
+.calm .prompt details summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:17px;font-weight:600;color:var(--coral-text)}
+.calm .prompt details summary::-webkit-details-marker{display:none}
+.calm .prompt details summary::after{content:" +"}
+.calm .prompt details[open] summary::after{content:" \2212"}
+.calm .prompt details summary:hover,.calm .prompt details summary:focus-visible{color:var(--ink);text-decoration:underline;outline:none}
+@media(max-width:700px){
+  .calm .swipe{display:block}
+  .calm .card,.calm .roster li{grid-template-columns:1fr}
+  .calm .card>p:not(.tag),.calm .card>ul{grid-column:1;grid-row:auto;margin-top:6px}
+  .calm table.stack{min-width:0}
+  .calm .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .calm .stack tr{display:block;padding:18px 0;border-top:1px solid rgba(30,27,23,.18)}
+  .calm .stack td{display:block;padding:0 0 8px;border:0}
+  .calm .stack td[data-h]:not(:first-child)::before{content:attr(data-h) ": ";font-weight:600}
 }
 @media print{.band{padding:18px 0;margin:0;break-inside:avoid-page}.band.navy{background:#fff;color:#1E1B17}.band.navy h2,.answers b,.answers b small{color:#1E1B17}}

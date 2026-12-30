@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/calm.css">
 <style>
 /* House style. Tokens come from assets/site.css. --rust is coral for display
    type, fills and borders only; --coral-text carries anything under 18px.
@@ -238,19 +239,6 @@
   .sources-acc .job-body ul{padding-left:20px;margin:0;}
   .sources-acc .job-body p{font-size:14.5px;color:var(--char);}
 
-  /* ---- hero and letter ---------------------------------------------------- */
-  .hero{margin:0 0 64px;border:2px solid var(--ink);background:var(--paper-2);}
-  .hero img{display:block;width:100%;height:auto;}
-  .credit{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
-    padding:9px 14px;margin:0;border-top:2px solid var(--ink);background:var(--paper-2);max-width:none;}
-  .letter-body{max-width:66ch;}
-  .letter-body p{font-size:19px;line-height:1.62;color:var(--char);margin:0 0 20px;}
-  .letter-body p.drop::first-letter{font-family:var(--display);font-weight:700;font-size:4.4em;float:left;
-    line-height:.8;margin:7px 12px 0 0;color:var(--rust);}
-  .letter-body p.pull{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,4.6vw,46px);
-    line-height:1.02;color:var(--ink);border-left:8px solid var(--rust);padding:4px 0 4px 22px;margin:34px 0;max-width:18ch;}
-  .letter-body p.sign{font-family:var(--display);font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin:28px 0 0;}
-
   /* ---- tile marks, job pictures, the asked-about line --------------------- */
   .tile-head{display:flex;align-items:center;gap:12px;margin:0 0 10px;}
   .tile-head h3{margin:0;}
@@ -263,6 +251,112 @@
   .asked b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:4px;}
   @media(max-width:560px){.letter-body p{font-size:17.5px;}.mark{flex-basis:36px;height:36px;}}
 
+
+  /* ---- the calm layer, 30 Dec 2026. See assets/calm.css for the rules ---- */
+  .calm .checked{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;margin:0}
+  .calm .pull{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.4vw,42px)!important;line-height:1.08;color:var(--coral-text);margin:30px 0}
+  .calm .sign{font-family:var(--display);font-weight:600;font-size:26px!important}
+  .calm .intro{font-size:20px!important;line-height:1.5;margin:0 0 34px}
+  .calm .board{border:0;padding:0;background:none}
+  .calm .board-head{display:block;margin:0 0 34px}
+  .calm .board-head h3{text-transform:none;font-size:28px;margin:0}
+  .calm .board-head span{font-family:var(--sans);font-size:18px;letter-spacing:0;text-transform:none}
+  .calm .slot .sjob{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;margin:0 0 4px}
+  .calm .slot .name{text-transform:none;font-size:30px;line-height:1.05;margin:0 0 8px}
+  .calm .slot .name small{font-size:20px;color:var(--ink)}
+  .calm .slot.empty .name{color:var(--on-navy)}
+  .calm .slot .why,.calm .slot .also,.calm .slot .note{font-size:17px;color:var(--ink)}
+  .calm .slot.empty .why{color:var(--on-navy)}
+  .calm .slot .also,.calm .slot .note{border:0;padding:0}
+  .calm .slot .cost{font-family:var(--sans);font-size:17px;font-weight:600;border:0;padding:0}
+  .calm .slot .more,.calm .slot.empty a{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+  .calm .slot.empty a{color:var(--ink);margin-top:4px}
+  .calm .tip{display:block;background:none;border:0;padding:0;margin:0}
+  .calm .tip .k{display:none}
+  .calm .tip h3{text-transform:uppercase;font-size:clamp(34px,5.4vw,50px);line-height:1.02;margin:0 0 18px}
+  .calm .tip p{font-size:18px;color:var(--ink)}
+  .calm .quiz{border:0;background:none}
+  .calm .quiz-head{background:none;border:0;padding:0 0 12px;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+  .calm .quiz-head span{font-size:17px;letter-spacing:0;font-weight:500;color:var(--ink)}
+  .calm .steps-bar{padding:0 0 26px}
+  .calm .qbody{padding:0}
+  .calm .qnum{display:none}
+  .calm .qtext{text-transform:none;font-size:clamp(26px,4vw,32px)!important}
+  .calm .qhint{font-size:18px;color:var(--ink)}
+  .calm .opt{font-size:18px;font-weight:500;color:var(--ink);background:#FFFFFF;padding:16px}
+  .calm .next{font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;padding:14px 28px}
+  .calm .qback,.calm .again,.calm .head-again{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .calm .verdict{padding:30px 26px}
+  .calm .lean{display:none}
+  .calm .verdict h3{text-transform:none;margin:0 0 12px}
+  .calm .vrecap{font-size:18px;border:0;padding:0;color:var(--on-navy)}
+  .calm .mine{background:#FFFFFF}
+  .calm .tag{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none}
+  .calm .empties{background:#FFFFFF;border:0}
+  .calm .empties p{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .calm .empties li{font-size:17px;border:0;padding:0;margin-right:14px;color:var(--ink)}
+  .calm .vnext{border:0}
+  .calm .vnext p{font-size:17px}
+  .calm .prices{font-size:17px;color:var(--ink);margin:0 0 34px}
+  /* one row per job */
+  .calm .job{border:0;border-top:2px solid var(--ink);background:none;margin:0;scroll-margin-top:70px}
+  .calm .job>summary{padding:20px 44px 20px 0;display:block;position:relative}
+  .calm .job>summary:hover,.calm .job[open]>summary{background:none;border:0}
+  .calm .job>summary:hover .jt,.calm .job>summary:focus-visible .jt{color:var(--coral-text)}
+  .calm .job>summary .sign{position:absolute;right:0;top:20px;font-family:var(--display);font-size:32px;color:var(--coral-text)}
+  .calm .jt{display:block;text-transform:none;font-weight:600;font-size:26px}
+  .calm .jp,.calm .job[open]>summary .jp,.calm .job>summary:hover .jp{display:block;font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:6px}
+  .calm .job-body{background:none;padding:4px 0 44px}
+  .calm .jobpic img{border:0}
+  .calm .joblead{color:var(--ink)}
+  .calm .callout,.calm .callout.soft{display:block;background:var(--tint);border:0;padding:22px 24px}
+  .calm .callout b,.calm .callout.soft b{display:block;text-transform:none;font-weight:600;font-size:23px;color:var(--ink);margin:0 0 6px}
+  .calm .callout p,.calm .callout.soft p{font-size:18px;color:var(--ink)}
+  .calm .tiles,.calm .tiles.one,.calm .tiles.two,.calm .tiles.three{display:block;max-width:none;margin:0}
+  .calm .tile{display:block;border:0;border-top:1px solid rgba(30,27,23,.18);background:none;padding:26px 0;scroll-margin-top:70px}
+  .calm .tiles:first-child .tile:first-child{border-top:0;padding-top:0}
+  .calm .ribbon,.calm .ribbon.top,.calm .ribbon.if,.calm .ribbon.skip{background:none;border:0;padding:0;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--coral-text);margin:0 0 8px}
+  .calm .ribbon.skip{color:var(--ink)}
+  .calm .ribbon em{font-size:17px;margin:0;letter-spacing:0}
+  .calm .tile-body{display:block;padding:0}
+  .calm .band .tile h3,.calm .band .small .tile h3{text-transform:none;font-size:30px;font-weight:600;line-height:1.05;margin:0}
+  .calm .mark{border:0;background:none;flex-basis:32px;height:32px}
+  .calm .mark img{width:32px;height:32px}
+  .calm .mark.mono{display:none}
+  .calm .best,.calm .small .best{font-size:18px!important;margin:0 0 6px}
+  .calm .price{font-size:18px;font-weight:600;margin:0 0 4px}
+  .calm .take{border:0;margin:0}
+  .calm .take summary{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;padding:8px 0 0}
+  .calm .take p{color:var(--ink)}
+  .calm .take .watch b{font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;background:none;padding:0;margin:0}
+  .calm .take .watch b::after{content:":"}
+  .calm .facts{display:block;border:0;padding:0;margin:14px 0 0;max-width:38em}
+  .calm .facts div{padding:0 0 8px;font-size:18px;line-height:1.5}
+  .calm .facts dt,.calm .facts dd{display:inline;font-family:var(--sans);font-size:18px;letter-spacing:0;text-transform:none;color:var(--ink);padding:0}
+  .calm .facts dt{font-weight:600}
+  .calm .facts dt::after{content:":\00a0"}
+  .calm .mlist{border:0;background:none}
+  .calm .mrow{display:block;border-top:1px solid rgba(30,27,23,.18);padding:16px 0}
+  .calm .mname{display:block;text-transform:none;font-size:23px;margin:0 0 4px}
+  .calm .mname small{display:inline;font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);margin-left:10px}
+  .calm .mbest,.calm .mwhere{display:block;font-weight:500;font-family:var(--sans);font-size:18px;line-height:1.5;color:var(--ink)}
+  .calm .mwhere::before{content:"Where: ";font-weight:600;color:var(--ink)}
+  .calm .asked{border:0;padding:0;margin:26px 0 0;font-size:17px!important;color:var(--ink)}
+  .calm .asked b{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+  .calm .sources-acc .job-body li,.calm .sources-acc .job-body p{font-size:17px;color:var(--ink)}
+  @media(max-width:560px){
+    /* on a phone the board is a plain list, one tool under the next */
+    .calm #board .slots{gap:0}
+    .calm #board .slot{padding:20px 0;border-top:1px solid rgba(244,241,234,.22)}
+    .calm #board .slot:first-child{border-top:0;padding-top:0}
+    .calm #board .slot::before{display:none}
+    .calm #board .slot .tool{background:none;border:0;outline:0;padding:0}
+    .calm #board .slot .sjob,.calm #board .slot .why,.calm #board .slot .cost{color:var(--on-navy)}
+    .calm #board .slot .name,.calm #board .slot .name small{color:var(--coral-bright)}
+    .calm #board .slot .cost{margin:0}
+    .calm #board .slot.empty a{display:inline-block}
+  }
+
   @media print{
     html,body{background:#fff !important}
     .masthead,footer,.board,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -272,7 +366,7 @@
 </style>
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library">Guides</a><a href="../ai-tools/" aria-current="page">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
 
@@ -281,30 +375,28 @@
   <p class="checked">Prices checked 11 to 14 October 2026</p>
 </div></header>
 
-<div class="wrap">
+<div class="hero"><img src="../assets/illustrations/tools-hero.jpg" alt="A cartoon workshop shadow board: tools hang in painted outlines, and one outline in the middle is empty." width="1376" height="768" fetchpriority="high"></div>
 
-  <figure class="hero">
-    <img src="../assets/illustrations/tools-hero.jpg" alt="A cartoon workshop shadow board: tools hang in painted outlines, and one outline in the middle is empty." width="1376" height="768" fetchpriority="high">
-    <figcaption class="credit">Illustration: Magnum AI</figcaption>
-  </figure>
+
+  
 
   <!-- ============ BEFORE THE LIST ============ -->
-  <section id="letter">
+  <section class="band" id="letter"><div class="wrap">
     <p class="label">Before the list</p>
     <div class="letter-body">
-      <p class="drop">A builder sits down at the end of the financial year with his card statement and a highlighter. He&rsquo;s looking for fuel receipts. What he finds is AI.</p>
+      <p>A builder sits down at the end of the financial year with his card statement and a highlighter. He&rsquo;s looking for fuel receipts. What he finds is AI.</p>
       <p>ChatGPT. Claude. A video app he signed up to for one ad in March, still billing in October. A notetaker that joins calls he stopped having. A design tool someone set up for a flyer. About A$140 a month, and most weeks he opens two of them.</p>
       <p>None of them is a bad tool. He bought them the way you fill the back of a ute: one at a time, each for a good reason, never all laid out at once.</p>
       <p class="pull">Three tape measures, two hammers, no level.</p>
       <p>I try most new tools the week they land, so my own statement isn&rsquo;t one to wave around either. That&rsquo;s why this page starts with the job, not the tool. One tool per job, the ones I&rsquo;d hang on the wall, and the ones to rent for a month and hand back. And before any of it, check what you already pay for. Most small businesses already own half the AI they need.</p>
       <p class="sign">James</p>
     </div>
-  </section>
+  </div></section>
 
 
   <!-- ============ 01 MY BOARD ============ -->
-  <section id="board">
-    <p class="label" data-n="01">My shadow board</p>
+  <section class="band navy" id="board"><div class="wrap">
+    <p class="label">My shadow board</p>
     <p class="intro">Every good workshop has a shadow board. The outline of each tool is painted on the wall, so you can see at a glance what&rsquo;s there and what&rsquo;s missing. Here&rsquo;s mine. One tool for each job, and nothing hanging twice.</p>
 
     <div class="board">
@@ -348,6 +440,9 @@
         </div></div>
       </div>
     </div>
+  </div></section>
+
+  <section class="band tint" id="tip"><div class="wrap">
 
     <div class="tip">
       <div><p class="k">Tool tip</p><h3>Keep your regulars. Rent the rest.</h3></div>
@@ -356,27 +451,26 @@
         <p>And when a show you want is only on one service, you sign up for a month, watch it, and cancel. Do the same with AI. A run of videos for a launch? Take a video tool for a month, then cancel. That&rsquo;s why the cards below keep saying pay monthly.</p>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 02 THE PICKER ============ -->
-  <section id="picker">
-    <p class="label" data-n="02">Fill in your own board</p>
+  <section class="band white" id="picker"><div class="wrap">
+    <p class="label">Fill in your own board</p>
     <p class="intro">Tick the jobs you want help with and what you already pay for. You get a board of your own: what you already own, what&rsquo;s worth a new bill, and the jobs you can leave empty.</p>
     <div class="quiz">
       <div class="quiz-head" id="quizhead">Three questions <span>tap to tick, no typing</span></div>
       <div class="steps-bar" id="bar" aria-hidden="true"></div>
       <div id="quizout" aria-live="polite"></div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 03 THE TOOLS, JOB BY JOB ============ -->
-  <section id="tools">
-    <p class="label" data-n="03">Every tool, job by job</p>
+  <section class="band" id="tools"><div class="wrap">
+    <p class="label">Every tool, job by job</p>
     <p class="intro">41 tools and 15 picture and video models. Open the job you&rsquo;re working on.</p>
-    <nav class="chips" aria-label="Jobs"><a href="#job-main">Your main AI</a><a href="#job-inbox">Your inbox</a><a href="#job-phone">The phone</a><a href="#job-slides">Decks and proposals</a><a href="#job-talk">Talking, not typing</a><a href="#job-meet">Meeting notes</a><a href="#job-docs">Your own documents</a><a href="#job-images">Pictures</a><a href="#job-video">Short videos</a><a href="#job-shops">One-stop shops</a><a href="#job-social">Social posts</a><a href="#job-web">Your website</a><a href="#job-auto">Automation</a><a href="#job-whole">A whole job</a><a href="#job-built">Already in your software</a></nav>
     <p class="prices">Prices are what each company lists: Australian dollars where they list them, US dollars where they don&rsquo;t. GST is added at checkout unless it says included.</p>
 
-    <details class="job" id="job-main" open>
+    <details class="job" id="job-main">
       <summary><span class="jt">Your main AI</span><span class="jp">Claude &middot; ChatGPT</span><span class="sign"></span></summary>
       <div class="job-body">
         <figure class="jobpic"><img src="../assets/illustrations/tools-main.jpg" alt="A cartoon cafe owner leans on the counter at dawn, raising an eyebrow at her laptop." width="1376" height="768" loading="lazy" decoding="async"></figure>
@@ -387,8 +481,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/claude.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Claude</h3></div>
             <p class="best">Writing that sounds like a person, and long documents.</p>
-            <dl class="facts"><dt>Price</dt><dd>A$34 a month, GST included</dd><dt>Free plan</dt><dd>Yes, for light use. A busy day hits the limit</dd><dt>Also does</dt><dd>Slides and docs, and works inside Google Docs and Microsoft 365</dd></dl>
-            <details class="take"><summary>My take</summary><p>It&rsquo;s what I use every day, and what I teach. Put your business in a Project once and it stops needing the backstory.</p><p class="watch"><b>Watch for</b> It makes no photos or video. Pair it with something that does.</p></details>
+            <p class="price">A$34 a month, GST included</p>
+            <details class="take"><summary>My take, and the details</summary><p>It&rsquo;s what I use every day, and what I teach. Put your business in a Project once and it stops needing the backstory.</p><p class="watch"><b>Watch for</b> It makes no photos or video. Pair it with something that does.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, for light use. A busy day hits the limit</dd></div><div><dt>Also does</dt><dd>Slides and docs, and works inside Google Docs and Microsoft 365</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-chatgpt">
@@ -396,8 +490,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/openai.svg" alt="" width="26" height="26" loading="lazy"></span><h3>ChatGPT</h3></div>
             <p class="best">One app for words, pictures and voice.</p>
-            <dl class="facts"><dt>Price</dt><dd>US$20 a month, about A$30 to A$35</dd><dt>Free plan</dt><dd>Yes, on GPT-6 since 8 October, with ads</dd><dt>Also does</dt><dd>The best pictures with words on them, and a voice mode that talks back</dd></dl>
-            <details class="take"><summary>My take</summary><p>I use it alongside Claude, a lot of it for pictures. If you&rsquo;ll only pay for one tool and you want images too, this is the one.</p><p class="watch"><b>Watch for</b> It makes no video now. OpenAI closed Sora in April.</p></details>
+            <p class="price">US$20 a month, about A$30 to A$35</p>
+            <details class="take"><summary>My take, and the details</summary><p>I use it alongside Claude, a lot of it for pictures. If you&rsquo;ll only pay for one tool and you want images too, this is the one.</p><p class="watch"><b>Watch for</b> It makes no video now. OpenAI closed Sora in April.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, on GPT-6 since 8 October, with ads</dd></div><div><dt>Also does</dt><dd>The best pictures with words on them, and a voice mode that talks back</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -407,8 +501,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/gemini.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Gemini</h3></div>
             <p class="best">Already inside Gmail, Docs and Meet, and the best of the three at photos and video.</p>
-            <dl class="facts"><dt>Price</dt><dd>In Workspace Business Standard and up. On its own, A$7.99 or about A$33 a month</dd><dt>Free plan</dt><dd>Yes, on Google&rsquo;s lightest model since 9 October</dd></dl>
-            <details class="take"><summary>My take</summary><p>I use it for pictures and video. On Workspace, switch it on before you buy anything else.</p><p class="watch"><b>Watch for</b> Business Starter gets a thin version.</p></details>
+            <p class="price">In Workspace Business Standard and up. On its own, A$7.99 or about A$33 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>I use it for pictures and video. On Workspace, switch it on before you buy anything else.</p><p class="watch"><b>Watch for</b> Business Starter gets a thin version.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, on Google&rsquo;s lightest model since 9 October</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-copilot">
@@ -416,8 +510,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/copilot.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Copilot</h3></div>
             <p class="best">Quick questions, inside the Microsoft account you already have.</p>
-            <dl class="facts"><dt>Price</dt><dd>Copilot Chat is included. The paid version is AU$31.40 a person a month, plus GST</dd><dt>Free plan</dt><dd>Copilot Chat, with Microsoft 365</dd></dl>
-            <details class="take"><summary>My take</summary><p>I don&rsquo;t use it, so this one comes from research. Use the free Copilot Chat first. The paid version costs about as much per person as a whole Claude seat.</p><p class="watch"><b>Watch for</b> Microsoft changed how Copilot is licensed twice this year.</p></details>
+            <p class="price">Copilot Chat is included. The paid version is AU$31.40 a person a month, plus GST</p>
+            <details class="take"><summary>My take, and the details</summary><p>I don&rsquo;t use it, so this one comes from research. Use the free Copilot Chat first. The paid version costs about as much per person as a whole Claude seat.</p><p class="watch"><b>Watch for</b> Microsoft changed how Copilot is licensed twice this year.</p><dl class="facts"><div><dt>Free plan</dt><dd>Copilot Chat, with Microsoft 365</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -436,8 +530,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">@</span><h3>The AI already in your email</h3></div>
             <p class="best">A reply drafted from a few dot points, and the long thread summed up.</p>
-            <dl class="facts"><dt>Gmail</dt><dd>Gemini, on Google Workspace. Thin on Business Starter</dd><dt>Outlook</dt><dd>Copilot Chat, free with Microsoft 365 business plans</dd><dt>Claude</dt><dd>Connect Gmail or Outlook and ask it to sort the morning</dd></dl>
-            <details class="take"><summary>My take</summary><p>Check here first. You may already be paying for it.</p><p class="watch"><b>Watch for</b> Keep yourself as the one who presses send.</p></details>
+            
+            <details class="take"><summary>My take, and the details</summary><p>Check here first. You may already be paying for it.</p><p class="watch"><b>Watch for</b> Keep yourself as the one who presses send.</p><dl class="facts"><div><dt>Gmail</dt><dd>Gemini, on Google Workspace. Thin on Business Starter</dd></div><div><dt>Outlook</dt><dd>Copilot Chat, free with Microsoft 365 business plans</dd></div><div><dt>Claude</dt><dd>Connect Gmail or Outlook and ask it to sort the morning</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -447,8 +541,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Fy</span><h3>Fyxer</h3></div>
             <p class="best">Sorts the inbox and leaves replies drafted in your voice each morning.</p>
-            <dl class="facts"><dt>Price</dt><dd>Starter US$30 a month, US$22.50 on annual billing</dd><dt>Free plan</dt><dd>A free trial</dd><dt>Works in</dt><dd>Gmail and Outlook</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. It drafts and never sends, which is the right way round.</p><p class="watch"><b>Watch for</b> Another bill per person, for a job your inbox AI partly does already.</p></details>
+            <p class="price">Starter US$30 a month, US$22.50 on annual billing</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. It drafts and never sends, which is the right way round.</p><p class="watch"><b>Watch for</b> Another bill per person, for a job your inbox AI partly does already.</p><dl class="facts"><div><dt>Free plan</dt><dd>A free trial</dd></div><div><dt>Works in</dt><dd>Gmail and Outlook</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -467,8 +561,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">S8</span><h3>ServiceM8 Phone Agent</h3></div>
             <p class="best">Calls answered, booked and logged on the job card.</p>
-            <dl class="facts"><dt>Price</dt><dd>A$49 a month on Connect Plus</dd><dt>Free plan</dt><dd>No</dd><dt>Works with</dt><dd>ServiceM8, and Xero through it</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. If you already run ServiceM8, switch this on before you buy anything else.</p><p class="watch"><b>Watch for</b> Which plans include it has moved this year. Check before you sign up.</p></details>
+            <p class="price">A$49 a month on Connect Plus</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. If you already run ServiceM8, switch this on before you buy anything else.</p><p class="watch"><b>Watch for</b> Which plans include it has moved this year. Check before you sign up.</p><dl class="facts"><div><dt>Free plan</dt><dd>No</dd></div><div><dt>Works with</dt><dd>ServiceM8, and Xero through it</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -478,8 +572,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">HJ</span><h3>Hey Jodie</h3></div>
             <p class="best">An AI receptionist on a flat monthly price.</p>
-            <dl class="facts"><dt>Price</dt><dd>From about A$99 a month, plus GST. No setup fee</dd><dt>Free plan</dt><dd>A 7-day trial, no card</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. Divert missed calls to it for a week, and ring it five times yourself before a customer does.</p><p class="watch"><b>Watch for</b> It&rsquo;s a UK company. Ask where your call recordings are kept.</p></details>
+            <p class="price">From about A$99 a month, plus GST. No setup fee</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. Divert missed calls to it for a week, and ring it five times yourself before a customer does.</p><p class="watch"><b>Watch for</b> It&rsquo;s a UK company. Ask where your call recordings are kept.</p><dl class="facts"><div><dt>Free plan</dt><dd>A 7-day trial, no card</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -497,8 +591,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/claude.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Claude Slides</h3></div>
             <p class="best">A decent deck from your notes, with nothing new to buy.</p>
-            <dl class="facts"><dt>Price</dt><dd>Included in every Claude plan</dd><dt>Free plan</dt><dd>Yes, on Claude&rsquo;s free plan too</dd><dt>Exports</dt><dd>PowerPoint and PDF</dd></dl>
-            <details class="take"><summary>My take</summary><p>Free on every plan since 8 October, so it&rsquo;s where I&rsquo;d start. If your business is in a Project, it already knows what to say.</p><p class="watch"><b>Watch for</b> It&rsquo;s weeks old. Open the PowerPoint file yourself before a client edits it.</p></details>
+            <p class="price">Included in every Claude plan</p>
+            <details class="take"><summary>My take, and the details</summary><p>Free on every plan since 8 October, so it&rsquo;s where I&rsquo;d start. If your business is in a Project, it already knows what to say.</p><p class="watch"><b>Watch for</b> It&rsquo;s weeks old. Open the PowerPoint file yourself before a client edits it.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, on Claude&rsquo;s free plan too</dd></div><div><dt>Exports</dt><dd>PowerPoint and PDF</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-gamma">
@@ -506,8 +600,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Ga</span><h3>Gamma</h3></div>
             <p class="best">Rough notes in, a deck that looks designed out.</p>
-            <dl class="facts"><dt>Price</dt><dd>Plus is US$9 a month</dd><dt>Free plan</dt><dd>A one-off batch of credits to try it</dd><dt>Works with</dt><dd>Claude, through its connector</dd></dl>
-            <details class="take"><summary>My take</summary><p>One of my favourites. Gamma 5 rebuilt it on 6 October, so ignore any how-to video older than that.</p><p class="watch"><b>Watch for</b> Export to PowerPoint is the weak spot.</p></details>
+            <p class="price">Plus is US$9 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>One of my favourites. Gamma 5 rebuilt it on 6 October, so ignore any how-to video older than that.</p><p class="watch"><b>Watch for</b> Export to PowerPoint is the weak spot.</p><dl class="facts"><div><dt>Free plan</dt><dd>A one-off batch of credits to try it</dd></div><div><dt>Works with</dt><dd>Claude, through its connector</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -517,8 +611,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Ca</span><h3>Canva</h3></div>
             <p class="best">A deck in your brand kit, plus the odd picture and short clip.</p>
-            <dl class="facts"><dt>Price</dt><dd>Canva Pro is about A$20 to A$22 a month, GST included</dd><dt>Free plan</dt><dd>Yes, with a small AI allowance</dd></dl>
-            <details class="take"><summary>My take</summary><p>I don&rsquo;t use it much. If your brand kit is already in Canva, use it before adding Gamma.</p><p class="watch"><b>Watch for</b> All of Canva&rsquo;s AI tools share one monthly allowance.</p></details>
+            <p class="price">Canva Pro is about A$20 to A$22 a month, GST included</p>
+            <details class="take"><summary>My take, and the details</summary><p>I don&rsquo;t use it much. If your brand kit is already in Canva, use it before adding Gamma.</p><p class="watch"><b>Watch for</b> All of Canva&rsquo;s AI tools share one monthly allowance.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, with a small AI allowance</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -536,8 +630,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Wf</span><h3>Wispr Flow</h3></div>
             <p class="best">Hold a key, talk, and clean text lands wherever you&rsquo;re typing.</p>
-            <dl class="facts"><dt>Price</dt><dd>Pro is US$12 a month on annual billing, US$15 monthly</dd><dt>Free plan</dt><dd>A limited number of words a week. Wispr stopped publishing the exact number in November 2026</dd></dl>
-            <details class="take"><summary>My take</summary><p>I use it every day. Start free. If you hit the weekly limit, you&rsquo;re using it enough to pay for it.</p><p class="watch"><b>Watch for</b> Turn Privacy Mode on. It&rsquo;s off by default. Claude&rsquo;s desktop app now does dictation into other apps too (Quick Write, in beta since December, not on Team plans yet). If you pay for Claude, try that before you pay for this.</p></details>
+            <p class="price">Pro is US$12 a month on annual billing, US$15 monthly</p>
+            <details class="take"><summary>My take, and the details</summary><p>I use it every day. Start free. If you hit the weekly limit, you&rsquo;re using it enough to pay for it.</p><p class="watch"><b>Watch for</b> Turn Privacy Mode on. It&rsquo;s off by default. Claude&rsquo;s desktop app now does dictation into other apps too (Quick Write, in beta since December, not on Team plans yet). If you pay for Claude, try that before you pay for this.</p><dl class="facts"><div><dt>Free plan</dt><dd>A limited number of words a week. Wispr stopped publishing the exact number in November 2026</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -547,8 +641,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Ff</span><h3>Fireflies Talk</h3></div>
             <p class="best">The same hold-a-key dictation, free with Fireflies.</p>
-            <dl class="facts"><dt>Price</dt><dd>Free on every Fireflies plan</dd><dt>Free plan</dt><dd>Yes, with no word limit</dd><dt>Runs on</dt><dd>Mac and Windows. Phone apps to come</dd></dl>
-            <details class="take"><summary>My take</summary><p>New on 29 September. Too new for me to rank above Wispr Flow, but try it before you pay for anything.</p><p class="watch"><b>Watch for</b> Nobody has tested its accuracy independently yet.</p></details>
+            <p class="price">Free on every Fireflies plan</p>
+            <details class="take"><summary>My take, and the details</summary><p>New on 29 September. Too new for me to rank above Wispr Flow, but try it before you pay for anything.</p><p class="watch"><b>Watch for</b> Nobody has tested its accuracy independently yet.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, with no word limit</dd></div><div><dt>Runs on</dt><dd>Mac and Windows. Phone apps to come</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -565,8 +659,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Ff</span><h3>Fireflies</h3></div>
             <p class="best">Notes from every call, on any platform, ready for your AI to read.</p>
-            <dl class="facts"><dt>Price</dt><dd>Pro is US$10 a month on annual billing, US$18 monthly</dd><dt>Free plan</dt><dd>A trial month&rsquo;s worth. You can&rsquo;t export</dd><dt>Works with</dt><dd>Zoom, Meet and Teams, and Claude through its connector</dd></dl>
-            <details class="take"><summary>My take</summary><p>It&rsquo;s what I use. Claude can read last week&rsquo;s call before it writes the proposal.</p><p class="watch"><b>Watch for</b> The bot joins the call as &ldquo;Notetaker&rdquo;. Tell clients first.</p></details>
+            <p class="price">Pro is US$10 a month on annual billing, US$18 monthly</p>
+            <details class="take"><summary>My take, and the details</summary><p>It&rsquo;s what I use. Claude can read last week&rsquo;s call before it writes the proposal.</p><p class="watch"><b>Watch for</b> The bot joins the call as &ldquo;Notetaker&rdquo;. Tell clients first.</p><dl class="facts"><div><dt>Free plan</dt><dd>A trial month&rsquo;s worth. You can&rsquo;t export</dd></div><div><dt>Works with</dt><dd>Zoom, Meet and Teams, and Claude through its connector</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -576,8 +670,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">&#10003;</span><h3>What you already have</h3></div>
             <p class="best">Your meeting platform may already take the notes for you.</p>
-            <dl class="facts"><dt>Google Meet</dt><dd>Gemini takes notes on Workspace Business Standard and up, not Starter. Switch it on in admin</dd><dt>Zoom</dt><dd>Summaries are included on paid plans</dd><dt>Teams</dt><dd>Recap needs Teams Premium or Copilot on top of Microsoft 365</dd></dl>
-            <details class="take"><summary>My take</summary><p>Check these before you buy a notetaker. The catch is each one only works on its own platform.</p></details>
+            
+            <details class="take"><summary>My take, and the details</summary><p>Check these before you buy a notetaker. The catch is each one only works on its own platform.</p><dl class="facts"><div><dt>Google Meet</dt><dd>Gemini takes notes on Workspace Business Standard and up, not Starter. Switch it on in admin</dd></div><div><dt>Zoom</dt><dd>Summaries are included on paid plans</dd></div><div><dt>Teams</dt><dd>Recap needs Teams Premium or Copilot on top of Microsoft 365</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-granola">
@@ -585,8 +679,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Gr</span><h3>Granola</h3></div>
             <p class="best">Notes with no bot on the call.</p>
-            <dl class="facts"><dt>Price</dt><dd>Business is US$14 a person a month</dd><dt>Free plan</dt><dd>Yes, to try</dd></dl>
-            <details class="take"><summary>My take</summary><p>I haven&rsquo;t used it, and plenty of people rate it. A US class action filed in July claims it records people without their consent and trains on their data by default. Those are claims, not a ruling. But Fireflies does the same job, so there&rsquo;s no reason to carry the risk while it plays out.</p></details>
+            <p class="price">Business is US$14 a person a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>I haven&rsquo;t used it, and plenty of people rate it. A US class action filed in July claims it records people without their consent and trains on their data by default. Those are claims, not a ruling. But Fireflies does the same job, so there&rsquo;s no reason to carry the risk while it plays out.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, to try</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-plaud">
@@ -594,8 +688,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Pl</span><h3>Plaud</h3></div>
             <p class="best">A card on the back of your phone that records the conversation in the room.</p>
-            <dl class="facts"><dt>Price</dt><dd>About A$300 for the device, sold at Officeworks</dd><dt>Free plan</dt><dd>300 minutes of transcripts a month</dd><dt>Works with</dt><dd>Claude and ChatGPT, through its connector</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. The only thing here for site visits and kitchen-table quotes, where no notetaker bot can follow you.</p><p class="watch"><b>Watch for</b> Nobody sees it recording. Tell people, every time.</p></details>
+            <p class="price">About A$300 for the device, sold at Officeworks</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. The only thing here for site visits and kitchen-table quotes, where no notetaker bot can follow you.</p><p class="watch"><b>Watch for</b> Nobody sees it recording. Tell people, every time.</p><dl class="facts"><div><dt>Free plan</dt><dd>300 minutes of transcripts a month</dd></div><div><dt>Works with</dt><dd>Claude and ChatGPT, through its connector</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -614,8 +708,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/notebook.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Gemini Notebook</h3></div>
             <p class="best">Answers only from the documents you give it, and shows the page it used.</p>
-            <dl class="facts"><dt>Price</dt><dd>Free with a Google account</dd><dt>More room</dt><dd>Comes with Google AI Plus and Pro</dd><dt>Was called</dt><dd>NotebookLM, until July</dd></dl>
-            <details class="take"><summary>My take</summary><p>For the job nobody wants: reading the 60-page lease. It can also turn the pile into a short audio summary for a staff member.</p><p class="watch"><b>Watch for</b> Check what it quotes against the page. Every time.</p></details>
+            <p class="price">Free with a Google account</p>
+            <details class="take"><summary>My take, and the details</summary><p>For the job nobody wants: reading the 60-page lease. It can also turn the pile into a short audio summary for a staff member.</p><p class="watch"><b>Watch for</b> Check what it quotes against the page. Every time.</p><dl class="facts"><div><dt>More room</dt><dd>Comes with Google AI Plus and Pro</dd></div><div><dt>Was called</dt><dd>NotebookLM, until July</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -625,8 +719,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/perplexity.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Perplexity</h3></div>
             <p class="best">A search engine that answers in sentences and shows its links.</p>
-            <dl class="facts"><dt>Price</dt><dd>Free. Pro is US$20 a month</dd><dt>Free plan</dt><dd>Yes, and it&rsquo;s enough</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. Use it free. Claude, ChatGPT and Gemini all search with sources now, so Pro mostly doubles up.</p></details>
+            <p class="price">Free. Pro is US$20 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. Use it free. Claude, ChatGPT and Gemini all search with sources now, so Pro mostly doubles up.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, and it&rsquo;s enough</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -655,8 +749,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/openai.svg" alt="" width="26" height="26" loading="lazy"></span><h3>ChatGPT Images</h3></div>
             <p class="best">Pictures with words on them: menus, sale tiles, signs.</p>
-            <dl class="facts"><dt>Price</dt><dd>Included in ChatGPT Plus</dd><dt>Free plan</dt><dd>A few a day</dd></dl>
-            <details class="take"><summary>My take</summary><p>My pick when the picture carries words. It&rsquo;s the best of the lot at getting text right.</p></details>
+            <p class="price">Included in ChatGPT Plus</p>
+            <details class="take"><summary>My take, and the details</summary><p>My pick when the picture carries words. It&rsquo;s the best of the lot at getting text right.</p><dl class="facts"><div><dt>Free plan</dt><dd>A few a day</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-gemini-images">
@@ -664,8 +758,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/gemini.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Gemini</h3></div>
             <p class="best">Realistic photos and product shots, for the money.</p>
-            <dl class="facts"><dt>Price</dt><dd>Google AI Plus, A$7.99 a month. AI Pro, about A$33, adds video</dd><dt>Free plan</dt><dd>Yes, a small allowance</dd></dl>
-            <details class="take"><summary>My take</summary><p>I use it for realistic photos. Nano Banana 2.1 landed on 6 October and handles text better than the last one.</p></details>
+            <p class="price">Google AI Plus, A$7.99 a month. AI Pro, about A$33, adds video</p>
+            <details class="take"><summary>My take, and the details</summary><p>I use it for realistic photos. Nano Banana 2.1 landed on 6 October and handles text better than the last one.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, a small allowance</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -675,8 +769,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/ideogram.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Ideogram</h3></div>
             <p class="best">Changing a price or a date on a graphic without the rest of it moving.</p>
-            <dl class="facts"><dt>Price</dt><dd>Plus from US$15 a month on annual billing</dd><dt>Free plan</dt><dd>Yes, but your pictures are public</dd></dl>
-            <details class="take"><summary>My take</summary><p>I use it for text-heavy graphics. Otherwise ChatGPT covers it.</p></details>
+            <p class="price">Plus from US$15 a month on annual billing</p>
+            <details class="take"><summary>My take, and the details</summary><p>I use it for text-heavy graphics. Otherwise ChatGPT covers it.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, but your pictures are public</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-midjourney">
@@ -684,8 +778,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/midjourney.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Midjourney</h3></div>
             <p class="best">Mood and style: an illustrated menu board, a poster look.</p>
-            <dl class="facts"><dt>Price</dt><dd>Basic US$10, Standard US$30 a month</dd><dt>Free plan</dt><dd>No</dd></dl>
-            <details class="take"><summary>My take</summary><p>I&rsquo;ve used it, video included. Claude can&rsquo;t drive it, so you paste the prompt in yourself.</p><p class="watch"><b>Watch for</b> Turning over more than US$1 million a year? You need Pro, US$60, to own what you make. Cheaper plans show everything in a public gallery.</p></details>
+            <p class="price">Basic US$10, Standard US$30 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>I&rsquo;ve used it, video included. Claude can&rsquo;t drive it, so you paste the prompt in yourself.</p><p class="watch"><b>Watch for</b> Turning over more than US$1 million a year? You need Pro, US$60, to own what you make. Cheaper plans show everything in a public gallery.</p><dl class="facts"><div><dt>Free plan</dt><dd>No</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -716,8 +810,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/gemini.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Gemini</h3></div>
             <p class="best">Clips with sound, from a sentence or a photo.</p>
-            <dl class="facts"><dt>Price</dt><dd>Included in Google AI Pro, about A$33 a month</dd><dt>Free plan</dt><dd>No. Video needs a paid plan</dd><dt>Clip length</dt><dd>About 8 to 10 seconds. Right for a Reel, not an explainer</dd></dl>
-            <details class="take"><summary>My take</summary><p>Google&rsquo;s models are what I use for video. Pictures and video on one bill is the simplest setup I know.</p></details>
+            <p class="price">Included in Google AI Pro, about A$33 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>Google&rsquo;s models are what I use for video. Pictures and video on one bill is the simplest setup I know.</p><dl class="facts"><div><dt>Free plan</dt><dd>No. Video needs a paid plan</dd></div><div><dt>Clip length</dt><dd>About 8 to 10 seconds. Right for a Reel, not an explainer</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -727,8 +821,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/kling.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Kling</h3></div>
             <p class="best">Bringing a still picture to life with natural movement.</p>
-            <dl class="facts"><dt>Price</dt><dd>Standard is US$8.80 a month</dd><dt>Free plan</dt><dd>Watermarked, and not for business use</dd></dl>
-            <details class="take"><summary>My take</summary><p>I used it to animate a still for the newsletter, and that&rsquo;s where it shines. If you&rsquo;re on Higgsfield, it&rsquo;s already in there.</p><p class="watch"><b>Watch for</b> Kling 4.0 is due this month. Don&rsquo;t pay for a year yet.</p></details>
+            <p class="price">Standard is US$8.80 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>I used it to animate a still for the newsletter, and that&rsquo;s where it shines. If you&rsquo;re on Higgsfield, it&rsquo;s already in there.</p><p class="watch"><b>Watch for</b> Kling 4.0 is due this month. Don&rsquo;t pay for a year yet.</p><dl class="facts"><div><dt>Free plan</dt><dd>Watermarked, and not for business use</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-capcut">
@@ -736,8 +830,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/capcut.svg" alt="" width="26" height="26" loading="lazy"></span><h3>CapCut</h3></div>
             <p class="best">Captions, cuts and templates on the clips you film yourself.</p>
-            <dl class="facts"><dt>Price</dt><dd>Standard about US$10 a month, Pro about US$20</dd><dt>Free plan</dt><dd>Yes, but its terms restrict business use</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. Pay for it if it&rsquo;s for the business, and skip its music library in business posts. That music isn&rsquo;t cleared for business use.</p></details>
+            <p class="price">Standard about US$10 a month, Pro about US$20</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. Pay for it if it&rsquo;s for the business, and skip its music library in business posts. That music isn&rsquo;t cleared for business use.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, but its terms restrict business use</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -755,8 +849,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/fal.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Fal.ai</h3></div>
             <p class="best">Every major picture and video model, paid one result at a time.</p>
-            <dl class="facts"><dt>Price</dt><dd>Pay as you go. Ten pictures about US$0.40, an 8-second clip about US$0.80</dd><dt>Free plan</dt><dd>A few free goes a day in the Sandbox</dd><dt>Works with</dt><dd>Claude, through its connector</dd></dl>
-            <details class="take"><summary>My take</summary><p>It&rsquo;s where I make all my own pictures and video, and where I try every new model the week it lands. It looks like a site for developers, but you don&rsquo;t need code. Start in the Sandbox: one prompt, several models side by side, and the cost before you press go.</p><p class="watch"><b>Watch for</b> Check each model&rsquo;s &ldquo;Commercial use&rdquo; badge before you publish.</p></details>
+            <p class="price">Pay as you go. Ten pictures about US$0.40, an 8-second clip about US$0.80</p>
+            <details class="take"><summary>My take, and the details</summary><p>It&rsquo;s where I make all my own pictures and video, and where I try every new model the week it lands. It looks like a site for developers, but you don&rsquo;t need code. Start in the Sandbox: one prompt, several models side by side, and the cost before you press go.</p><p class="watch"><b>Watch for</b> Check each model&rsquo;s &ldquo;Commercial use&rdquo; badge before you publish.</p><dl class="facts"><div><dt>Free plan</dt><dd>A few free goes a day in the Sandbox</dd></div><div><dt>Works with</dt><dd>Claude, through its connector</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -766,8 +860,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Hf</span><h3>Higgsfield</h3></div>
             <p class="best">Ready-made styles and ad tools on top of the big video models.</p>
-            <dl class="facts"><dt>Price</dt><dd>Plans from about US$15 to US$19 a month</dd><dt>Free plan</dt><dd>No, not for business</dd><dt>Works with</dt><dd>Claude, through its connector</dd></dl>
-            <details class="take"><summary>My take</summary><p>I used it for most of this year. I&rsquo;ve since moved my own pictures and video to Fal.ai, which has the same models without a monthly plan. Its Ads Studio still turns a product link into static ads for about US$0.20 each.</p><p class="watch"><b>Watch for</b> Billing complaints, and renewals aren&rsquo;t refunded. Pay monthly.</p></details>
+            <p class="price">Plans from about US$15 to US$19 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>I used it for most of this year. I&rsquo;ve since moved my own pictures and video to Fal.ai, which has the same models without a monthly plan. Its Ads Studio still turns a product link into static ads for about US$0.20 each.</p><p class="watch"><b>Watch for</b> Billing complaints, and renewals aren&rsquo;t refunded. Pay monthly.</p><dl class="facts"><div><dt>Free plan</dt><dd>No, not for business</dd></div><div><dt>Works with</dt><dd>Claude, through its connector</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-krea">
@@ -775,8 +869,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/krea.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Krea</h3></div>
             <p class="best">A long menu of models in a simple browser app.</p>
-            <dl class="facts"><dt>Price</dt><dd>Basic US$9 a month for pictures. Video needs Pro, US$35</dd><dt>Free plan</dt><dd>Yes, but not for business use</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. The cheapest business licence of the shops, and it has a Claude connector.</p><p class="watch"><b>Watch for</b> Strict refunds. Pay monthly.</p></details>
+            <p class="price">Basic US$9 a month for pictures. Video needs Pro, US$35</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. The cheapest business licence of the shops, and it has a Claude connector.</p><p class="watch"><b>Watch for</b> Strict refunds. Pay monthly.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, but not for business use</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-magnific">
@@ -784,8 +878,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark mono" aria-hidden="true">Mg</span><h3>Magnific</h3></div>
             <p class="best">Stock photos plus AI pictures and video on one bill. Freepik renamed in April.</p>
-            <dl class="facts"><dt>Price</dt><dd>Premium US$20 a month, or US$14.50 on annual billing</dd><dt>Free plan</dt><dd>Yes, for personal use</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. It carries GPT Image 2.5, which most shops don&rsquo;t yet, and a Brand Kit that applies your logo and colours.</p><p class="watch"><b>Watch for</b> Credits come as a yearly pool, and reviewers report losing them when they cancel.</p></details>
+            <p class="price">Premium US$20 a month, or US$14.50 on annual billing</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. It carries GPT Image 2.5, which most shops don&rsquo;t yet, and a Brand Kit that applies your logo and colours.</p><p class="watch"><b>Watch for</b> Credits come as a yearly pool, and reviewers report losing them when they cancel.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, for personal use</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-firefly">
@@ -793,8 +887,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/firefly.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Adobe Firefly</h3></div>
             <p class="best">Adobe&rsquo;s own model, safe to print and sell, plus Google&rsquo;s, OpenAI&rsquo;s and Kling.</p>
-            <dl class="facts"><dt>Price</dt><dd>Standard US$9.99, Pro US$19.99 a month</dd><dt>Free plan</dt><dd>A small daily allowance</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. Only Adobe&rsquo;s own model carries its &ldquo;commercially safe&rdquo; promise. The other makers&rsquo; models inside it don&rsquo;t.</p></details>
+            <p class="price">Standard US$9.99, Pro US$19.99 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. Only Adobe&rsquo;s own model carries its &ldquo;commercially safe&rdquo; promise. The other makers&rsquo; models inside it don&rsquo;t.</p><dl class="facts"><div><dt>Free plan</dt><dd>A small daily allowance</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -811,8 +905,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/buffer.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Buffer</h3></div>
             <p class="best">One queue for every account. Your AI drafts into it, you check each post.</p>
-            <dl class="facts"><dt>Price</dt><dd>Essentials US$6 a channel a month, US$5 on annual billing</dd><dt>Free plan</dt><dd>Yes, for three channels</dd></dl>
-            <details class="take"><summary>My take</summary><p>It&rsquo;s what I teach in <a href="../social/">Social Media with AI</a>.</p><p class="watch"><b>Watch for</b> Its Claude connector is added by hand, not from Claude&rsquo;s list.</p></details>
+            <p class="price">Essentials US$6 a channel a month, US$5 on annual billing</p>
+            <details class="take"><summary>My take, and the details</summary><p>It&rsquo;s what I teach in <a href="../social/">Social Media with AI</a>.</p><p class="watch"><b>Watch for</b> Its Claude connector is added by hand, not from Claude&rsquo;s list.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, for three channels</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -822,8 +916,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/meta.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Meta Business Suite</h3></div>
             <p class="best">Meta&rsquo;s own scheduler.</p>
-            <dl class="facts"><dt>Price</dt><dd>Free</dd><dt>Free plan</dt><dd>Yes</dd></dl>
-            <details class="take"><summary>My take</summary><p>The moment you add LinkedIn, Google or TikTok, move to Buffer.</p></details>
+            <p class="price">Free</p>
+            <details class="take"><summary>My take, and the details</summary><p>The moment you add LinkedIn, Google or TikTok, move to Buffer.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -840,8 +934,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/wix.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Wix</h3></div>
             <p class="best">A site Claude and ChatGPT can both build and edit for you.</p>
-            <dl class="facts"><dt>Price</dt><dd>From about A$16 a month on annual billing</dd><dt>Free plan</dt><dd>Yes, on a Wix address with Wix ads</dd><dt>Works with</dt><dd>Claude and ChatGPT, directly</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. It&rsquo;s the one builder both main AIs can work on, so you describe the change and it gets made. Bookings and a shop are built in.</p><p class="watch"><b>Watch for</b> Moving off Wix later is hard. Decide before you build.</p></details>
+            <p class="price">From about A$16 a month on annual billing</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. It&rsquo;s the one builder both main AIs can work on, so you describe the change and it gets made. Bookings and a shop are built in.</p><p class="watch"><b>Watch for</b> Moving off Wix later is hard. Decide before you build.</p><dl class="facts"><div><dt>Free plan</dt><dd>Yes, on a Wix address with Wix ads</dd></div><div><dt>Works with</dt><dd>Claude and ChatGPT, directly</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -860,8 +954,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/zapier.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Zapier</h3></div>
             <p class="best">When something happens in one app, something happens in another, without you.</p>
-            <dl class="facts"><dt>Price</dt><dd>Professional from US$19.99 a month on annual billing</dd><dt>Free plan</dt><dd>100 tasks a month, two-step jobs only</dd><dt>Works with</dt><dd>Claude, through its connector</dd></dl>
-            <details class="take"><summary>My take</summary><p>The one to start with. It builds your first automation from a sentence.</p><p class="watch"><b>Watch for</b> Any job with an AI step in the middle needs Professional.</p></details>
+            <p class="price">Professional from US$19.99 a month on annual billing</p>
+            <details class="take"><summary>My take, and the details</summary><p>The one to start with. It builds your first automation from a sentence.</p><p class="watch"><b>Watch for</b> Any job with an AI step in the middle needs Professional.</p><dl class="facts"><div><dt>Free plan</dt><dd>100 tasks a month, two-step jobs only</dd></div><div><dt>Works with</dt><dd>Claude, through its connector</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -871,8 +965,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/make.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Make</h3></div>
             <p class="best">The same job as Zapier, cheaper per step, on a visual canvas.</p>
-            <dl class="facts"><dt>Price</dt><dd>Core from about US$9 a month on annual billing, US$12 monthly</dd><dt>Free plan</dt><dd>1,000 credits a month</dd></dl>
-            <details class="take"><summary>My take</summary><p>I use it for bigger builds. It&rsquo;s harder to learn on your own.</p><p class="watch"><b>Watch for</b> A job checking a folder every 15 minutes burns about 2,880 credits a month doing nothing. Set it to hourly.</p></details>
+            <p class="price">Core from about US$9 a month on annual billing, US$12 monthly</p>
+            <details class="take"><summary>My take, and the details</summary><p>I use it for bigger builds. It&rsquo;s harder to learn on your own.</p><p class="watch"><b>Watch for</b> A job checking a folder every 15 minutes burns about 2,880 credits a month doing nothing. Set it to hourly.</p><dl class="facts"><div><dt>Free plan</dt><dd>1,000 credits a month</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-n8n">
@@ -880,8 +974,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/n8n.svg" alt="" width="26" height="26" loading="lazy"></span><h3>n8n</h3></div>
             <p class="best">App automation for technical people.</p>
-            <dl class="facts"><dt>Price</dt><dd>Hosted from about &euro;20 a month</dd><dt>Free plan</dt><dd>Only if you run your own server</dd></dl>
-            <details class="take"><summary>My take</summary><p>I don&rsquo;t use it, though I hear good things. Running your own server is a security job, and a serious flaw in it was being exploited in March.</p></details>
+            <p class="price">Hosted from about &euro;20 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>I don&rsquo;t use it, though I hear good things. Running your own server is a security job, and a serious flaw in it was being exploited in March.</p><dl class="facts"><div><dt>Free plan</dt><dd>Only if you run your own server</dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -898,8 +992,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/manus.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Manus</h3></div>
             <p class="best">Handing over a whole job: research, a web page, a deck.</p>
-            <dl class="facts"><dt>Price</dt><dd>Pro from US$20 a month</dd><dt>Free plan</dt><dd>Free daily credits</dd><dt>Manuals</dt><dd><a href="../manus-bridge/">Manus Bridge</a> and the <a href="../manus-website-manual.html">website manual</a></dd></dl>
-            <details class="take"><summary>My take</summary><p>One of my favourites. Think of it as a contractor, not an assistant. Start free and pay once a job has proved itself.</p><p class="watch"><b>Watch for</b> Credits make the bill hard to predict. In August it deleted some users&rsquo; data after a deal with Meta fell through, so keep copies outside it.</p></details>
+            <p class="price">Pro from US$20 a month</p>
+            <details class="take"><summary>My take, and the details</summary><p>One of my favourites. Think of it as a contractor, not an assistant. Start free and pay once a job has proved itself.</p><p class="watch"><b>Watch for</b> Credits make the bill hard to predict. In August it deleted some users&rsquo; data after a deal with Meta fell through, so keep copies outside it.</p><dl class="facts"><div><dt>Free plan</dt><dd>Free daily credits</dd></div><div><dt>Manuals</dt><dd><a href="../manus-bridge/">Manus Bridge</a> and the <a href="../manus-website-manual.html">website manual</a></dd></div></dl></details>
           </div>
         </article>
         </div>
@@ -917,8 +1011,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/xero.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Xero</h3></div>
             <p class="best">Ask Claude about your real numbers.</p>
-            <dl class="facts"><dt>In Xero</dt><dd>JAX answers questions about cashflow and your P&amp;L</dd><dt>In Claude</dt><dd>An official Xero connector, read-only, on every plan including Free</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. &ldquo;Who owes me money, and how late are they?&rdquo; is now a question Claude can answer from your books. MYOB has the same idea in beta.</p><p class="watch"><b>Watch for</b> Xero has said its AI may move to paid tiers next financial year.</p></details>
+            
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. &ldquo;Who owes me money, and how late are they?&rdquo; is now a question Claude can answer from your books. MYOB has the same idea in beta.</p><p class="watch"><b>Watch for</b> Xero has said its AI may move to paid tiers next financial year.</p><dl class="facts"><div><dt>In Xero</dt><dd>JAX answers questions about cashflow and your P&amp;L</dd></div><div><dt>In Claude</dt><dd>An official Xero connector, read-only, on every plan including Free</dd></div></dl></details>
           </div>
         </article>
         <article class="tile" id="t-shopify">
@@ -926,8 +1020,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/shopify.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Shopify</h3></div>
             <p class="best">Product descriptions, store edits and answers about your sales.</p>
-            <dl class="facts"><dt>Price</dt><dd>Sidekick is free on every plan, Basic included</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. Use it before you pay anyone to write product copy.</p></details>
+            <p class="price">Sidekick is free on every plan, Basic included</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. Use it before you pay anyone to write product copy.</p></details>
           </div>
         </article>
         <article class="tile" id="t-square">
@@ -935,8 +1029,8 @@
           <div class="tile-body">
             <div class="tile-head"><span class="mark"><img src="logos/square.svg" alt="" width="26" height="26" loading="lazy"></span><h3>Square</h3></div>
             <p class="best">Ask about your own sales in plain English, with charts.</p>
-            <dl class="facts"><dt>Price</dt><dd>Free, in Australia since March</dd></dl>
-            <details class="take"><summary>My take</summary><p>From research, not use. &ldquo;What sold best last Saturday?&rdquo; is now a question your till can answer.</p></details>
+            <p class="price">Free, in Australia since March</p>
+            <details class="take"><summary>My take, and the details</summary><p>From research, not use. &ldquo;What sold best last Saturday?&rdquo; is now a question your till can answer.</p></details>
           </div>
         </article>
         </div>
@@ -967,9 +1061,9 @@
         </ul>
       </div>
     </details>
-  </section>
+  </div></section>
 
-</div>
+
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span>Prices last checked · 14 October 2026</span>
@@ -1091,7 +1185,7 @@
         '<p class="cost">' + esc(p.price) + '</p>';
       if (p.also) { h += '<p class="also">' + esc(p.also) + '</p>'; }
       if (p.note) { h += '<p class="note">' + esc(p.note) + '</p>'; }
-      h += '<a class="more" href="' + p.link + '">Read the card</a></div></div>';
+      h += '<a class="more" href="' + p.link + '">Read more</a></div></div>';
     }
     h += '</div>';
     var empty = [];
@@ -1101,7 +1195,7 @@
       for (i = 0; i < empty.length; i++) { h += '<li>' + esc(empty[i]) + '</li>'; }
       h += '</ul></div>';
     }
-    h += '<div class="vnext"><p>Every tool on your board links to its card below, with the price and what to watch for.</p>' +
+    h += '<div class="vnext"><p>Every tool on your board links to its place in the list below, with the price and what to watch for.</p>' +
       '<button type="button" class="again js-again">Start again</button></div>';
     out.innerHTML = h;
     drawBar(3);
@@ -1158,6 +1252,7 @@
   }
 })();
 </script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>
