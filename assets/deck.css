@@ -83,6 +83,7 @@ ul.points li b{font-weight:700}
 .band{flex:1 1 auto;padding:9px 0}
 .slide[data-tight] .band{padding:5px 0}
 .slide[data-tight] .bhead{padding-bottom:6px}
+.slide[data-tight] .bands:not(.num) :is(.bhead,.band){grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,5fr)}
 .slide[data-tight] .band > *{line-height:1.26}
 .band + .band{border-top:1px solid var(--hair)}
 .band .bi::before{content:attr(data-n)}

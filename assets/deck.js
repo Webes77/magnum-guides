@@ -144,8 +144,8 @@ let cur=0;
 const STEPS=[1,.9,.8];
 function grow(i){
   const sl=slides[i];if(!sl||isPhone())return;
-  sl.removeAttribute('data-tight');
-  for(const g of STEPS){sl.style.setProperty('--g',g);if(sl.scrollHeight<=sl.clientHeight+1)return;}
+  sl.removeAttribute('data-tight');const bd=sl.querySelector('.bd'); /* the body must fit without eating the bottom margin */
+  for(const g of STEPS){sl.style.setProperty('--g',g);if(sl.scrollHeight<=sl.clientHeight+1&&(!bd||bd.scrollHeight<=bd.clientHeight+1))return;}
   sl.setAttribute('data-tight','');
 }
 
