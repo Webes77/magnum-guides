@@ -116,8 +116,9 @@ body.calm{font-size:18px;line-height:1.6;padding-bottom:0}
 .calm .roster p{font-size:18px;color:var(--ink)}
 .calm .note{border:0;padding:0;font-size:18px;color:var(--ink);margin:0 0 6px;max-width:38em}
 .calm .promptcard{scroll-margin-top:70px}
+.calm .band .promptlabel{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);margin:22px 0 0}
 .calm .promptcard summary b{color:var(--coral-text);margin-right:8px}
-.calm .promptcard summary small{display:block;font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.4;margin-top:4px;color:var(--ink)}
+.calm .folds summary small{display:block;font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.4;margin-top:4px;color:var(--ink)}
 .calm .promptcard .in{max-width:none}
 .calm .donewhen{background:var(--tint);border:0;padding:22px 24px;margin:26px 0 0;max-width:none}
 .calm .band.tint .donewhen{background:#FFFFFF}
@@ -145,5 +146,69 @@ html body.calm .prompt pre{font-size:16px}
   .calm .stack tr{display:block;padding:18px 0;border-top:1px solid rgba(30,27,23,.18)}
   .calm .stack td{display:block;padding:0 0 8px;border:0}
   .calm .stack td[data-h]:not(:first-child)::before{content:attr(data-h) ": ";font-weight:600}
+}
+/* The plan at the top: six stages, numbered, one tap each. */
+.calm #plan{list-style:none;counter-reset:p;margin:0;padding:0}
+.calm #plan li{counter-increment:p;display:flex;align-items:baseline;gap:20px;padding:15px 0;border-top:1px solid rgba(244,241,234,.22)}
+.calm #plan li:first-child{border-top:0;padding-top:0}
+.calm #plan li::before{content:counter(p);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--coral-bright);width:24px}
+.calm #plan a{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.15;color:#F4F1EA;text-decoration:none}
+.calm #plan a:hover,#plan a:focus-visible{color:var(--coral-bright);outline:none}
+.calm #plan .ticked a{text-decoration:line-through;text-decoration-color:var(--coral-bright)}
+/* A question-by-question tool (ai-tools, team-seats). */
+.calm .quiz{border:0;background:none}
+.calm .quiz-head{background:none;border:0;padding:0 0 12px;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+.calm .quiz-head span{font-size:17px;letter-spacing:0;font-weight:500;color:var(--ink)}
+.calm .steps-bar{padding:0 0 26px}
+.calm .qbody{padding:0}
+.calm .qnum{display:none}
+.calm .qtext{text-transform:none;font-size:clamp(26px,4vw,32px)!important}
+.calm .qhint{font-size:18px;color:var(--ink)}
+.calm .opt{font-size:18px;font-weight:500;color:var(--ink);background:#FFFFFF;padding:16px}
+.calm .next{font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;padding:14px 28px}
+.calm .qback,.calm .again,.calm .head-again{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.calm .verdict{padding:30px 26px}
+.calm .lean{display:none}
+.calm .verdict h3{text-transform:none;margin:0 0 12px}
+.calm .vrecap{font-size:18px;border:0;padding:0;color:var(--on-navy)}
+/* Folds on navy, and the parts the longer guides use. */
+.calm .band.navy .folds details{border-color:rgba(244,241,234,.4)}
+.calm .band.navy .folds summary,.calm .band.navy .folds .in,.calm .band.navy .folds .in li{color:#F4F1EA}
+.calm .band.navy .folds summary:hover,.calm .band.navy .folds summary::after{color:var(--coral-bright)}
+.calm .folds summary .n{color:var(--coral-text);margin-right:12px}
+.calm .folds>details[id]{scroll-margin-top:70px}
+.calm .band.tint .label+h2 em{color:var(--ink)}
+.calm .ui{font-weight:600}
+.calm .sayit{font-family:var(--sans);font-size:inherit;font-weight:500}
+.calm .band .cap{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);margin:12px 0 0}
+.calm .plate{border:0;overflow-x:auto}
+.calm .only{max-width:38em}
+.calm .only li{font-size:18px;color:var(--ink);padding:14px 0 14px 32px;border:0;border-top:1px solid rgba(30,27,23,.18)}
+.calm .only li:first-child{border-top:0}
+.calm .only li::before{top:14px;font-size:18px}
+.calm .next{background:var(--tint);border:0;padding:22px 24px;margin:28px 0 0;max-width:38em}
+.calm .band.tint .next{background:#FFFFFF}
+.calm .band .next p{font-size:18px}
+.calm .big{text-transform:none;font-size:28px}
+.calm .afterline{border:0;padding:0;font-size:18px;color:var(--ink);max-width:38em}
+.calm .stack td:first-child{text-transform:none}
+.calm td.mono{font-family:var(--sans);font-size:18px}
+@media(max-width:700px){.calm .stack td:first-child{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.15}}
+.calm .band.navy .steps3>li,.calm .band.navy .folds .in a,.calm .band.navy .folds .in b{color:#F4F1EA}
+.calm .band.navy .steps3>li::before{color:var(--coral-bright)}
+.calm .band.navy .folds .in a:hover,.calm .band.navy .folds .in a:focus-visible{color:var(--coral-bright)}
+.calm .band.tint .card .tag,.calm .band.tint td a,.calm .label+h2 em{color:var(--ink)}
+.calm .path.inline{display:inline;background:none;padding:0;margin:0;font-size:inherit;white-space:normal}
+.calm details.promptcard{margin:0;padding:0;border-width:2px 0 0;border-top:2px solid var(--ink)}
+.calm .folds.joined>details:first-child{border-top:0}
+.calm .band p.big{font-size:28px}
+.calm .band .ill{margin:28px 0}
+.calm .band .ill img{display:block;width:100%;height:auto}
+.calm .band .ill figcaption{display:none}
+.calm .note+.note{margin-top:14px}
+@media(max-width:700px){
+  .calm .stack.both td:first-child{font-family:var(--sans);font-weight:500;font-size:18px;line-height:1.5}
+  .calm .stack.both td[data-h]::before{content:attr(data-h) ": ";font-weight:600}
+  .calm .stack td:empty{display:none}
 }
 @media print{.band{padding:18px 0;margin:0;break-inside:avoid-page}.band.navy{background:#fff;color:#1E1B17}.band.navy h2,.answers b,.answers b small{color:#1E1B17}}

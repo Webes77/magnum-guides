@@ -41,14 +41,6 @@
   .donewhen input:checked::after{opacity:1}
   .donewhen input:focus-visible{outline:3px solid var(--coral-text);outline-offset:2px}
   .donewhen b{display:block}
-  /* The plan at the top: six stages, numbered, one tap each. */
-  #plan{list-style:none;counter-reset:p;margin:0;padding:0}
-  #plan li{counter-increment:p;display:flex;align-items:baseline;gap:20px;padding:15px 0;border-top:1px solid rgba(244,241,234,.22)}
-  #plan li:first-child{border-top:0;padding-top:0}
-  #plan li::before{content:counter(p);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--coral-bright);width:24px}
-  #plan a{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.15;color:#F4F1EA;text-decoration:none}
-  #plan a:hover,#plan a:focus-visible{color:var(--coral-bright);outline:none}
-  #plan .ticked a{text-decoration:line-through;text-decoration-color:var(--coral-bright)}
 </style><link rel="stylesheet" href="../assets/calm.css">
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
@@ -229,7 +221,7 @@
 
   <!-- ============ 05 STAGE 1 · THE OFFICE ============ -->
   <section class="band white" id="office"><div class="wrap">
-    <p class="label">Stage 1 &middot; Set up the office</p>
+    <p class="label">Stage 1&nbsp;&middot; Set up the office</p>
     <h2>Why this happens in Code, and what to have ready</h2>
     <p class="lead">Claude Code is the Code tab in the same Claude app you already use. Same Claude, but it builds things that keep working after you close the chat. No coding skills needed: you talk to it in plain English and it writes whatever is needed underneath.</p>
 
@@ -278,7 +270,7 @@
 
   <!-- ============ 06 STAGE 2 · CHIEF OF STAFF ============ -->
   <section class="band" id="chief"><div class="wrap">
-    <p class="label">Stage 2 &middot; Hire number one</p>
+    <p class="label">Stage 2&nbsp;&middot; Hire number one</p>
     <h2>Your chief of staff reads everything and touches nothing</h2>
     <p>Always the first hire, for two reasons. It is read only, so it cannot break anything while you learn. And the brief it writes is the fastest way to find out which jobs you should hand over next. Three prompts: a test run, the shared memory, then its first shift.</p>
 
@@ -339,7 +331,7 @@ Then schedule it every Monday at 8am [your time zone] as a cloud scheduled task,
 
   <!-- ============ 07 STAGE 3 · CHECKERS ============ -->
   <section class="band white" id="checkers"><div class="wrap">
-    <p class="label">Stage 3 &middot; Hire your checkers</p>
+    <p class="label">Stage 3&nbsp;&middot; Hire your checkers</p>
     <h2>Two hires whose only job is to find the mistake first</h2>
     <p>Do these before anything else gets built, so every piece of work and every change from here on gets checked. Quinn does the first job on my team. Choose names that are easy to say, because you will say them a lot.</p>
 
@@ -377,7 +369,7 @@ Return PASS or a numbered list of problems. I don't switch or retire anything un
 
   <!-- ============ 08 STAGE 4 · TRANSFER ============ -->
   <section class="band" id="transfer"><div class="wrap">
-    <p class="label">Stage 4 &middot; Bring in the old hands</p>
+    <p class="label">Stage 4&nbsp;&middot; Bring in the old hands</p>
     <h2>Turn the schedules you already have into team members</h2>
     <p>If you have never set up a scheduled task in Claude, skip to Stage 5. If you have, they are probably scattered, unnamed and half forgotten. Your chief of staff reviews what exists, the auditor checks the review, then you rebuild one job at a time, side by side with the old one, and only switch the old one off when the auditor says PASS.</p>
 
@@ -436,7 +428,7 @@ Run it once now and show me its result next to what the old task last produced. 
 
   <!-- ============ 09 STAGE 5 · FIRST SPECIALIST ============ -->
   <section class="band white" id="specialist"><div class="wrap">
-    <p class="label">Stage 5 &middot; First day on the job</p>
+    <p class="label">Stage 5&nbsp;&middot; First day on the job</p>
     <h2>Hire a specialist for a job nobody is doing yet</h2>
     <p>Take the job you wrote down in Stage 1, the one you repeat every week by hand. This is the full hire, and every specialist after it uses the same five prompts. The interview is the point: you learn what an agent needs by answering its questions, so answer them yourself.</p>
 
@@ -499,7 +491,7 @@ Then write it as a skill called [AGENT NAME]. It must read Team HQ first, run te
 
   <!-- ============ 10 STAGE 6 · REVIEW ============ -->
   <section class="band" id="review"><div class="wrap">
-    <p class="label">Stage 6 &middot; Roll call</p>
+    <p class="label">Stage 6&nbsp;&middot; Roll call</p>
     <h2>Keep the team honest: weekly roll call, monthly performance review</h2>
     <p>A team that nobody checks on drifts. These three prompts take about ten minutes a week between them.</p>
 

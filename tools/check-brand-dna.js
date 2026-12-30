@@ -45,7 +45,7 @@ const constName = id => id.replace(/^p-/, 'P_').replace(/-/g, '_').toUpperCase()
 
 const guide = fs.readFileSync(GUIDE, 'utf8');
 const prompts = {};
-for (const m of guide.matchAll(/<div class="promptcard" id="([^"]+)">[\s\S]*?<pre>([\s\S]*?)<\/pre>/g)) prompts[m[1]] = unesc(m[2]);
+for (const m of guide.matchAll(/<details class="promptcard" id="([^"]+)">[\s\S]*?<pre>([\s\S]*?)<\/pre>/g)) prompts[m[1]] = unesc(m[2]);
 if (Object.keys(prompts).length !== 18) fails.push(`guide has ${Object.keys(prompts).length} prompts, expected 18`);
 const FRAMEWORK = ['Snapshot','The core idea','Values','Personality','Pillars','Audience','What it is not','Story and heritage','Offers','Proof and policies','Name','Logo','Colour','Type','Photography and imagery','Voice','Social media','Website application','Prompts','Gaps to fill'];
 
@@ -55,8 +55,9 @@ if (ex > -1) {
   if (!dir) fails.push('--export needs a folder');
   else {
     fs.mkdirSync(dir, { recursive: true });
-    for (const m of guide.matchAll(/<div class="promptcard" id="([^"]+)">\s*<p class="promptlabel">Prompt ([\d.]+) &middot; ([^<]+)<\/p>/g)) {
-      const [, id, num, label] = m;
+    for (const m of guide.matchAll(/<details class="promptcard" id="([^"]+)"><summary><span><span class="n">([\d.]+)<\/span>[^<]*<small>([^<]+)<\/small>/g)) {
+      const [, id, num] = m;
+      const label = m[3][0].toLowerCase() + m[3].slice(1);
       const name = `${num.split('.').map(n => n.padStart(2, '0')).join('-')} ${label.trim()}.md`;
       const stamp = new Date().toISOString().slice(0, 10);
       fs.writeFileSync(path.join(dir, name), `<!-- Prompt ${num}, ${label.trim()}. Copied from the members area Brand DNA guide on ${stamp}. Edit the guide, not this file, then export again. -->\n\n${prompts[id]}\n`);

@@ -209,71 +209,84 @@
 /* Icon row, from 4 Oct. One icon from the design system, one mono label, opposite ends. */
 
 </style>
-<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/calm.css">
+<style>
+  /* This page only, in the calm layout. */
+  .calm .masthead .verified{font-family:var(--sans);font-size:17px;color:var(--on-navy-mute);border:0;padding:0;margin:0}
+  .calm .worked{display:block;padding:0}
+  .calm .worked li,.calm .points>li,.calm .setup ol>li,.calm .checks p{font-size:18px;color:var(--ink)}
+  .calm .worked li{padding:12px 0}
+  .calm .points>li{border-top:0;padding-left:32px}
+  .points>li::before{font-size:18px}
+  .calm .setup .card ol{grid-column:2;grid-row:1/span 2}
+  .setup ol>li::before{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:0;content:counter(s);top:0;color:var(--rust)}
+  .checks>li{border-top:1px solid rgba(30,27,23,.18)}
+  .calm .in .checks h3{font-size:23px;margin:0 0 6px}
+  .calm .verdict h3{color:var(--on-navy)}
+  .calm .vsum,.calm .vpts li,.calm .vcav{font-size:18px;color:var(--on-navy)}
+  .calm #comes b{color:var(--coral-bright)}
+  @media(max-width:700px){.calm .setup .card ol{grid-column:1;grid-row:auto}}
+</style>
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>Should you move your team <em>onto paid seats?</em></h1>
     <p class="sub">Four questions below give you a straight answer for your own situation. The detail sits under it, one question at a time, so you only open what you actually need.</p>
+    <p class="verified">Verified against claude.com/pricing and openai.com/business/pricing, 14 September 2026.</p>
   </div></header>
-  <div class="wrap">
-  <figure class="ill">
-    <img src="../assets/illustrations/team-seats.jpg" alt="A cartoon team around a meeting table unwrap their new lanyards and seat passes." width="1376" height="768" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
+  <div class="hero"><img src="../assets/illustrations/team-seats.jpg" alt="A cartoon team around a meeting table unwrap their new lanyards and seat passes." width="1376" height="768" decoding="async"></div>
 
-  <p class="verified">Verified against claude.com/pricing and openai.com/business/pricing, 14 September 2026.</p>
+  
 
   <!-- ============ THE SHORT VERSION · always open ============ -->
-  <section id="short">
-    <p class="label" data-n="01">The short version</p>
+  <section class="band" id="short"><div class="wrap">
+    <p class="label">The short version</p>
     <h2>Cost will not decide this</h2>
     <p class="lead">A standard business seat on either platform costs the same: USD $20 per person per month on annual billing, or USD $25 month to month. Claude starts at 2 people, ChatGPT at 1. A 5-person team runs about USD $100/month, a 10-person team about USD $200/month, on annual billing, before GST and AUD conversion.</p>
-    <div class="icorow"><svg aria-label="Price tag" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24 V10 A2 2 0 0 1 10 8 H24 L41 25 L25 41 Z"/><circle cx="16" cy="16" r="2.6"/></svg><span>USD $20 a seat a month &middot; annual</span></div>
     <p>Cost won't decide this for you, because it's nearly identical on both sides. What actually changes is control: one bill, a usage dashboard, the ability to cut someone off the day they leave, and a default promise your business chats aren't used to train the AI. That last one isn't the default on free or personal accounts.</p>
-  </section>
+  </div></section>
 
   <!-- ============ THE TOOL ============ -->
-  <section id="check">
-    <p class="label" data-n="02">Work out your answer</p>
+  <section class="band tint" id="check"><div class="wrap">
+    <p class="label">Work out your answer</p>
     <h2>Personal accounts, or a team plan?</h2>
-    <p style="margin-bottom:22px">This is the decision most owners are actually stuck on, and it has nothing to do with which platform you pick. Four questions, about twenty seconds.</p>
-    <div class="icorow"><svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg><span>4 questions &middot; about 20 seconds</span></div>
+    <p>This is the decision most owners are actually stuck on, and it has nothing to do with which platform you pick. Four questions, about twenty seconds.</p>
 
     <div class="quiz">
       <div class="quiz-head" id="quizhead">Four questions <span>tap an answer, no typing</span></div>
       <div class="steps-bar" id="bar" aria-hidden="true"></div>
       <div id="quizout" aria-live="polite"></div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ THE DETAIL · six closed accordions ============ -->
-  <section id="detail">
-    <p class="label" data-n="03">The detail</p>
+  <section class="band white" id="detail"><div class="wrap">
+    <p class="label">The detail</p>
     <h2>Open only what you need</h2>
 
-    <details class="acc" id="cost">
-      <summary>What's this actually going to cost me?<span class="sign"></span></summary>
-      <div class="acc-body">
+    <div class="folds">
+    <details id="cost">
+      <summary>What's this actually going to cost me?</summary>
+      <div class="in">
 
         <div class="tablewrap">
-          <table>
+          <table class="stack">
             <thead>
               <tr><th></th><th class="plat">Claude Team</th><th class="plat">ChatGPT Business</th></tr>
             </thead>
             <tbody>
-              <tr><td>Standard seat, annual</td><td class="mono">$20/person/month</td><td class="mono">$20/person/month</td></tr>
-              <tr><td>Standard seat, monthly</td><td class="mono">$25/person/month</td><td class="mono">$25/person/month</td></tr>
-              <tr><td>Premium seat, annual</td><td class="mono">$100/person/month</td><td class="mono">$100/person/month</td></tr>
-              <tr><td>Premium seat, monthly</td><td class="mono">$125/person/month</td><td class="mono">$125/person/month</td></tr>
-              <tr><td>Minimum seats</td><td class="mono">2</td><td class="mono">1</td></tr>
+              <tr><td>Standard seat, annual</td><td class="mono" data-h="Claude Team">$20/person/month</td><td class="mono" data-h="ChatGPT Business">$20/person/month</td></tr>
+              <tr><td>Standard seat, monthly</td><td class="mono" data-h="Claude Team">$25/person/month</td><td class="mono" data-h="ChatGPT Business">$25/person/month</td></tr>
+              <tr><td>Premium seat, annual</td><td class="mono" data-h="Claude Team">$100/person/month</td><td class="mono" data-h="ChatGPT Business">$100/person/month</td></tr>
+              <tr><td>Premium seat, monthly</td><td class="mono" data-h="Claude Team">$125/person/month</td><td class="mono" data-h="ChatGPT Business">$125/person/month</td></tr>
+              <tr><td>Minimum seats</td><td class="mono" data-h="Claude Team">2</td><td class="mono" data-h="ChatGPT Business">1</td></tr>
             </tbody>
           </table>
         </div>
 
-        <p style="margin-top:20px">A seat is one paid login for one person. Premium gives more usage headroom (roughly 5x standard) for anyone running the AI hard all day. Most teams put everyone on standard and bump one or two heavy users to premium.</p>
+        <p>A seat is one paid login for one person. Premium gives more usage headroom (roughly 5x standard) for anyone running the AI hard all day. Most teams put everyone on standard and bump one or two heavy users to premium.</p>
 
         <ul class="worked">
           <li><b>5 staff, annual billing:</b> $100/month = $1,200/year, either platform.</li>
@@ -282,7 +295,7 @@
           <li><b>10 staff, monthly billing:</b> $250/month = $3,000/year, either platform.</li>
         </ul>
 
-        <p style="margin-top:24px">Annual saves 20% over monthly, but it's paid up front for the year and you can't claw money back if the team shrinks. Removing someone frees the seat for someone else; your bill doesn't drop until renewal. Adding a seat mid-year triggers an immediate charge for the rest of the term, on both platforms.</p>
+        <p>Annual saves 20% over monthly, but it's paid up front for the year and you can't claw money back if the team shrinks. Removing someone frees the seat for someone else; your bill doesn't drop until renewal. Adding a seat mid-year triggers an immediate charge for the rest of the term, on both platforms.</p>
 
         <div class="say">
           <strong>Australian buyers</strong>
@@ -292,13 +305,13 @@
       </div>
     </details>
 
-    <details class="acc" id="setup">
-      <summary>How long is this going to take me to set up?<span class="sign"></span></summary>
-      <div class="acc-body">
+    <details id="setup">
+      <summary>How long is this going to take me to set up?</summary>
+      <div class="in">
 
         <p>Realistically a coffee-break job.</p>
 
-        <div class="cards setup" style="margin-top:20px">
+        <div class="cards setup">
           <div class="card">
             <h3>Claude Team</h3>
             <ol>
@@ -317,14 +330,14 @@
           </div>
         </div>
 
-        <p style="margin-top:24px">Either way: 10 to 20 minutes for the owner, a couple of minutes per staff member to accept. No install required, no technical person needed. On Claude a pending, not-yet-accepted invite still uses up a paid seat. On ChatGPT the seat is only taken when the person accepts. Either way, don't buy seats faster than people are actually joining.</p>
+        <p>Either way: 10 to 20 minutes for the owner, a couple of minutes per staff member to accept. No install required, no technical person needed. On Claude a pending, not-yet-accepted invite still uses up a paid seat. On ChatGPT the seat is only taken when the person accepts. Either way, don't buy seats faster than people are actually joining.</p>
 
       </div>
     </details>
 
-    <details class="acc" id="gain">
-      <summary>What do I actually get for paying?<span class="sign"></span></summary>
-      <div class="acc-body">
+    <details id="gain">
+      <summary>What do I actually get for paying?</summary>
+      <div class="in">
         <ul class="points gain">
           <li><b>You can see if it's actually being used.</b> Claude Team gives the Owner weekly/monthly active user counts and per-person usage. ChatGPT Business gives a Workspace analytics table with the same. This is how you know if $20 a head is money well spent or wasted, without asking anyone.</li>
           <li><b>Instant cutoff when someone leaves.</b> Remove them from Members and their access ends immediately. No power to do that on a personal account.</li>
@@ -336,9 +349,9 @@
       </div>
     </details>
 
-    <details class="acc" id="give-up">
-      <summary>What's the catch?<span class="sign"></span></summary>
-      <div class="acc-body">
+    <details id="give-up">
+      <summary>What's the catch?</summary>
+      <div class="in">
         <ul class="points cost">
           <li><b>Cost</b>, obviously. From $0 or scattered personal subscriptions to a committed bill, a 2-seat minimum on Claude, annual billing locks you in for the year with no refund on downsizing.</li>
           <li><b>The "just for me" feel.</b> A personal account belongs to the individual. On a business seat the workspace belongs to the company. Moving a personal Claude account across is one-way: once moved, it can't be moved back. Staff can keep a separate personal account running alongside if they want that space back.</li>
@@ -348,19 +361,19 @@
       </div>
     </details>
 
-    <details class="acc" id="memory">
-      <summary>What happens to a staff member's chats if they leave?<span class="sign"></span></summary>
-      <div class="acc-body">
+    <details id="memory">
+      <summary>What happens to a staff member's chats if they leave?</summary>
+      <div class="in">
         <p>Moving a personal account onto a business seat is a choice each staff member makes at join time: keep the personal account separate, or merge it in. If they merge, chats and saved memory move across and it can't be undone on either platform. On Claude the personal account is then closed. On ChatGPT the chats are copied and the personal account stays, still billing until they cancel it. Memory and preferences are tied to the individual, not shared or transferable to teammates.</p>
         <p>When someone leaves and you revoke their seat, access ends immediately on both platforms. On Claude, their chats become inaccessible to the rest of the org (the Primary Owner can still export data if needed), and re-adding the same email restores everything. On ChatGPT, removing someone reassigns their projects and GPTs to a workspace owner, but their personal conversations aren't transferred or visible to anyone, and are restored if they're re-added. You keep the business's shared work either way; you don't inherit a leaver's private chat history through the normal admin screens.</p>
       </div>
     </details>
 
-    <details class="acc" id="decide">
-      <summary>What should I check before I commit?<span class="sign"></span></summary>
-      <div class="acc-body">
+    <details id="decide">
+      <summary>What should I check before I commit?</summary>
+      <div class="in">
         <p>A few practical checks that will come up before you commit:</p>
-        <ul class="checks" style="margin-top:22px">
+        <ul class="checks">
           <li>
             <h3>What will your team actually use it for?</h3>
             <p>Cost is close enough that it shouldn't be the deciding factor. What decides it is which tool your team actually prefers opening, because adoption dies fast when people don't like using it. Worth a quick trial with 2 to 3 staff before buying seats for everyone.</p>
@@ -384,19 +397,20 @@
         </ul>
       </div>
     </details>
+    </div>
 
-  </section>
+  </div></section>
 
   <!-- ============ WHAT IT COMES DOWN TO · always open ============ -->
-  <section id="comes">
-    <div class="comes">
+  <section class="band navy" id="comes"><div class="wrap">
+    <div>
       <h2>What it comes down to</h2>
       <p>Here's what it comes down to for a business your size: the money and the setup are nearly identical on both, so the real decision is whether <b>the control and the privacy default</b> are worth a per-seat bill to you, and if they are, <b>which one your team will actually open every day</b>.</p>
       <p>If you ever outgrow this setup, both vendors have an Enterprise tier built for that scale.</p>
     </div>
-  </section>
+  </div></section>
 
-  </div>
+  
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span>Seats and prices last checked · 29 December 2026</span>
@@ -682,6 +696,7 @@
 })();
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>

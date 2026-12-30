@@ -184,38 +184,32 @@
   .parts .note{margin-top:16px}
   .partsnote{font-size:14.5px;color:var(--mute);margin:22px 0 0;max-width:64ch}
 </style>
-<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/calm.css">
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>Connect a repository <em>to a project</em></h1>
     <p class="sub">If your work is built from files that a computer puts together, such as a catalogue made from a product list, a website or a set of price sheets, a project can work on those files directly. This is how to connect them, how a change gets back to you, and how to keep control of what goes live.</p>
     <p class="meta">Beta on every paid plan · Checked 17 Dec 2026</p>
   </div></header>
-  <div class="wrap">
+  <div class="hero"><img src="../assets/illustrations/connect-a-repository.jpg" alt="A cartoon of a designer at a two-screen desk smiling over her coffee as a small robot arm carefully slides a folder back into an open coral filing cabinet behind her." width="1200" height="670" decoding="async"></div>
 
-  <figure class="ill">
-    <img src="../assets/illustrations/connect-a-repository.jpg" alt="A cartoon of a designer at a two-screen desk smiling over her coffee as a small robot arm carefully slides a folder back into an open coral filing cabinet behind her." width="1200" height="670" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
 
-  <div class="notice" id="notice">
+  
+
+  <section class="band" id="notice"><div class="wrap">
     <p class="when">New · 17 December 2026</p>
     <h2>This is the files-and-code side of the new Projects</h2>
     <p>Most businesses never need it. If your work lives in documents, Google Drive or Canva, use the <span class="ui">Context</span> tab in your project and leave this page alone. <a href="../new-projects/">The new Projects</a> covers everything else.</p>
     <p>This page is for work that already sits on GitHub, or that someone has built for you out of files and templates.</p>
-  </div>
+  </div></section>
 
-  <div class="short">
+  <section class="band navy" id="short"><div class="wrap">
     <h2>The short version</h2>
-    <p class="short-sub">Seven stages, top to bottom</p>
-    <div class="icorow on-navy"><svg aria-label="Spanner" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 A10 10 0 0 0 21 22 L8 35 A3.5 3.5 0 0 0 13 40 L26 27 A10 10 0 0 0 40 18 L34 22 L28 20 L26 14 Z"/></svg><span>Claude changes a copy. You decide what goes live.</span></div>
-    <div class="short-grid">
-      <div>
-        <h3>The plan</h3>
-        <ol id="plan">
+    <p class="open">Seven stages, top to bottom.</p>
+    <ol id="plan">
           <li data-stage="1"><a href="#p1">Check your work is on github.com</a></li>
           <li data-stage="2"><a href="#p2">Let Claude into that repository</a></li>
           <li data-stage="3"><a href="#p3">Add the repository to a project</a></li>
@@ -224,28 +218,24 @@
           <li data-stage="6"><a href="#p6">Give it one small change</a></li>
           <li data-stage="7"><a href="#p7">Check the change and decide</a></li>
         </ol>
-      </div>
-      <div>
-        <h3>Before you start</h3>
-        <ol>
+    <p class="tail"><b id="progress">0 of 7 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
+    <div class="folds"><details><summary>Before you start</summary><div class="in"><ol class="steps3">
           <li>You need the new Projects. If you have not met it yet, read <a href="../new-projects/">The new Projects</a> first.</li>
           <li>You need a GitHub account that can make changes to the repository.</li>
           <li>If the repository belongs to a company account on GitHub, its owner may need to do stage 2.</li>
           <li>Use a computer, not a phone, for the setup.</li>
           <li>Start with something that does not matter much if a change goes wrong.</li>
-        </ol>
-      </div>
-    </div>
-    <p class="tail"><b id="progress">0 of 7 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
-  </div>
+        </ol></div></details></div>
+  </div></section>
 
   <!-- ============ 01 WHAT A REPOSITORY IS ============ -->
-  <section id="what">
-    <p class="label" data-n="01">What a repository is</p>
+  <section class="band white" id="what"><div class="wrap">
+    <p class="label">What a repository is</p>
     <p class="lead">A repository is a folder of files on GitHub that keeps every version of every file. Nothing in it is ever lost: each change is recorded, with who made it and why, and any change can be undone.</p>
     <p>That record is the reason to connect one. Claude never edits your live files. It works on a copy, tells you what it changed, and waits. You look at the change and decide whether it goes live.</p>
     <p>GitHub has its own words for these. A <strong>branch</strong> is Claude&rsquo;s working copy. A <strong>pull request</strong> is Claude saying &ldquo;here is my change, please check it&rdquo;. <strong>Merging</strong> is you saying yes, which puts the change into the real files.</p>
 
+    <p class="swipe">Swipe the chart sideways to see all of it.</p>
     <div class="figure plate" role="group" aria-label="How a change travels from Claude to your live files">
       <svg viewBox="0 0 900 230" role="img" aria-label="Your files, a working copy, a change to check, and your decision before anything goes live">
         <g font-family="IBM Plex Mono, Courier New, monospace" font-size="13" letter-spacing="2" fill="#F4F1EA">
@@ -270,21 +260,21 @@
       </svg>
     </div>
     <p class="cap">Nothing reaches your live files until you say yes.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 02 IS IT FOR YOU ============ -->
-  <section id="fit">
-    <p class="label" data-n="02">Is it for you?</p>
+  <section class="band tint" id="fit"><div class="wrap">
+    <p class="label">Is it for you?</p>
     <p>One question settles it: is your finished work built by a computer from files, or laid out by a person by hand?</p>
     <div class="tablewrap">
       <table class="stack">
         <thead><tr><th>Your work</th><th>Connect a repository?</th><th>Why</th></tr></thead>
         <tbody>
-          <tr><td>A catalogue built from a product spreadsheet and page templates</td><td data-l="Connect a repository?">Yes</td><td data-l="Why">Claude can change the product list or a template, and the catalogue rebuilds from it</td></tr>
-          <tr><td>A website someone built for you in code</td><td data-l="Connect a repository?">Yes</td><td data-l="Why">Text, prices and pages are files Claude can change and show you before they go live</td></tr>
-          <tr><td>Price lists, spec sheets or documents made from one set of data</td><td data-l="Connect a repository?">Yes</td><td data-l="Why">Change the data once and every document made from it follows</td></tr>
-          <tr><td>A catalogue laid out by hand in InDesign or Canva</td><td data-l="Connect a repository?">No</td><td data-l="Why">There are no files for Claude to change. Put the product list and copy in the Context tab instead</td></tr>
-          <tr><td>Letters, proposals and reports in Word or Google Docs</td><td data-l="Connect a repository?">No</td><td data-l="Why">Use the Context tab or a Google Drive folder. A repository adds steps for no gain</td></tr>
+          <tr><td>A catalogue built from a product spreadsheet and page templates</td><td data-h="Connect a repository">Yes</td><td data-h="Why">Claude can change the product list or a template, and the catalogue rebuilds from it</td></tr>
+          <tr><td>A website someone built for you in code</td><td data-h="Connect a repository">Yes</td><td data-h="Why">Text, prices and pages are files Claude can change and show you before they go live</td></tr>
+          <tr><td>Price lists, spec sheets or documents made from one set of data</td><td data-h="Connect a repository">Yes</td><td data-h="Why">Change the data once and every document made from it follows</td></tr>
+          <tr><td>A catalogue laid out by hand in InDesign or Canva</td><td data-h="Connect a repository">No</td><td data-h="Why">There are no files for Claude to change. Put the product list and copy in the Context tab instead</td></tr>
+          <tr><td>Letters, proposals and reports in Word or Google Docs</td><td data-h="Connect a repository">No</td><td data-h="Why">Use the Context tab or a Google Drive folder. A repository adds steps for no gain</td></tr>
         </tbody>
       </table>
     </div>
@@ -292,11 +282,11 @@
       <strong>Not on GitHub yet?</strong>
       <p>Moving work onto GitHub is a build job, not a setting. If whoever made your catalogue or website keeps it somewhere else, ask them before you start. This page assumes the repository already exists.</p>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 03 HOW A THREAD WORKS ============ -->
-  <section id="how">
-    <p class="label" data-n="03">What happens when you ask for a change</p>
+  <section class="band" id="how"><div class="wrap">
+    <p class="label">What happens when you ask for a change</p>
     <ol class="only">
       <li><strong>You ask in the project chat.</strong> Claude starts a thread for the job, the same as any other piece of work.</li>
       <li><strong>The thread takes its own copy.</strong> It works on a fresh branch started from your main files, on a computer in the cloud. Two threads never trip over each other.</li>
@@ -305,14 +295,15 @@
       <li><strong>You decide.</strong> Once you approve the change and it is waiting to go in, the thread moves to <span class="ui">Landing</span>. After it is merged, the thread is marked <span class="ui">Resolved</span>.</li>
     </ol>
     <p>A thread with nothing happening for a week is marked Resolved by itself. Its branch and pull request stay on GitHub until someone deletes them.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 04 THE STAGES ============ -->
-  <section id="stages">
-    <p class="label" data-n="04">Set it up, one stage at a time</p>
+  <section class="band white" id="stages"><div class="wrap">
+    <p class="label">Set it up, one stage at a time</p>
 
-    <div class="stage" id="p1">
-      <div class="stage-head"><span class="snum">1</span><h3>Check your work is on github.com</h3></div>
+    <div class="folds">
+    <details class="stagefold" open id="p1"><summary><span><span class="n">1</span>Check your work is on github.com</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Sign in at github.com.</li>
         <li>Find the repository that holds your catalogue, website or documents.</li>
@@ -320,10 +311,11 @@
       </ol>
       <p class="note"><b>Why.</b> Projects connect to github.com only. A repository on GitLab, Bitbucket or a company&rsquo;s own GitHub server will not connect.</p>
       <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>You can open the repository on github.com and you can edit it.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p2">
-      <div class="stage-head"><span class="snum">2</span><h3>Let Claude into that repository</h3></div>
+    <details class="stagefold" id="p2"><summary><span><span class="n">2</span>Let Claude into that repository</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>In Claude, connect your GitHub account when it asks. You will see this the first time you add a repository in stage 3.</li>
         <li>Install the Claude GitHub App when it asks.</li>
@@ -333,10 +325,11 @@
       </ol>
       <p class="note"><b>Why.</b> A private repository only shows up in Claude once the app is installed on it. Picking one repository keeps Claude out of everything else you have on GitHub. You can add more later at github.com, in your settings under <span class="ui">Applications</span>.</p>
       <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>The Claude GitHub App is installed on your repository and on nothing else.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p3">
-      <div class="stage-head"><span class="snum">3</span><h3>Add the repository to a project</h3></div>
+    <details class="stagefold" id="p3"><summary><span><span class="n">3</span>Add the repository to a project</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>For a new project: in the <span class="ui">New project</span> box, go to <span class="ui">Context</span>, select <span class="ui">+</span> and choose your repository.</li>
         <li>For a project you already have: open <span class="ui">Project settings</span>, then the <span class="ui">Environment</span> tab, and add it there.</li>
@@ -345,10 +338,11 @@
       </ol>
       <p class="note"><b>Why.</b> Give a project one repository and one kind of work. A catalogue project and a website project are easier to check than one project doing both.</p>
       <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>Your repository shows in the project&rsquo;s Environment tab.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p4">
-      <div class="stage-head"><span class="snum">4</span><h3>Ask it to explain what is there</h3></div>
+    <details class="stagefold" id="p4"><summary><span><span class="n">4</span>Ask it to explain what is there</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Go to the project chat.</li>
         <li>Copy the prompt below and put your repository&rsquo;s name in the brackets.</li>
@@ -371,10 +365,11 @@ If you can't tell something from the files, say so. Don't guess.</pre>
       </div>
       <p class="note"><b>Why.</b> You need to know where things live before you ask for a change, and so does Claude. The answer also tells you whether Claude has understood your files. If it is wrong here, fix that before you ask it to change anything.</p>
       <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>You know which files hold the things you change most.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p5">
-      <div class="stage-head"><span class="snum">5</span><h3>Set the house rules</h3></div>
+    <details class="stagefold" id="p5"><summary><span><span class="n">5</span>Set the house rules</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Copy the prompt below.</li>
         <li>Change any rule that doesn&rsquo;t suit you.</li>
@@ -396,10 +391,11 @@ Reply with each rule in one line so I can see you have saved them.</pre>
       </div>
       <p class="note"><b>Why.</b> House rules go into the project&rsquo;s memory, so every thread follows them. They are rules Claude follows, not locks. If you want &ldquo;nothing goes live without my yes&rdquo; enforced by GitHub itself, ask whoever set up the repository to require a review before merging.</p>
       <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>Claude has repeated all six rules back to you.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p6">
-      <div class="stage-head"><span class="snum">6</span><h3>Give it one small change</h3></div>
+    <details class="stagefold" id="p6"><summary><span><span class="n">6</span>Give it one small change</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Pick a change that is easy to check and harmless if it goes wrong, such as one line of wording.</li>
         <li>Copy the prompt below and describe the change in the brackets.</li>
@@ -419,10 +415,11 @@ Then make the change on a new branch, open a pull request, and tell me what to c
       </div>
       <p class="note"><b>Why.</b> Asking for the plan first means a wrong guess costs you one message, not a pull request to unpick. Once you trust how it works on your files, you can skip that step for small jobs.</p>
       <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>The thread shows in the Overview under Ready for review.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p7">
-      <div class="stage-head"><span class="snum">7</span><h3>Check the change and decide</h3></div>
+    <details class="stagefold" id="p7"><summary><span><span class="n">7</span>Check the change and decide</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Open the thread. It links to its pull request on GitHub.</li>
         <li>On GitHub, open the <span class="ui">Files changed</span> tab. Red lines are what came out, green lines are what went in.</li>
@@ -432,30 +429,32 @@ Then make the change on a new branch, open a pull request, and tell me what to c
       </ol>
       <p class="note"><b>Why.</b> Merging is the moment a change goes live, so it stays your job. Reading Files changed takes a minute for a small change, and it is the habit that keeps a wrong price off your website.</p>
       <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>You have merged one change and checked the finished result.</span></label>
+    </div></details>
+    
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 05 THE ENVIRONMENT TAB ============ -->
-  <section id="environment">
-    <p class="label" data-n="05">The Environment tab</p>
+  <section class="band" id="environment"><div class="wrap">
+    <p class="label">The Environment tab</p>
     <p>Open <span class="ui">Project settings</span>, then <span class="ui">Environment</span>. Three things live there.</p>
     <div class="tablewrap">
       <table class="stack">
         <thead><tr><th>Part</th><th>What it does</th><th>When to touch it</th></tr></thead>
         <tbody>
-          <tr><td>Repositories</td><td data-l="What it does">The GitHub repositories this project&rsquo;s threads can work on</td><td data-l="When to touch it">When you add or remove a repository</td></tr>
-          <tr><td>Cloud environment</td><td data-l="What it does">The computer each thread runs on: which websites it can reach, which tools it has, and any settings or keys it needs</td><td data-l="When to touch it">Only when a job fails because something is missing. See below</td></tr>
-          <tr><td>Folders Claude can use without asking</td><td data-l="What it does">Folders on your own computer that the project can work in without asking you each time</td><td data-l="When to touch it">When you want the project working on files on your computer, not only on GitHub</td></tr>
+          <tr><td>Repositories</td><td data-h="What it does">The GitHub repositories this project&rsquo;s threads can work on</td><td data-h="When to touch it">When you add or remove a repository</td></tr>
+          <tr><td>Cloud environment</td><td data-h="What it does">The computer each thread runs on: which websites it can reach, which tools it has, and any settings or keys it needs</td><td data-h="When to touch it">Only when a job fails because something is missing. See below</td></tr>
+          <tr><td>Folders Claude can use without asking</td><td data-h="What it does">Folders on your own computer that the project can work in without asking you each time</td><td data-h="When to touch it">When you want the project working on files on your computer, not only on GitHub</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:20px"><strong>Leave the cloud environment alone until something breaks.</strong> Its internet access is set to <span class="ui">Limited</span> to start with, and it can already reach the places most work needs to download its tools from. Change it only when a thread tells you a job needs a website it can&rsquo;t reach, a key it doesn&rsquo;t have, or a tool that isn&rsquo;t installed. For example, if your catalogue pulls product photos from a supplier&rsquo;s website, that website may need adding.</p>
+    <p><strong>Leave the cloud environment alone until something breaks.</strong> Its internet access is set to <span class="ui">Limited</span> to start with, and it can already reach the places most work needs to download its tools from. Change it only when a thread tells you a job needs a website it can&rsquo;t reach, a key it doesn&rsquo;t have, or a tool that isn&rsquo;t installed. For example, if your catalogue pulls product photos from a supplier&rsquo;s website, that website may need adding.</p>
     <p>A thread does not read the settings file in your repository for these. If a job needs a setting, put it in the cloud environment.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 06 THE ADVANCED TAB ============ -->
-  <section id="advanced">
-    <p class="label" data-n="06">The Advanced tab</p>
+  <section class="band white" id="advanced"><div class="wrap">
+    <p class="label">The Advanced tab</p>
     <p>The last tab in <span class="ui">Project settings</span> holds two switches. Both are the same as in any new project.</p>
     <div class="cards">
       <div class="card">
@@ -469,23 +468,23 @@ Then make the change on a new branch, open a pull request, and tell me what to c
         <p>Pauses the project. Use it when you want nothing running while you are away, or when your usage is running low.</p>
       </div>
     </div>
-    <p style="margin-top:20px">Neither one undoes a change. A change that has already been merged is undone on GitHub, and Claude can do that for you as a new pull request: ask it in the project chat to reverse the change. <a href="../new-projects/#parts">Every part of a project</a> goes through the other tabs.</p>
-  </section>
+    <p>Neither one undoes a change. A change that has already been merged is undone on GitHub, and Claude can do that for you as a new pull request: ask it in the project chat to reverse the change. <a href="../new-projects/#parts">Every part of a project</a> goes through the other tabs.</p>
+  </div></section>
 
   <!-- ============ 07 KEEP IT SAFE ============ -->
-  <section id="safe">
-    <p class="label" data-n="07">Keep it safe</p>
+  <section class="band tint" id="safe"><div class="wrap">
+    <p class="label">Keep it safe</p>
     <ul class="only">
       <li><strong>Your GitHub sign-in never reaches the cloud computer.</strong> Anthropic keeps it encrypted on its own servers, and the thread never sees it.</li>
       <li><strong>Keys never go in a file.</strong> If a job needs a password or an API key, add it to the cloud environment as a secret. Anything written in a file stays in the repository&rsquo;s history, even after it is deleted.</li>
       <li><strong>One repository, not all of them.</strong> Install the Claude GitHub App on the repositories a project needs and nothing else.</li>
       <li><strong>Read every change before you merge it.</strong> That is the whole point of a pull request. Claude being right nine times does not make the tenth one right.</li>
     </ul>
-  </section>
+  </div></section>
 
   <!-- ============ 08 FOR AND AGAINST ============ -->
-  <section id="worth">
-    <p class="label" data-n="08">Is it worth it?</p>
+  <section class="band" id="worth"><div class="wrap">
+    <p class="label">Is it worth it?</p>
     <div class="cards">
       <div class="card">
         <p class="tag">For</p>
@@ -506,27 +505,28 @@ Then make the change on a new branch, open a pull request, and tell me what to c
     <div class="next">
       <p><b>Next:</b> <a href="../new-projects/">The new Projects</a> covers running the project itself: the Overview, threads that wait for you, and usage.</p>
     </div>
-  </section>
+  </div></section>
 
-  <section id="log">
-    <p class="label">Update log</p>
+  <section class="band white" id="log"><div class="wrap">
+    <div class="folds"><details><summary>Update log</summary><div class="in">
     <div class="tablewrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>Date</th><th>What changed</th></tr></thead>
         <tbody>
-          <tr><td style="white-space:nowrap">17 Dec 2026</td><td>First version.</td></tr>
+          <tr><td style="white-space:nowrap">17 Dec 2026</td><td data-h="What changed">First version.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="sources">
+    </div></details></div>
+    <div class="folds joined"><details><summary>Where this came from</summary><div class="in"><div class="sources">
       <p><b>Where this came from.</b> Checked against Anthropic&rsquo;s own pages on 17 December 2026. This is a beta, so a button name can change between now and when you read this. Where a step happens on GitHub, its wording is GitHub&rsquo;s and can move too.</p>
       <ul>
         <li>Claude Code docs · <a href="https://code.claude.com/docs/en/projects">Let Claude coordinate ongoing work with Projects</a></li>
         <li>Claude Code docs · <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Use Claude Code in the cloud</a></li>
       </ul>
-    </div>
-  </section>
-  </div>
+    </div></div></details></div>
+  </div></section>
+  
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span>Last checked · 17 December 2026</span>
@@ -563,6 +563,7 @@ Then make the change on a new branch, open a pull request, and tell me what to c
   })();
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>
