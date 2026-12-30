@@ -136,3 +136,7 @@ NEW THINGS WORTH KNOWING
 - ChatGPT's Dots, the agent that works between your chats, is now on the Plus plan worldwide, and you can forward it an email. OpenAI, 14 Dec 2026.
 - Claude Sheets is out of beta on every plan including Free: ask in a chat for a tracker or a budget and get a working spreadsheet. Anthropic changelog, 17 Dec 2026.
 - Claude's cloud browser can save a login once and sign in for you on later visits. Anthropic changelog, 18 Dec 2026.
+
+## 2026-12-30 (follow-up, from a chat with James)
+
+James said yes to the rebuild and set the rule that no out-of-date information stays live. `cowork/` rebuilt from Anthropic's current pages, read in full: support 16761823, 13345190, 15520349, 12512180, 17740565, and claude.com/docs/cowork overview, scheduled-tasks and safety (all A). Two errors found in the rebuild: the page denied that files are copied, and it assumed Claude asks before each step. Rows 44, 50, 52, 54, 55, 58 to 61, 66, 79, 81, 105, 207, 210, 26 updated, 236 added. The omissions noted on 29 Dec for `new-projects/` and `duet/` are now on those pages. Prompt text changed in five prompts, facts only: scheduled-job, Fine-Tune's standing instructions audit, and the cloud scheduled task name in agent-workforce 2.3, 4.4 and 5.5 plus one brand-dna prompt. Decks, contrast (folds shut and open), style and brand-dna checks PASS. Still open: Wix's Australian price (no Australian figure on its page) and Canva Pro's price.

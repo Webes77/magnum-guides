@@ -30,6 +30,13 @@ then the rest by oldest check date. The 1 Dec run searched 33 of about
 changed the plans, while a flagged row saying so sat in the register
 from 6 Dec with nothing due to act on it.
 
+Since 30 Dec 2026, at James's word: "We will not keep any out-of-date or
+old information." The run now fixes everything it proves out of date by
+itself: a page that needs a rebuild, the facts inside a prompt, and a
+vendor's price. Before that it held all three for his yes, so a page he had
+already been told was stale stayed live. Magnum's own prices and offers are
+still his.
+
 ---
 
 You are checking whether the Magnum AI members area still tells the truth
@@ -115,11 +122,20 @@ Then search the whole site for the old wording and the old fact, including
 the Prompt Shelf, the decks and any figure or table on the same page, and
 fix every other place that says it. Add those places to the register row.
 
+No out-of-date information stays live. James's rule, 30 Dec 2026. That
+covers old names, old menu paths, notices about a change that has already
+happened, "coming soon" lines, dead source links and "last checked" dates
+on pages you checked. Do not log one of these and move on. Fix it.
+
 Sometimes a product has changed shape, not a label, and a page needs more
-than a line or two to be true again. Fix the lines that are now false so
-nothing wrong stays live, and put one item under MAKE A DECISION ON EACH
-ITEM BELOW saying the page needs a rebuild and why. Do not rebuild a page
-yourself.
+than a line or two to be true again. Rebuild it yourself, in this run.
+Fetch and read the vendor's current pages in full first, and write only
+what they say. Keep the page's URL, every id and anchor, its look, its
+section order and James's voice. Keep one short line for readers whose
+account has not changed yet, if the vendor is still moving people across.
+Then render the page at 1280 and 390 wide and read it before you publish.
+If you run out of room to do it properly, fix the false lines, start the
+register row with "Unsettled. Rebuild PATH" and do it first next run.
 
 A flagged row about a product no page teaches stays a record. Give it a
 new Last checked date and the best grade you found. Do not write a page
@@ -132,9 +148,15 @@ Rules that are not yours to break:
 - Never the word "solid".
 - The 6 Levers are Role, Context, Constraints, Tone, Format, Output. That
   order, those labels.
-- Never touch a price, in Magnum's pricing or on a vendor card. Flag it.
+- Never touch Magnum's own pricing, offers or scope. Flag it.
+- A vendor's price is updated when the vendor's own page shows the new
+  figure, with its currency and billing term. Change every place it
+  appears, and the picker and worked examples with it. If the page does not
+  show the currency or the term, leave it and mark the row Unsettled.
 - Never edit a prompt on a slide or on the shelf to make it fit. If a
-  prompt is wrong on the facts, flag it and leave it.
+  prompt carries a fact, product name or menu that is out of date, change
+  only those words, in every copy (page, deck and shelf), and check the
+  copies still match exactly.
 - If a deck changed, run node tools/check-decks.js against a local server
   and do not push unless it prints PASS.
 
@@ -164,10 +186,13 @@ Output, in this order:
 3. Publish it yourself when it is safe. James said on 1 Dec 2026 that
    fact check fixes go live without his approval. Merge the branch into
    main and push main only when every one of these is true:
-   - The branch changes only the lines the register points at, the same
-     wrong fact found elsewhere on the site, plus
+   - Every changed line fixes something this run proved out of date, or
+     belongs to a page this run rebuilt for that reason, plus
      notes/fact-register.md and notes/fact-check-log.md.
-   - No price changed, no prompt text changed, no URL or id changed.
+   - No Magnum price or offer changed, and no URL or id changed.
+   - Every changed prompt still matches its other copies exactly. If
+     brand-dna changed, node tools/check-brand-dna.js printed PASS.
+   - node tools/check-contrast.js printed PASS on every rebuilt page.
    - If a deck changed, node tools/check-decks.js against a local server
      printed PASS. If ai-tools changed, node tools/check-ai-tools.js
      printed PASS. python3 brand/magnum-house-style/scripts/check_style.py
@@ -176,8 +201,9 @@ Output, in this order:
      publish.
    Push main on its own, after the branch. If any check fails, leave main
    alone: the branch stays for James and the email opens by saying so.
-   If one edit is unsafe (a price or a prompt), take that edit off the
-   branch, flag it for James, and still publish the rest.
+   If one edit is unsafe (Magnum's own price or offer, or a check it
+   fails), take that edit off the branch, flag it for James, and still
+   publish the rest.
 4. An email to james@magnumai.com.au, only when a fix went live,
    something was held back for him, or the run could not finish or could
    not publish. In a week with none of those, send nothing at all. It is
@@ -187,8 +213,9 @@ Output, in this order:
    written, each followed by its one line before any content.
 
    MAKE A DECISION ON EACH ITEM BELOW
-   Only when something was held back: a price, a prompt, a failed
-   check, or a page that needs a rebuild. It goes first. Under it: "I
+   Only when something was held back: one of Magnum's own prices or
+   offers, or a failed check. Never ask him whether to fix something that
+   is out of date. Fix it. It goes first. Under it: "I
    did not publish these. Say yes or no to each." Numbered, each ending
    with the exact words to paste into a Claude Code chat on
    magnum-guides, because replying to this email does nothing. When

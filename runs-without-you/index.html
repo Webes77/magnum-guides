@@ -544,10 +544,10 @@ const S = [
  "Anything you cannot check. If you would not notice it going wrong, do not automate it."]},
 
 {sec:"Setting one up", h:"Where it <em>lives</em>", pts:[
- "Open the Claude desktop app. It is on the web and the phone app too. If your account still shows Cowork, open that first.",
+ "Open the Claude desktop app. It is on the web and the phone app too.",
  "Go to Scheduled in the sidebar.",
  "Click New Task.",
- "Or type /schedule inside the task and answer the questions.",
+ "Or just ask in any conversation: every Monday at 8, do this.",
  "A scheduled task gets everything an ordinary task gets. Your connectors, your skills, your instructions."]},
 
 {sec:"Setting one up", ic:["Clock","Hourly to weekly"], h:"How <em>often</em>", pts:[
@@ -566,7 +566,7 @@ const S = [
  "Claude interviews you about one recurring job.",
  "It works out the trigger, the inputs, the judgement calls and the delivery.",
  "You get back one block, ready to paste into a scheduled task."],
- prompt:P1, where:"Runs as a task, Cowork if your box still offers it", after:[
+ prompt:P1, where:"Runs as a task", after:[
  "Answer the questions honestly. Rough answers make a rough task.",
  "Read the brief it writes. Fix anything marked [NEEDS CONFIRMING].",
  "Open Scheduled in the sidebar. Click New task. Paste the brief in.",
@@ -607,7 +607,7 @@ const S = [
  "Once a month, go through what is running.",
  "Kept, changed, or switched off. Those are the only three outcomes.",
  "Switching one off is a good result, not a failure."],
- prompt:P4, where:"Runs as a task, Cowork if your box still offers it", after:[
+ prompt:P4, where:"Runs as a task", after:[
  "Put this in your calendar as a recurring fifteen minutes, first Monday of the month.",
  "Be honest about whether you read the last three outputs.",
  "Switch off anything you did not."]},

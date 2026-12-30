@@ -12,6 +12,15 @@
          Lead with the business result, not the feature. No em dashes. */
 window.MAGNUM_UPDATES = [
   {
+    date: '2026-12-30',
+    kind: 'Updated',
+    title: 'Task work, rebuilt for the new Claude',
+    url: 'cowork/',
+    img: 'assets/illustrations/cowork.jpg',
+    what: 'Claude no longer has a separate mode for jobs. The guide now shows the new setup in six steps, with the five prompts to run first.',
+    why: 'You know where each setting sits today, and which one to change so Claude checks with you before it acts.'
+  },
+  {
     date: '2026-12-27',
     kind: 'New prompts',
     title: 'Compare two offers, fine print and all',
