@@ -14,6 +14,15 @@ window.MAGNUM_UPDATES = [
   {
     date: '2026-12-30',
     kind: 'Updated',
+    title: 'Which AI model, and how hard to run it',
+    url: 'effort/',
+    img: 'assets/illustrations/effort.jpg',
+    what: 'The effort guide has a new name and now covers ChatGPT as well as Claude. It opens with the setting to leave each one on, and matches the names between the two.',
+    why: 'You stop burning through your plan on simple questions, and you know when a job is worth turning it up. It also tells you which Claude model costs extra on Pro.'
+  },
+  {
+    date: '2026-12-30',
+    kind: 'Updated',
     title: 'Task work, rebuilt for the new Claude',
     url: 'cowork/',
     img: 'assets/illustrations/cowork.jpg',
