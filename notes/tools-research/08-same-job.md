@@ -108,3 +108,14 @@ Likely to change before the page is a month old. Each wants a fact register row.
 10. **Free quotas** for deep research in ChatGPT and Gemini: no reliable current number from any source.
 11. **ChatGPT scheduled tasks plan limits** conflict between sources.
 12. **Copilot in Word, Excel, PowerPoint for unlicensed users**: removal date and reversal conflict across sources (Apr to May 2026).
+
+## 10. Choose how hard it thinks (added 30 December 2026)
+
+All four read on the makers' own pages on 30 Dec 2026. Fact register rows 75, 76 and 240 to 244.
+
+| Product | What it is called | Where / plan | Source and grade |
+|---|---|---|---|
+| Claude | Effort: Low, Medium, High, Extra high, Max | Model name next to the send button, then Effort. | support.claude.com 8664678 (A) |
+| ChatGPT | Reasoning level (thinking level in the older Chat picker): Instant, Light, Medium, High, Extra High, Max, Pro | Model name in the message box, then the slider. Levels depend on plan and model. Free and Go get Think for one message. | help.openai.com 20001354, 20001733 (A) |
+| Gemini | Thinking level: Low, Medium, High | Model name at the bottom of the chat box. Paid Google AI plans. Free is Auto. | support.google.com/gemini/answer/18648722 (A) |
+| Copilot (M365) | Auto, Quick response, Think deeper | Model picker at the top of Chat. Varies by licence and tenant. | learn.microsoft.com copilot-overview (A) |
