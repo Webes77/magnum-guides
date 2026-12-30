@@ -184,39 +184,47 @@
   .parts .note{margin-top:16px}
   .partsnote{font-size:14.5px;color:var(--mute);margin:22px 0 0;max-width:64ch}
 </style>
-<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/calm.css">
+<style>
+  /* This page only, in the calm layout. */
+  .block{background:none;border:0;border-top:1px solid rgba(30,27,23,.18);padding:24px 0 6px;margin:0}
+  .calm .block h3,.calm .threads h3{text-transform:none;font-size:23px;margin:0 0 10px}
+  .calm .threads h3{margin:34px 0 10px}
+  .calm .block li,.calm .threads li,.calm .block .bnote{font-size:18px;color:var(--ink);margin:0 0 10px}
+  .block .bnote{border:0;padding:0;max-width:38em}
+  .block li::marker{font-family:var(--sans);font-size:18px}
+  .calm .fold{border-top:2px solid var(--ink);margin:0!important;scroll-margin-top:70px}
+  .calm .fold:last-of-type{border-bottom:2px solid var(--ink)}
+  .calm .fold>summary{border:0;background:none;padding:18px 0;margin:0;max-width:none;font-family:var(--display);font-size:24px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none}
+  .calm .fold[open]{padding-bottom:26px}
+  .calm .partsnote{font-size:17px;color:var(--ink)}
+</style>
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>The new Projects <em>(beta)</em></h1>
     <p class="sub">A project used to hold your files. Now it takes a job, splits it into pieces and works through them while you do something else. This is what changed, how to move a project you already have across, and how to run it.</p>
     <p class="meta">Beta on every paid plan · Checked 30 Dec 2026</p>
   </div></header>
-  <div class="wrap">
+  <div class="hero"><img src="../assets/illustrations/new-projects.jpg" alt="A cartoon of a business owner in a coral cap handing one note across a front desk, while three people behind it have each already started a different job and a kelpie minds its own in-tray under the desk." width="1200" height="670" decoding="async"></div>
 
-  <figure class="ill">
-    <img src="../assets/illustrations/new-projects.jpg" alt="A cartoon of a business owner in a coral cap handing one note across a front desk, while three people behind it have each already started a different job and a kelpie minds its own in-tray under the desk." width="1200" height="670" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
 
-  <div class="notice" id="notice">
+  
+
+  <section class="band tint" id="notice"><div class="wrap">
     <p class="when">Updated · 15 December 2026</p>
     <h2>If you already use projects in chat, start here</h2>
     <p>The new Projects now sits inside the Claude you already use, on every paid plan. When I opened Projects on 15 December, Claude offered to upgrade my classic projects. Expect the same on yours.</p>
     <p>Upgrading copies your instructions, files and memory into a new project. Your original is archived, not deleted, and its <span class="ui">Restore</span> button brings it back. <a href="#p2">Stage 2</a> walks you through it.</p>
     <p>You do not have to upgrade today. Classic projects keep working, but on Pro, Max and Ultra Anthropic has started moving some across itself. If you used the project in the last 30 days, it emails you first. Until then, <a href="../projects/">Set Up a Project Properly</a> still teaches them.</p>
-  </div>
+  </div></section>
 
-  <div class="short">
+  <section class="band navy" id="short"><div class="wrap">
     <h2>The short version</h2>
-    <p class="short-sub">Eight stages, top to bottom</p>
-    <div class="icorow on-navy"><svg aria-label="Chat bubble" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10 H40 A2 2 0 0 1 42 12 V30 A2 2 0 0 1 40 32 H22 L14 40 V32 H8 A2 2 0 0 1 6 30 V12 A2 2 0 0 1 8 10 Z"/><path d="M14 19 H34 M14 25 H26"/></svg><span>One message in, several jobs out</span></div>
-    <div class="short-grid">
-      <div>
-        <h3>The plan</h3>
-        <ol id="plan">
+    <p class="open">Eight stages, top to bottom.</p>
+    <ol id="plan">
           <li data-stage="1"><a href="#p1">Check you have the new Projects</a></li>
           <li data-stage="2"><a href="#p2">Upgrade one classic project</a></li>
           <li data-stage="3"><a href="#p3">Check what came across</a></li>
@@ -226,29 +234,24 @@
           <li data-stage="7"><a href="#p7">Bring an old chat in</a></li>
           <li data-stage="8"><a href="#p8">Keep an eye on usage</a></li>
         </ol>
-      </div>
-      <div>
-        <h3>Before you start</h3>
-        <ol>
+    <p class="tail"><b id="progress">0 of 8 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
+    <div class="folds"><details><summary>Before you start</summary><div class="in"><ol class="steps3">
           <li>Use a computer. The upgrade can't be started in the phone app.</li>
           <li>Check your connectors, such as Gmail, Google Calendar or Canva, still show as connected in Settings.</li>
           <li>Upgrade one project first, the one you use most. Not all of them.</li>
           <li>Starting with no project at all? Go to <a href="#scratch">Start a new one from scratch</a>.</li>
           <li>Not sure a project is the right tool? See <a href="#which">Chat, project or Duet?</a></li>
           <li>Looking for one box or setting? See <a href="#parts">Every part of a project</a>.</li>
-        </ol>
-      </div>
-    </div>
-    <p class="tail"><b id="progress">0 of 8 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
-  </div>
+        </ol></div></details></div>
+  </div></section>
 
   <!-- ============ 01 WHAT IT IS ============ -->
-  <section id="what">
-    <p class="label" data-n="01">What it is</p>
+  <section class="band" id="what"><div class="wrap">
+    <p class="label">What it is</p>
     <p class="lead">A classic project was a folder: instructions, files and a list of chats. You still did every chat yourself, one at a time. The new version is one ongoing conversation that runs the work for you.</p>
     <p>You tell Claude what needs doing in the project chat. Claude starts a separate thread for each piece of work, runs them side by side, and reports back to you in one place. A thread keeps running after you close your laptop.</p>
     <p>A quick question gets answered in the project chat. New work goes to a new thread, or to one already working in that area. Ask for three unrelated jobs in one message and you get three threads.</p>
-    <div class="cards" style="margin-top:26px">
+    <div class="cards">
       <div class="card">
         <p class="tag">Before</p>
         <h3>Classic project</h3>
@@ -266,6 +269,7 @@
       </div>
     </div>
 
+    <p class="swipe">Swipe the chart sideways to see all of it.</p>
     <div class="figure plate" role="group" aria-label="How a new project is organised">
       <svg viewBox="0 0 900 250" role="img" aria-label="You send work to the project chat, which starts threads, and the Overview shows their state">
         <g font-family="IBM Plex Mono, Courier New, monospace" font-size="13" letter-spacing="2" fill="#F4F1EA">
@@ -288,32 +292,32 @@
       </svg>
     </div>
     <p class="cap">One message in, several threads out, one place to check.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 02 CHAT, PROJECT OR DUET ============ -->
-  <section id="which">
-    <p class="label" data-n="02">Chat, project or Duet?</p>
+  <section class="band tint" id="which"><div class="wrap">
+    <p class="label">Chat, project or Duet?</p>
     <p>Three places now do work for you. Two questions sort them: who starts the work, and how long it goes on.</p>
     <div class="tablewrap">
       <table class="stack">
         <thead><tr><th>Use</th><th>When</th><th>For example</th></tr></thead>
         <tbody>
-          <tr><td>A normal chat</td><td data-l="When">A quick question, or one job you will finish in one sitting</td><td data-l="For example">Tidying up a paragraph. Asking what a clause in a contract means</td></tr>
-          <tr><td>A project</td><td data-l="When">Work with one goal that keeps producing jobs, or several jobs you want back at once</td><td data-l="For example">A month of marketing. A tender. A folder of contracts you keep coming back to with new questions</td></tr>
-          <tr><td>A scheduled task</td><td data-l="When">One job that repeats on a timer, with no conversation around it</td><td data-l="For example">The same report every Monday morning. <a href="../runs-without-you/">Course three</a> covers these</td></tr>
-          <tr><td>Claude Duet</td><td data-l="When">Things you want watched without having to ask: email, calendar, follow-ups</td><td data-l="For example">The enquiry that came in overnight. The meeting you have not prepared for</td></tr>
-          <tr><td>Duet and a project</td><td data-l="When">Duet notices the work, and a project does it</td><td data-l="For example">Duet can start and message your new projects, though not classic ones</td></tr>
+          <tr><td>A normal chat</td><td data-h="When">A quick question, or one job you will finish in one sitting</td><td data-h="For example">Tidying up a paragraph. Asking what a clause in a contract means</td></tr>
+          <tr><td>A project</td><td data-h="When">Work with one goal that keeps producing jobs, or several jobs you want back at once</td><td data-h="For example">A month of marketing. A tender. A folder of contracts you keep coming back to with new questions</td></tr>
+          <tr><td>A scheduled task</td><td data-h="When">One job that repeats on a timer, with no conversation around it</td><td data-h="For example">The same report every Monday morning. <a href="../runs-without-you/">Course three</a> covers these</td></tr>
+          <tr><td>Claude Duet</td><td data-h="When">Things you want watched without having to ask: email, calendar, follow-ups</td><td data-h="For example">The enquiry that came in overnight. The meeting you have not prepared for</td></tr>
+          <tr><td>Duet and a project</td><td data-h="When">Duet notices the work, and a project does it</td><td data-h="For example">Duet can start and message your new projects, though not classic ones</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:20px"><strong>The short test.</strong> If you know what the job is, give it to a project. If you want to be told what needs you, that is <a href="../duet/">Duet</a>.</p>
+    <p><strong>The short test.</strong> If you know what the job is, give it to a project. If you want to be told what needs you, that is <a href="../duet/">Duet</a>.</p>
     <p>Both draw on your plan while you are away. A project does because every thread is a full session. Duet does because its checks count toward your weekly limit.</p>
     <p>Two limits to know. A new project can&rsquo;t be shared with a team member, though a classic project still can. Duet does not make phone calls or send texts.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 02 WHO HAS IT ============ -->
-  <section id="who">
-    <p class="label" data-n="03">Who has it, and where</p>
+  <section class="band white" id="who"><div class="wrap">
+    <p class="label">Who has it, and where</p>
     <ul class="only">
       <li><strong>Every paid plan</strong>, as a public beta: Pro, Max, Ultra, Team and Enterprise.</li>
       <li><strong>Inside the Claude you already use.</strong> Select <span class="ui">Projects</span> in the left sidebar at claude.ai, at claude.ai/code, in the desktop app or in the mobile app. If you can't see it, open the <span class="ui">More</span> menu.</li>
@@ -324,42 +328,43 @@
       <strong>Classic projects are still there</strong>
       <p>You can still make a classic project. In the <span class="ui">New project</span> dialog, switch off <span class="ui">Project coordinator</span>.</p>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 03 WHAT CHANGED ============ -->
-  <section id="changed">
-    <p class="label" data-n="04">What changed</p>
+  <section class="band" id="changed"><div class="wrap">
+    <p class="label">What changed</p>
     <div class="tablewrap">
       <table class="stack">
         <thead><tr><th>Part</th><th>Classic project</th><th>New project</th></tr></thead>
         <tbody>
-          <tr><td>Where you talk</td><td data-l="Classic">A new chat for each task</td><td data-l="New">One project chat for everything. Claude decides whether to answer there or start a thread</td></tr>
-          <tr><td>Who does the work</td><td data-l="Classic">You, one chat at a time</td><td data-l="New">Threads, several at once, each one a separate Claude working on one job</td></tr>
-          <tr><td>Instructions</td><td data-l="Classic">Project instructions</td><td data-l="New">The same, in Project settings, General. Every new thread starts from them</td></tr>
-          <tr><td>Memory</td><td data-l="Classic">Project memory</td><td data-l="New">Memory files Claude writes as it works. Ask it to remember a decision and later threads start with it</td></tr>
-          <tr><td>Files</td><td data-l="Classic">Project knowledge</td><td data-l="New">The Context tab: files you add, plus every file a thread makes</td></tr>
-          <tr><td>Keeping track</td><td data-l="Classic">Scrolling your chat list</td><td data-l="New">The Overview pane: what is working, what is finished, what is waiting on you</td></tr>
-          <tr><td>Sharing</td><td data-l="Classic">Can be shared with a team</td><td data-l="New">One person only. A new project can't be shared</td></tr>
-          <tr><td>Usage</td><td data-l="Classic">One chat at a time</td><td data-l="New">Several threads at once, so your limit goes faster, especially on Pro</td></tr>
+          <tr><td>Where you talk</td><td data-h="Classic">A new chat for each task</td><td data-h="New">One project chat for everything. Claude decides whether to answer there or start a thread</td></tr>
+          <tr><td>Who does the work</td><td data-h="Classic">You, one chat at a time</td><td data-h="New">Threads, several at once, each one a separate Claude working on one job</td></tr>
+          <tr><td>Instructions</td><td data-h="Classic">Project instructions</td><td data-h="New">The same, in Project settings, General. Every new thread starts from them</td></tr>
+          <tr><td>Memory</td><td data-h="Classic">Project memory</td><td data-h="New">Memory files Claude writes as it works. Ask it to remember a decision and later threads start with it</td></tr>
+          <tr><td>Files</td><td data-h="Classic">Project knowledge</td><td data-h="New">The Context tab: files you add, plus every file a thread makes</td></tr>
+          <tr><td>Keeping track</td><td data-h="Classic">Scrolling your chat list</td><td data-h="New">The Overview pane: what is working, what is finished, what is waiting on you</td></tr>
+          <tr><td>Sharing</td><td data-h="Classic">Can be shared with a team</td><td data-h="New">One person only. A new project can't be shared</td></tr>
+          <tr><td>Usage</td><td data-h="Classic">One chat at a time</td><td data-h="New">Several threads at once, so your limit goes faster, especially on Pro</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:38px">The words you will see</h3>
+    <h3>The words you will see</h3>
     <div class="cards">
       <div class="card"><h3>Project chat</h3><p>The main conversation. Claude reads what you send and decides where it goes. Anthropic's help pages call Claude in this role the Project coordinator.</p></div>
       <div class="card"><h3>Thread</h3><p>One piece of work with its own Claude. It reports back to the project chat when it finishes or gets stuck. Open it to read the full result.</p></div>
       <div class="card"><h3>Overview</h3><p>The pane beside the chat. The Threads tab groups work by state. The Context tab holds your files and everything threads made.</p></div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 04 THE STAGES ============ -->
-  <section id="stages">
-    <p class="label" data-n="05">Move across, stage by stage</p>
+  <section class="band white" id="stages"><div class="wrap">
+    <p class="label">Move across, stage by stage</p>
     <p class="lead">Do these in order, on a computer, with one project. Stages 1 to 3 move it across. Stages 4 to 8 teach you to run it.</p>
 
-    <div class="stage" id="p1">
-      <div class="stage-head"><span class="snum">1</span><h3>Check you have the new Projects</h3></div>
+    <div class="folds">
+    <details class="stagefold" open id="p1"><summary><span><span class="n">1</span>Check you have the new Projects</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Open claude.ai on your computer and sign in.</li>
         <li>Select <span class="ui">Projects</span> in the left sidebar. If you can't see it, open the <span class="ui">More</span> menu and select <span class="ui">Projects</span>.</li>
@@ -369,10 +374,11 @@
       </ol>
       <p class="note"><b>Why.</b> On Pro, Max and Ultra, Projects is rolling out in stages. If you don't see it, join the waitlist at claude.com/form/projects. On Team or Enterprise, ask an Owner: the switch is in Organization settings, Projects.</p>
       <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>You can see the Project coordinator switch, or you have joined the waitlist or asked your Owner.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p2">
-      <div class="stage-head"><span class="snum">2</span><h3>Upgrade one classic project</h3></div>
+    <details class="stagefold" id="p2"><summary><span><span class="n">2</span>Upgrade one classic project</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Choose the one classic project you use most. Upgrade that one first, not all of them.</li>
         <li>Go to <span class="ui">Projects</span> on your computer and open that project. The upgrade can't be started in the phone app.</li>
@@ -383,10 +389,11 @@
       <p class="note"><b>Why.</b> The upgrade makes a new project with copies of your instructions, files and memory, and archives the original. You can bring the original back with its <span class="ui">Restore</span> button, but anything you did in the new project stays in the new one. Do not delete the original. Its old chats would be deleted for good, from the new project too.</p>
       <p class="note"><b>Note.</b> Only the person who created a project can upgrade it. Shared projects, archived projects and some projects with scheduled tasks or a folder on your computer can't be upgraded yet. Claude tells you why when it says no.</p>
       <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>The new project is open and the original shows as archived.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p3">
-      <div class="stage-head"><span class="snum">3</span><h3>Check what came across</h3></div>
+    <details class="stagefold" id="p3"><summary><span><span class="n">3</span>Check what came across</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Open the <span class="ui">Context</span> tab in the Overview pane.</li>
         <li>Open the file called <span class="ui">UPGRADE-NOTES.md</span> and read it. It lists what came over and what didn't.</li>
@@ -397,10 +404,11 @@
       </ol>
       <p class="note"><b>Why.</b> Out-of-date rules now reach every thread at once. Five minutes here saves a week of threads working from an old brief.</p>
       <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>You have read the upgrade notes and your instructions say what you want them to say today.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p4">
-      <div class="stage-head"><span class="snum">4</span><h3>Give it a first small job</h3></div>
+    <details class="stagefold" id="p4"><summary><span><span class="n">4</span>Give it a first small job</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Go back to the project chat.</li>
         <li>Copy the prompt below and change the details to fit your business.</li>
@@ -420,10 +428,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       </div>
       <p class="note"><b>Why.</b> Three unrelated jobs in one message is how you see the new system work. Each becomes its own thread, and each lands as a file in the Context tab.</p>
       <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>Claude has started at least two threads from one message.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p5">
-      <div class="stage-head"><span class="snum">5</span><h3>Read the Overview and answer a thread</h3></div>
+    <details class="stagefold" id="p5"><summary><span><span class="n">5</span>Read the Overview and answer a thread</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Select the side panel button at the top right of the project, if the Overview pane is closed.</li>
         <li>Open the <span class="ui">Threads</span> tab.</li>
@@ -434,10 +443,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       </ol>
       <p class="note"><b>Why.</b> A thread that asks you for approval waits inside that thread. Saying &ldquo;go ahead&rdquo; in the main project chat does not unblock it. Answer it where it asked.</p>
       <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>You have opened a thread and sent feedback from inside it.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p6">
-      <div class="stage-head"><span class="snum">6</span><h3>Tell it how you want it to run</h3></div>
+    <details class="stagefold" id="p6"><summary><span><span class="n">6</span>Tell it how you want it to run</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Go back to the project chat.</li>
         <li>Copy the prompt below and change anything that doesn't suit you.</li>
@@ -456,10 +466,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       </div>
       <p class="note"><b>Why.</b> Claude saves rules like these to project memory and follows them in later threads. They are not hard limits. For a rule that must never bend, also add it to your Project instructions.</p>
       <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>Claude confirms it has saved your rules.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p7">
-      <div class="stage-head"><span class="snum">7</span><h3>Bring an old chat in</h3></div>
+    <details class="stagefold" id="p7"><summary><span><span class="n">7</span>Bring an old chat in</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Find a chat outside the project that belongs in it.</li>
         <li>Open that chat's menu.</li>
@@ -468,10 +479,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       </ol>
       <p class="note"><b>Why.</b> The chat continues as a thread, with its messages and files. The original goes to Archived in your chat list, and Claude deletes it 14 days later at the earliest. The thread stays. Move to project is on Pro, Max, Ultra and Team plans once you have the new Projects. It is not on Enterprise.</p>
       <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>The chat shows as a thread in the project, or you have confirmed the option isn't on your account yet.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="p8">
-      <div class="stage-head"><span class="snum">8</span><h3>Keep an eye on usage</h3></div>
+    <details class="stagefold" id="p8"><summary><span><span class="n">8</span>Keep an eye on usage</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Open <span class="ui">Project settings</span>.</li>
         <li>Go to <span class="ui">Usage</span>.</li>
@@ -480,12 +492,14 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       </ol>
       <p class="note"><b>Why.</b> Every thread is a full Claude session, and several can run at once. On Pro you will hit your limit sooner than you are used to. A thread that stops at the limit carries on by itself when the limit resets. <a href="#usage">More on usage</a> is further down.</p>
       <label class="donewhen"><input type="checkbox" data-stage="8"><span><b>Done when</b>You have looked at the Usage page once.</span></label>
+    </div></details>
+    
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 05 FROM SCRATCH ============ -->
-  <section id="scratch">
-    <p class="label" data-n="06">Start a new one from scratch</p>
+  <section class="band" id="scratch"><div class="wrap">
+    <p class="label">Start a new one from scratch</p>
     <p>No classic project to upgrade, or a new job that needs its own project? Same flow as the classic one: interview for a brief, turn the brief into instructions and a file list, set it up and run a couple of examples, schedule it if it needs a timer, then critique and improve it.</p>
 
     <details class="fold" id="scratch-steps">
@@ -566,11 +580,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <p class="bnote">The project chat works from recent messages, recent threads and project memory, not its full history. Anything it must never forget goes in the Project instructions or project memory.</p>
     </div>
     </details>
-  </section>
+  </div></section>
 
   <!-- ============ 06 THREADS ============ -->
-  <section id="threads" class="threads">
-    <p class="label" data-n="07">Finding your threads</p>
+  <section class="band white threads" id="threads"><div class="wrap">
+    <p class="label">Finding your threads</p>
     <p class="lead">&ldquo;I used to have separate chats in a project. If it&rsquo;s one conversation now, where do my chats go?&rdquo;</p>
     <p class="big">Your separate chats still exist. They&rsquo;re called threads now.</p>
     <p><strong>Before:</strong> you opened a project and started a new chat for each job.<br><strong>Now:</strong> you talk to one main chat, the coordinator. It starts a thread for each job.</p>
@@ -602,11 +616,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <li>Threads use the connectors on your Claude account, so a job that needs your email or calendar runs in a thread.</li>
       <li>A thread you have finished with can be marked Resolved from its menu, by you or by Claude.</li>
     </ul>
-  </section>
+  </div></section>
 
   <!-- ============ 08 EVERY PART OF A PROJECT ============ -->
-  <section id="parts" class="parts">
-    <p class="label" data-n="08">Every part of a project</p>
+  <section class="band parts" id="parts"><div class="wrap">
+    <p class="label">Every part of a project</p>
     <p>The stages take you down the main path. This is everything else: each box, tab and switch, and what to do with it. Open the part you are looking at on your screen.</p>
 
     <details class="fold" id="part-new">
@@ -615,12 +629,12 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <table class="stack">
         <thead><tr><th>Box</th><th>What to put</th><th>Good to know</th></tr></thead>
         <tbody>
-          <tr><td>Name</td><td data-l="What to put">What the project is called in your Projects list</td><td data-l="Good to know">Change it later in Project settings, General. You can give it an icon there too</td></tr>
-          <tr><td>What do you want to work on?</td><td data-l="What to put">Optional. One line that becomes the project&rsquo;s goal, such as &ldquo;Answer every website enquiry within a day&rdquo;</td><td data-l="Good to know">Add or change it later in Project settings, Memory, under Initial goal</td></tr>
-          <tr><td>Context</td><td data-l="What to put">Optional. Select the plus for each file, folder or Google Drive folder the threads should read</td><td data-l="Good to know">Add more later in the Context tab. It also offers GitHub repositories, which are for software work</td></tr>
-          <tr><td>Project coordinator</td><td data-l="What to put">Leave it switched on</td><td data-l="Good to know">Switched off, you get a classic project</td></tr>
-          <tr><td>Create project</td><td data-l="What to put">Select it when the boxes are filled</td><td data-l="Good to know">On your first project, Claude takes a turn by itself as soon as it is created, unless you send a message first. That turn uses your plan</td></tr>
-          <tr><td>Setup recommendations</td><td data-l="What to put">Claude may post a list of things to add, each one switched on. Switch off what you do not want, then select Update setup</td><td data-l="Good to know">You can ignore the list and describe the work yourself</td></tr>
+          <tr><td>Name</td><td data-h="What to put">What the project is called in your Projects list</td><td data-h="Good to know">Change it later in Project settings, General. You can give it an icon there too</td></tr>
+          <tr><td>What do you want to work on?</td><td data-h="What to put">Optional. One line that becomes the project&rsquo;s goal, such as &ldquo;Answer every website enquiry within a day&rdquo;</td><td data-h="Good to know">Add or change it later in Project settings, Memory, under Initial goal</td></tr>
+          <tr><td>Context</td><td data-h="What to put">Optional. Select the plus for each file, folder or Google Drive folder the threads should read</td><td data-h="Good to know">Add more later in the Context tab. It also offers GitHub repositories, which are for software work</td></tr>
+          <tr><td>Project coordinator</td><td data-h="What to put">Leave it switched on</td><td data-h="Good to know">Switched off, you get a classic project</td></tr>
+          <tr><td>Create project</td><td data-h="What to put">Select it when the boxes are filled</td><td data-h="Good to know">On your first project, Claude takes a turn by itself as soon as it is created, unless you send a message first. That turn uses your plan</td></tr>
+          <tr><td>Setup recommendations</td><td data-h="What to put">Claude may post a list of things to add, each one switched on. Switch off what you do not want, then select Update setup</td><td data-h="Good to know">You can ignore the list and describe the work yourself</td></tr>
         </tbody>
       </table>
     </div>
@@ -651,12 +665,12 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <table class="stack">
         <thead><tr><th>Group</th><th>What is in it</th><th>What to do</th></tr></thead>
         <tbody>
-          <tr><td>Waiting on you</td><td data-l="What is in it">Threads that need your reply or approval, or that failed</td><td data-l="What to do">Look here first. Open the thread and answer inside it</td></tr>
-          <tr><td>Working</td><td data-l="What is in it">Threads still running</td><td data-l="What to do">Leave them, or open one to see what it is doing</td></tr>
-          <tr><td>Idle</td><td data-l="What is in it">Threads that finished and are not waiting on anything</td><td data-l="What to do">Open one to read the result</td></tr>
-          <tr><td>Resolved</td><td data-l="What is in it">Threads marked done: by you, by Claude, or by themselves after a week with no activity</td><td data-l="What to do">Reopen one from the thread&rsquo;s menu</td></tr>
-          <tr><td>Ready for review</td><td data-l="What is in it">Software work: a thread with a code change waiting for review</td><td data-l="What to do">A project that writes documents does not use it</td></tr>
-          <tr><td>Landing</td><td data-l="What is in it">Software work: a code change queued to be merged</td><td data-l="What to do">The same. You can ignore it</td></tr>
+          <tr><td>Waiting on you</td><td data-h="What is in it">Threads that need your reply or approval, or that failed</td><td data-h="What to do">Look here first. Open the thread and answer inside it</td></tr>
+          <tr><td>Working</td><td data-h="What is in it">Threads still running</td><td data-h="What to do">Leave them, or open one to see what it is doing</td></tr>
+          <tr><td>Idle</td><td data-h="What is in it">Threads that finished and are not waiting on anything</td><td data-h="What to do">Open one to read the result</td></tr>
+          <tr><td>Resolved</td><td data-h="What is in it">Threads marked done: by you, by Claude, or by themselves after a week with no activity</td><td data-h="What to do">Reopen one from the thread&rsquo;s menu</td></tr>
+          <tr><td>Ready for review</td><td data-h="What is in it">Software work: a thread with a code change waiting for review</td><td data-h="What to do">A project that writes documents does not use it</td></tr>
+          <tr><td>Landing</td><td data-h="What is in it">Software work: a code change queued to be merged</td><td data-h="What to do">The same. You can ignore it</td></tr>
         </tbody>
       </table>
     </div>
@@ -683,11 +697,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <table class="stack">
         <thead><tr><th>Tab</th><th>What is in it</th><th>What to do with it</th></tr></thead>
         <tbody>
-          <tr><td>General</td><td data-l="What is in it">Name and icon. <b>Coordinator</b>: the model for the project chat. <b>Threads</b>: the model and effort for new threads. <b>Project instructions</b>, up to 16,000 characters. <b>Continue threads automatically when usage limits reset</b>, on by default. <b>Let this project and other projects message each other</b>, on by default. <b>Let Claude access this project from elsewhere</b>, off by default</td><td data-l="What to do with it">Keep the instructions current: every new thread starts from them. Pick a lighter model for Threads if usage is tight. Switch the last one off if you do not want work restarting by itself</td></tr>
-          <tr><td>Memory</td><td data-l="What is in it"><b>Initial goal</b>, one line. The memory files Claude writes as it works, listed under Auto memory, with MEMORY.md as the index</td><td data-l="What to do with it">Read them now and then. You can delete any file except MEMORY.md. To change what it knows, tell Claude what to forget and what to remember instead</td></tr>
-          <tr><td>Environment</td><td data-l="What is in it">The repositories and cloud environment threads use, and the folders on your computer Claude may use without asking</td><td data-l="What to do with it">For software work and for threads on your own computer. A project that writes documents can leave this tab alone</td></tr>
-          <tr><td>Usage</td><td data-l="What is in it">How much each thread used, and how much went to the project chat</td><td data-l="What to do with it">Check it after your first few jobs, then when you get near a limit</td></tr>
-          <tr><td>Advanced</td><td data-l="What is in it"><b>Restart Claude</b> and <b>Pause</b></td><td data-l="What to do with it">Restart Claude when the project chat stops answering. Pause stops the chat and every running thread, and blocks new threads, scheduled runs and messages until you select Resume</td></tr>
+          <tr><td>General</td><td data-h="What is in it">Name and icon. <b>Coordinator</b>: the model for the project chat. <b>Threads</b>: the model and effort for new threads. <b>Project instructions</b>, up to 16,000 characters. <b>Continue threads automatically when usage limits reset</b>, on by default. <b>Let this project and other projects message each other</b>, on by default. <b>Let Claude access this project from elsewhere</b>, off by default</td><td data-h="What to do with it">Keep the instructions current: every new thread starts from them. Pick a lighter model for Threads if usage is tight. Switch the last one off if you do not want work restarting by itself</td></tr>
+          <tr><td>Memory</td><td data-h="What is in it"><b>Initial goal</b>, one line. The memory files Claude writes as it works, listed under Auto memory, with MEMORY.md as the index</td><td data-h="What to do with it">Read them now and then. You can delete any file except MEMORY.md. To change what it knows, tell Claude what to forget and what to remember instead</td></tr>
+          <tr><td>Environment</td><td data-h="What is in it">The repositories and cloud environment threads use, and the folders on your computer Claude may use without asking</td><td data-h="What to do with it">For software work and for threads on your own computer. A project that writes documents can leave this tab alone</td></tr>
+          <tr><td>Usage</td><td data-h="What is in it">How much each thread used, and how much went to the project chat</td><td data-h="What to do with it">Check it after your first few jobs, then when you get near a limit</td></tr>
+          <tr><td>Advanced</td><td data-h="What is in it"><b>Restart Claude</b> and <b>Pause</b></td><td data-h="What to do with it">Restart Claude when the project chat stops answering. Pause stops the chat and every running thread, and blocks new threads, scheduled runs and messages until you select Resume</td></tr>
         </tbody>
       </table>
     </div>
@@ -736,12 +750,12 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <table class="stack">
         <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
         <tbody>
-          <tr><td>A thread looks stuck</td><td data-l="What to do">It is usually still working. Claude does not post every step, and a new thread takes a moment to start. Open the thread to see what it is doing. If it is waiting on an approval, answer it there</td></tr>
-          <tr><td>Several threads guessed, or stopped instead of asking</td><td data-l="What to do">Ask in the project chat: &ldquo;For every open thread, list what you asked it to do, what it assumed or couldn&rsquo;t reach, and what it&rsquo;s waiting on.&rdquo; Resolve or redirect the ones that went wrong. Fix the gap once, in Project instructions, then send one thread before you send the rest</td></tr>
-          <tr><td>&ldquo;Claude&rsquo;s replies aren&rsquo;t getting through&rdquo;</td><td data-l="What to do">Select Restart Claude on the banner, or go to Project settings, Advanced. A reply it was halfway through is lost. Threads are not affected</td></tr>
-          <tr><td>A thread stopped at your usage limit</td><td data-l="What to do">It waits, then carries on by itself when the limit resets, and that work counts against your next window. To stop that, switch off Continue threads automatically when usage limits reset in Project settings, General, before the reset</td></tr>
-          <tr><td>&ldquo;Claude ran out of context on this turn&rdquo;</td><td data-l="What to do">The thread is full. If the message says it continues in a fresh session, leave it. Otherwise ask in the project chat for a new thread to finish the work</td></tr>
-          <tr><td>&ldquo;Additional usage credits are required&rdquo;</td><td data-l="What to do">It asked for something your plan covers only with usage credits, such as a larger model. Ask for a smaller model or add usage credits, then send another message</td></tr>
+          <tr><td>A thread looks stuck</td><td data-h="What to do">It is usually still working. Claude does not post every step, and a new thread takes a moment to start. Open the thread to see what it is doing. If it is waiting on an approval, answer it there</td></tr>
+          <tr><td>Several threads guessed, or stopped instead of asking</td><td data-h="What to do">Ask in the project chat: &ldquo;For every open thread, list what you asked it to do, what it assumed or couldn&rsquo;t reach, and what it&rsquo;s waiting on.&rdquo; Resolve or redirect the ones that went wrong. Fix the gap once, in Project instructions, then send one thread before you send the rest</td></tr>
+          <tr><td>&ldquo;Claude&rsquo;s replies aren&rsquo;t getting through&rdquo;</td><td data-h="What to do">Select Restart Claude on the banner, or go to Project settings, Advanced. A reply it was halfway through is lost. Threads are not affected</td></tr>
+          <tr><td>A thread stopped at your usage limit</td><td data-h="What to do">It waits, then carries on by itself when the limit resets, and that work counts against your next window. To stop that, switch off Continue threads automatically when usage limits reset in Project settings, General, before the reset</td></tr>
+          <tr><td>&ldquo;Claude ran out of context on this turn&rdquo;</td><td data-h="What to do">The thread is full. If the message says it continues in a fresh session, leave it. Otherwise ask in the project chat for a new thread to finish the work</td></tr>
+          <tr><td>&ldquo;Additional usage credits are required&rdquo;</td><td data-h="What to do">It asked for something your plan covers only with usage credits, such as a larger model. Ask for a smaller model or add usage credits, then send another message</td></tr>
         </tbody>
       </table>
     </div>
@@ -758,11 +772,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
     </details>
 
     <p class="partsnote">Left out on purpose: the parts built for software work, such as GitHub repositories, pull requests and cloud environments. <a href="https://code.claude.com/docs/en/claude-projects">Anthropic&rsquo;s own page</a> covers those.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 07 USAGE ============ -->
-  <section id="usage">
-    <p class="label" data-n="09">Watch your usage</p>
+  <section class="band white" id="usage"><div class="wrap">
+    <p class="label">Watch your usage</p>
     <p>Each thread is a full session, so a project uses your plan limits faster than a chat. On Pro you will hit the limit sooner.</p>
     <ul class="only">
       <li><strong>See what each thread used:</strong> the gear, then <span class="ui">Project settings</span>, then <span class="ui">Usage</span>.</li>
@@ -770,11 +784,11 @@ Don't send or post anything. Put each result in a file I can review.</pre>
       <li><strong>Stop a project for a while:</strong> <span class="ui">Pause</span> is under <span class="ui">Project settings</span>, then <span class="ui">Advanced</span>.</li>
       <li><strong>Finish with a project:</strong> <span class="ui">Archive</span> and <span class="ui">Delete</span> are in the project&rsquo;s menu in the sidebar. Delete removes the threads, memory and files for good, and turns off its scheduled tasks.</li>
     </ul>
-  </section>
+  </div></section>
 
   <!-- ============ 08 PROS AND CONS ============ -->
-  <section id="proscons">
-    <p class="label" data-n="10">Where it earns its place</p>
+  <section class="band" id="proscons"><div class="wrap">
+    <p class="label">Where it earns its place</p>
     <div class="cards">
       <div class="card yes">
         <p class="tag">For</p>
@@ -798,22 +812,23 @@ Don't send or post anything. Put each result in a file I can review.</pre>
     <div class="next">
       <p><b>Next:</b> <a href="../duet/">Claude Duet</a>, the app that messages you first. It can start and message your new projects, and it is easier to trust once you have seen how Claude reports back here.</p>
     </div>
-  </section>
+  </div></section>
 
-  <section id="log">
-    <p class="label">Update log</p>
+  <section class="band white" id="log"><div class="wrap">
+    <div class="folds"><details><summary>Update log</summary><div class="in">
     <div class="tablewrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>Date</th><th>What changed</th></tr></thead>
         <tbody>
-          <tr><td style="white-space:nowrap">30 Dec 2026</td><td>Checked against Anthropic&rsquo;s pages again. Added what happens to a chat you move in, why not to delete the original after an upgrade, two new switches under General, and that Anthropic now moves some projects itself.</td></tr>
-          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>Added two sections. Chat, project or Duet? says when to use each. Every part of a project goes through each box, tab and switch, checked against Anthropic&rsquo;s page the same day.</td></tr>
-          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>Rewritten for the December rollout. The new Projects is now on every paid plan and inside Claude chat, so the page opens with how to upgrade a classic project and adds eight stages with Done when boxes. The files pane is now called the Context tab, and Project instructions have moved to Project settings, General.</td></tr>
-          <tr><td style="white-space:nowrap">22 Nov 2026</td><td>First version.</td></tr>
+          <tr><td style="white-space:nowrap">30 Dec 2026</td><td data-h="What changed">Checked against Anthropic&rsquo;s pages again. Added what happens to a chat you move in, why not to delete the original after an upgrade, two new switches under General, and that Anthropic now moves some projects itself.</td></tr>
+          <tr><td style="white-space:nowrap">15 Dec 2026</td><td data-h="What changed">Added two sections. Chat, project or Duet? says when to use each. Every part of a project goes through each box, tab and switch, checked against Anthropic&rsquo;s page the same day.</td></tr>
+          <tr><td style="white-space:nowrap">15 Dec 2026</td><td data-h="What changed">Rewritten for the December rollout. The new Projects is now on every paid plan and inside Claude chat, so the page opens with how to upgrade a classic project and adds eight stages with Done when boxes. The files pane is now called the Context tab, and Project instructions have moved to Project settings, General.</td></tr>
+          <tr><td style="white-space:nowrap">22 Nov 2026</td><td data-h="What changed">First version.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="sources">
+    </div></details></div>
+    <div class="folds joined"><details><summary>Where this came from</summary><div class="in"><div class="sources">
       <p><b>Where this came from.</b> Checked against Anthropic's own pages on 14 and 15 December 2026. The upgrade offer is what showed on my own account on 15 December. This is a beta, so a button name can change between now and when you read this.</p>
       <ul>
         <li>Claude Code docs · <a href="https://code.claude.com/docs/en/claude-projects">Let Claude coordinate ongoing work with Projects</a></li>
@@ -821,9 +836,9 @@ Don't send or post anything. Put each result in a file I can review.</pre>
         <li>Claude Help Center · <a href="https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization">Turn on the new version of projects for your Team or Enterprise organization</a></li>
         <li>Anthropic, 30 November 2026 · <a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Claude projects now in beta on Team and Enterprise plans</a></li>
       </ul>
-    </div>
-  </section>
-  </div>
+    </div></div></details></div>
+  </div></section>
+  
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span>Last checked · 30 December 2026</span>
@@ -881,6 +896,7 @@ Don't send or post anything. Put each result in a file I can review.</pre>
   })();
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>

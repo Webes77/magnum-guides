@@ -145,31 +145,25 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
-<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/calm.css">
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>Claude Duet: the app that <em>messages you first</em></h1>
     <p class="sub">Duet is a separate app on your Claude account. Instead of waiting for you to open a chat, it checks your connected apps every few hours, sends you a brief each morning, and works through tasks while you are away.</p>
     <p class="meta">Checked 30 Dec 2026</p>
   </div></header>
-  <div class="wrap">
+  <div class="hero"><img src="../assets/illustrations/duet.jpg" alt="A cartoon workbench at the start of the day: a phone propped against a takeaway coffee shows one coral message, and a magpie on the bench is reading it." width="1200" height="670" decoding="async"></div>
 
-  <figure class="ill">
-    <img src="../assets/illustrations/duet.jpg" alt="A cartoon workbench at the start of the day: a phone propped against a takeaway coffee shows one coral message, and a magpie on the bench is reading it." width="1200" height="670" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
 
-  <div class="short">
+  
+
+  <section class="band navy" id="short"><div class="wrap">
     <h2>The short version</h2>
-    <p class="short-sub">Seven stages, top to bottom</p>
-    <div class="icorow on-navy"><svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg><span>A brief every morning</span></div>
-    <div class="short-grid">
-      <div>
-        <h3>The plan</h3>
-        <ol id="plan">
+    <p class="open">Seven stages, top to bottom.</p>
+    <ol id="plan">
           <li data-stage="1"><a href="#d1">Get the app and sign in</a></li>
           <li data-stage="2"><a href="#d2">Check what came across</a></li>
           <li data-stage="3"><a href="#d3">Connect email and calendar</a></li>
@@ -178,43 +172,38 @@
           <li data-stage="6"><a href="#d6">Hand it a first task</a></li>
           <li data-stage="7"><a href="#d7">Know how to pause it</a></li>
         </ol>
-      </div>
-      <div>
-        <h3>How to run it safely</h3>
-        <ol>
+    <p class="tail"><b id="progress">0 of 7 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
+    <p class="tail">Learn <a href="../new-projects/">the new Projects</a> first. Duet is easier to trust once you have seen how Claude reports back.</p>
+    <div class="folds"><details><summary>How to run it safely</summary><div class="in"><ol class="steps3">
           <li>Start with tight rules. Loosen one only after it has done that kind of job well a few times.</li>
           <li>Connect email and calendar first. Add other apps one at a time, when you have a job for them.</li>
           <li>Read before you approve. It can misread a thread or misjudge what is urgent.</li>
           <li>Know where the pause switch is before you need it.</li>
-        </ol>
-      </div>
-    </div>
-    <p class="tail"><b id="progress">0 of 7 stages ticked.</b> Each stage ends with a Done when box. Tick it when you have done the step, not when you have read it. Your ticks stay on this device.</p>
-    <p class="tail">Learn <a href="../new-projects/">the new Projects</a> first. Duet is easier to trust once you have seen how Claude reports back.</p>
-  </div>
+        </ol></div></details></div>
+  </div></section>
 
   <!-- ============ 01 WHAT IT IS ============ -->
-  <section id="what">
-    <p class="label" data-n="01">What it is</p>
+  <section class="band" id="what"><div class="wrap">
+    <p class="label">What it is</p>
     <p class="lead">The Claude app waits for you to open a chat and ask. Duet works the other way round. It messages you.</p>
     <p>It checks your connected apps every few hours, sends you a brief each morning, and works through tasks while you are away. It asks before anything important, like sending an email or paying for something. It came out of research preview on 10 December 2026. On most plans you can choose which Claude model it uses, in its own settings.</p>
-    <div class="tablewrap" style="margin-top:24px">
+    <div class="tablewrap">
       <table class="stack">
         <thead><tr><th></th><th>Claude Duet</th><th>The Claude app</th></tr></thead>
         <tbody>
-          <tr><td>Who starts</td><td data-l="Duet">Claude messages you</td><td data-l="The Claude app">You open a chat and ask</td></tr>
-          <tr><td>Shape</td><td data-l="Duet">One ongoing thread, plus channels for separate topics</td><td data-l="The Claude app">Separate chats and projects</td></tr>
-          <tr><td>While you are away</td><td data-l="Duet">Keeps working and tells you when work is ready</td><td data-l="The Claude app">Waits for you, unless it is a project thread</td></tr>
-          <tr><td>Best for</td><td data-l="Duet">Keeping the week moving: inbox, calendar, follow-ups</td><td data-l="The Claude app">Focused work on one thing</td></tr>
-          <tr><td>Shared</td><td colspan="2" data-l="Both">The same memory, skills, connectors and artifacts</td></tr>
+          <tr><td>Who starts</td><td data-h="Duet">Claude messages you</td><td data-h="The Claude app">You open a chat and ask</td></tr>
+          <tr><td>Shape</td><td data-h="Duet">One ongoing thread, plus channels for separate topics</td><td data-h="The Claude app">Separate chats and projects</td></tr>
+          <tr><td>While you are away</td><td data-h="Duet">Keeps working and tells you when work is ready</td><td data-h="The Claude app">Waits for you, unless it is a project thread</td></tr>
+          <tr><td>Best for</td><td data-h="Duet">Keeping the week moving: inbox, calendar, follow-ups</td><td data-h="The Claude app">Focused work on one thing</td></tr>
+          <tr><td>Shared</td><td colspan="2" data-h="Both">The same memory, skills, connectors and artifacts</td></tr>
         </tbody>
       </table>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 02 WHAT IT DOES ============ -->
-  <section id="does">
-    <p class="label" data-n="02">What it does</p>
+  <section class="band white" id="does"><div class="wrap">
+    <p class="label">What it does</p>
     <div class="cards">
       <div class="card"><h3>Morning brief</h3><p>A short message each morning: priorities, quick decisions and meeting prep. It can start first steps, such as drafting replies.</p></div>
       <div class="card"><h3>Tasks tab</h3><p>A shared to-do list of active, saved and finished tasks. Tasks that need you are highlighted.</p></div>
@@ -223,32 +212,32 @@
       <div class="card"><h3>Its own browser</h3><p>Where no connector exists, it uses a browser on its own cloud computer. You can watch it and take over at any point.</p></div>
       <div class="card"><h3>Works with projects</h3><p>It can start and message your new projects. It can't message classic projects, which is one more reason to <a href="../new-projects/#p2">upgrade</a>.</p></div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 03 CHAT, PROJECT OR DUET ============ -->
-  <section id="which">
-    <p class="label" data-n="03">Chat, project or Duet?</p>
+  <section class="band tint" id="which"><div class="wrap">
+    <p class="label">Chat, project or Duet?</p>
     <p>Three places now do work for you. Two questions sort them: who starts the work, and how long it goes on.</p>
     <div class="tablewrap">
       <table class="stack">
         <thead><tr><th>Use</th><th>When</th><th>For example</th></tr></thead>
         <tbody>
-          <tr><td>A normal chat</td><td data-l="When">A quick question, or one job you will finish in one sitting</td><td data-l="For example">Tidying up a paragraph. Asking what a clause in a contract means</td></tr>
-          <tr><td>A project</td><td data-l="When">Work with one goal that keeps producing jobs, or several jobs you want back at once</td><td data-l="For example">A month of marketing. A tender. A folder of contracts you keep coming back to with new questions</td></tr>
-          <tr><td>A scheduled task</td><td data-l="When">One job that repeats on a timer, with no conversation around it</td><td data-l="For example">The same report every Monday morning. <a href="../runs-without-you/">Course three</a> covers these</td></tr>
-          <tr><td>Claude Duet</td><td data-l="When">Things you want watched without having to ask: email, calendar, follow-ups</td><td data-l="For example">The enquiry that came in overnight. The meeting you have not prepared for</td></tr>
-          <tr><td>Duet and a project</td><td data-l="When">Duet notices the work, and a project does it</td><td data-l="For example">Duet can start and message your new projects, though not classic ones</td></tr>
+          <tr><td>A normal chat</td><td data-h="When">A quick question, or one job you will finish in one sitting</td><td data-h="For example">Tidying up a paragraph. Asking what a clause in a contract means</td></tr>
+          <tr><td>A project</td><td data-h="When">Work with one goal that keeps producing jobs, or several jobs you want back at once</td><td data-h="For example">A month of marketing. A tender. A folder of contracts you keep coming back to with new questions</td></tr>
+          <tr><td>A scheduled task</td><td data-h="When">One job that repeats on a timer, with no conversation around it</td><td data-h="For example">The same report every Monday morning. <a href="../runs-without-you/">Course three</a> covers these</td></tr>
+          <tr><td>Claude Duet</td><td data-h="When">Things you want watched without having to ask: email, calendar, follow-ups</td><td data-h="For example">The enquiry that came in overnight. The meeting you have not prepared for</td></tr>
+          <tr><td>Duet and a project</td><td data-h="When">Duet notices the work, and a project does it</td><td data-h="For example">Duet can start and message your new projects, though not classic ones</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:20px"><strong>The short test.</strong> If you know what the job is, give it to a <a href="../new-projects/">project</a>. If you want to be told what needs you, that is Duet.</p>
+    <p><strong>The short test.</strong> If you know what the job is, give it to a <a href="../new-projects/">project</a>. If you want to be told what needs you, that is Duet.</p>
     <p>Both draw on your plan while you are away. A project does because every thread is a full session. Duet does because its checks count toward your weekly limit.</p>
     <p>Two limits to know. A new project can&rsquo;t be shared with a team member, though a classic project still can. Duet does not make phone calls or send texts.</p>
-  </section>
+  </div></section>
 
   <!-- ============ 03 BEFORE YOU START ============ -->
-  <section id="before">
-    <p class="label" data-n="04">Before you start</p>
+  <section class="band" id="before"><div class="wrap">
+    <p class="label">Before you start</p>
     <div class="cards">
       <div class="card">
         <p class="tag">Your country</p>
@@ -266,15 +255,16 @@
         <p>Duet uses the connectors already on your Claude account, such as Gmail, Google Calendar or Canva. Check they still show as connected in Settings before you start.</p>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 04 THE STAGES ============ -->
-  <section id="stages">
-    <p class="label" data-n="05">Set it up, stage by stage</p>
+  <section class="band white" id="stages"><div class="wrap">
+    <p class="label">Set it up, stage by stage</p>
     <p class="lead">Do these in order. Stages 1 to 4 are one sitting. Stage 5 needs one morning to pass, so you can read a brief and correct it.</p>
 
-    <div class="stage" id="d1">
-      <div class="stage-head"><span class="snum">1</span><h3>Get the app and sign in</h3></div>
+    <div class="folds">
+    <details class="stagefold" open id="d1"><summary><span><span class="n">1</span>Get the app and sign in</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Download Claude Duet from the App Store or Google Play, or the Mac app from the Claude Duet product page. On Windows, go to claude.ai/duet in your browser.</li>
         <li>Open it.</li>
@@ -282,10 +272,11 @@
       </ol>
       <p class="note"><b>Why.</b> Duet runs on your existing account, so it starts with what Claude already knows. A second account would start from nothing.</p>
       <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>You are signed in and can see the main thread.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="d2">
-      <div class="stage-head"><span class="snum">2</span><h3>Check what came across</h3></div>
+    <details class="stagefold" id="d2"><summary><span><span class="n">2</span>Check what came across</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Copy the prompt below.</li>
         <li>Send it in the main thread.</li>
@@ -298,10 +289,11 @@
       </div>
       <p class="note"><b>Why.</b> Memory, skills and connectors carry over from your Claude account. This shows you what it is working from before you hand it anything real.</p>
       <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>You have read its answer and corrected anything wrong.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="d3">
-      <div class="stage-head"><span class="snum">3</span><h3>Connect email and calendar</h3></div>
+    <details class="stagefold" id="d3"><summary><span><span class="n">3</span>Connect email and calendar</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Ask Duet to connect your email.</li>
         <li>Follow the sign-in it shows you.</li>
@@ -310,10 +302,11 @@
       </ol>
       <p class="note"><b>Why.</b> Email and calendar are where the morning brief gets its value. Every extra app is one more place it reads every few hours, which costs usage and attention. You can disconnect any app at any time.</p>
       <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>Email and calendar both show as connected.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="d4">
-      <div class="stage-head"><span class="snum">4</span><h3>Set your first rules</h3></div>
+    <details class="stagefold" id="d4"><summary><span><span class="n">4</span>Set your first rules</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Copy the prompt below and change it to fit how you work.</li>
         <li>Send it.</li>
@@ -330,10 +323,11 @@
       </div>
       <p class="note"><b>Why.</b> Rules decide how often it interrupts you. Start tight. Loosen a rule only after you have seen it handle that kind of job well a few times.</p>
       <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>Your rules show in Settings.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="d5">
-      <div class="stage-head"><span class="snum">5</span><h3>Shape the morning brief</h3></div>
+    <details class="stagefold" id="d5"><summary><span><span class="n">5</span>Shape the morning brief</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Copy the prompt below and swap in what matters in your week.</li>
         <li>Send it.</li>
@@ -351,10 +345,11 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
       </div>
       <p class="note"><b>Why.</b> Out of the box the brief guesses what matters. Telling it once, then correcting it after the first few mornings, is how it learns your business.</p>
       <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>You have read one brief and sent one correction.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="d6">
-      <div class="stage-head"><span class="snum">6</span><h3>Hand it a first task</h3></div>
+    <details class="stagefold" id="d6"><summary><span><span class="n">6</span>Hand it a first task</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Copy the prompt below.</li>
         <li>Send it.</li>
@@ -368,10 +363,11 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
       </div>
       <p class="note"><b>Why.</b> A contained, low-risk job with a clear finish line. You see how it searches, drafts and reports back, and nothing leaves your account without you.</p>
       <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>You have reviewed the drafts it made.</span></label>
-    </div>
+    </div></details>
+    
 
-    <div class="stage" id="d7">
-      <div class="stage-head"><span class="snum">7</span><h3>Know how to pause it</h3></div>
+    <details class="stagefold" id="d7"><summary><span><span class="n">7</span>Know how to pause it</span></summary><div class="in">
+      
       <ol class="steps3">
         <li>Open <span class="ui">Settings</span> in Duet.</li>
         <li>Find <span class="ui">Pause all scheduled tasks</span>. Don't select it now, just know where it is.</li>
@@ -379,12 +375,14 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
       </ol>
       <p class="note"><b>Why.</b> Pausing stops scheduled tasks, check-ins and the morning brief, and keeps your data. It is the off switch for a busy week or a holiday.</p>
       <label class="donewhen"><input type="checkbox" data-stage="7"><span><b>Done when</b>You can find the pause setting without help.</span></label>
+    </div></details>
+    
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 05 PROS AND CONS ============ -->
-  <section id="proscons">
-    <p class="label" data-n="06">Where it earns its place</p>
+  <section class="band" id="proscons"><div class="wrap">
+    <p class="label">Where it earns its place</p>
     <div class="cards">
       <div class="card yes">
         <p class="tag">For</p>
@@ -405,20 +403,21 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
         </ul>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="log">
-    <p class="label">Update log</p>
+  <section class="band white" id="log"><div class="wrap">
+    <div class="folds"><details><summary>Update log</summary><div class="in">
     <div class="tablewrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>Date</th><th>What changed</th></tr></thead>
         <tbody>
-          <tr><td style="white-space:nowrap">30 Dec 2026</td><td>Every line checked against Anthropic&rsquo;s own pages. You can now choose the model on most plans, and the Mac app needs an Apple chip.</td></tr>
-          <tr><td style="white-space:nowrap">15 Dec 2026</td><td>First version. Chat, project or Duet? was added the same day, to say when to use each.</td></tr>
+          <tr><td style="white-space:nowrap">30 Dec 2026</td><td data-h="What changed">Every line checked against Anthropic&rsquo;s own pages. You can now choose the model on most plans, and the Mac app needs an Apple chip.</td></tr>
+          <tr><td style="white-space:nowrap">15 Dec 2026</td><td data-h="What changed">First version. Chat, project or Duet? was added the same day, to say when to use each.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="sources">
+    </div></details></div>
+    <div class="folds joined"><details><summary>Where this came from</summary><div class="in"><div class="sources">
       <p><b>Where this came from.</b> Checked against Anthropic's own pages on 14 and 15 December 2026. Duet is new, so a setting name can change between now and when you read this.</p>
       <ul>
         <li>Claude Help Center · <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Get started with Claude Duet</a></li>
@@ -426,9 +425,9 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
         <li>Anthropic, 10 December 2026 · <a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Work has a new rhythm with Claude Duet</a></li>
         <li>Anthropic, 21 October 2026 · <a href="https://claude.com/resources/articles/claude-duet">Introducing Claude Duet</a></li>
       </ul>
-    </div>
-  </section>
-  </div>
+    </div></div></details></div>
+  </div></section>
+  
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span>Last checked · 30 December 2026</span>
@@ -465,6 +464,7 @@ Leave out newsletters and receipts. Keep it short enough to read in a minute.</p
   })();
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>

@@ -176,29 +176,35 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
   .joblist li{font-size:15px;line-height:1.45;color:var(--char);padding:9px 0;border-bottom:1px solid rgba(30,27,23,.14);}
   .joblist li:last-child{border-bottom:none;padding-bottom:0;}
   .joblist b{display:block;color:var(--ink);font-weight:600;}
-</style><link rel="stylesheet" href="../assets/illustration.css">
-<link rel="stylesheet" href="../assets/topbar.css">
+</style>
+<link rel="stylesheet" href="../assets/calm.css">
+<style>
+  /* This page only, in the calm layout. */
+  .answers{display:block}
+  .ans{border:0;border-top:1px solid rgba(30,27,23,.18);background:none;padding:22px 0}
+  .calm .ans .q{text-transform:none;font-size:28px}
+  .calm .ans p{font-size:18px;color:var(--ink)}
+  .ans span{display:block;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none}
+  .ans .good{padding:14px 18px;margin:0}
+  .steps3.tips>li{padding-left:28px}
+  .calm .steps3.tips>li::before{content:"";top:9px}
+  .calm .joblist li{font-size:18px;color:var(--ink);padding:14px 0}
+</style><link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>Set Claude up to handle your <em>business admin</em></h1>
     <p class="sub">Anthropic has a free add-on for Claude built for small businesses. Install it once, tell it about your business, and it writes your Monday numbers, chases the people who owe you money and turns a call into a quote. Claude does the work. You approve anything that touches money or customers. About 20 minutes, start to finish.</p>
   </div></header>
-  <div class="wrap">
-  <figure class="ill">
-    <img src="../assets/illustrations/small-business.jpg" alt="A cartoon of a business owner in a coral cap having a coffee at the kitchen bench at 7am while the paperwork files itself, watched by a very suspicious kelpie." width="1200" height="670" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
+  <div class="hero"><img src="../assets/illustrations/small-business.jpg" alt="A cartoon of a business owner in a coral cap having a coffee at the kitchen bench at 7am while the paperwork files itself, watched by a very suspicious kelpie." width="1200" height="670" decoding="async"></div>
 
-  <div class="short">
+  
+
+  <section class="band navy" id="short"><div class="wrap">
     <h2>The short version</h2>
-    <p class="short-sub">Six stages, about 20 minutes, top to bottom</p>
-    <div class="icorow on-navy"><svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#FF6F5E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg><span>About 20 minutes</span></div>
-    <div class="short-grid">
-      <div>
-        <h3>The plan</h3>
-        <ol id="plan">
+    <p class="open">Six stages, about 20 minutes, top to bottom.</p>
+    <ol id="plan">
           <li data-stage="1"><a href="#install">Install it</a></li>
           <li data-stage="2"><a href="#customise">Make it yours</a></li>
           <li data-stage="3"><a href="#connect">Connect two tools</a></li>
@@ -206,24 +212,19 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
           <li data-stage="5"><a href="#invoices">Chase your overdue invoices</a></li>
           <li data-stage="6"><a href="#proposal">Turn a call into a proposal</a></li>
         </ol>
-      </div>
-      <div>
-        <h3>The rules that never bend</h3>
-        <ol>
+    <p class="tail"><b id="progress">0 of 6 stages ticked.</b> Each stage ends with a Done when box. Tick it and it stays ticked on this device, so you can come back to where you were.</p>
+    <p class="tail">Stages 1 to 4 are the 20 minutes. Stages 5 and 6 are for this week, when you have an overdue invoice or a call to quote.</p>
+    <div class="folds"><details><summary>The rules that never bend</summary><div class="in"><ol class="steps3">
           <li>Nothing is sent, posted or paid until you say yes.</li>
           <li>Claude drafts. You read it, and you send it.</li>
           <li>Check every figure against your own records before it goes to a customer.</li>
           <li>No tool has to be connected to start. Connected tools make it deeper.</li>
-        </ol>
-      </div>
-    </div>
-    <p class="tail"><b id="progress">0 of 6 stages ticked.</b> Each stage ends with a Done when box. Tick it and it stays ticked on this device, so you can come back to where you were.</p>
-    <p class="tail">Stages 1 to 4 are the 20 minutes. Stages 5 and 6 are for this week, when you have an overdue invoice or a call to quote.</p>
-  </div>
+        </ol></div></details></div>
+  </div></section>
 
   <!-- ============ 01 WHAT THIS DOES ============ -->
-  <section id="what">
-    <p class="label" data-n="01">What this does for you</p>
+  <section class="band" id="what"><div class="wrap">
+    <p class="label">What this does for you</p>
     <h2>The admin that eats your evenings, done as drafts</h2>
     <p class="lead">Most owners I work with do their admin at night: the numbers, the chasing, the quotes. This takes the first pass off you.</p>
     <div class="cards">
@@ -243,12 +244,12 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
         <p>Give it the call, a voice note or photos of the job. It writes the proposal and prices it from what you have charged before.</p>
       </div>
     </div>
-    <p style="margin-top:22px">Anthropic calls it a plugin: a set of ready-made jobs that sits inside Claude. You do not need to remember any of them. Say what you need in plain words, &ldquo;who owes me money?&rdquo;, and it picks the right job.</p>
-  </section>
+    <p>Anthropic calls it a plugin: a set of ready-made jobs that sits inside Claude. You do not need to remember any of them. Say what you need in plain words, &ldquo;who owes me money?&rdquo;, and it picks the right job.</p>
+  </div></section>
 
   <!-- ============ 02 BEFORE YOU START ============ -->
-  <section id="before">
-    <p class="label" data-n="02">Before you start</p>
+  <section class="band white" id="before"><div class="wrap">
+    <p class="label">Before you start</p>
     <h2>A paid plan, and know which tools you use</h2>
     <ol class="steps3">
       <li><b>Any paid Claude plan.</b> The plugin itself costs nothing extra.</li>
@@ -256,41 +257,41 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>The names of your tools.</b> What you use for accounting, email and calendar. Claude asks for them by name.</li>
     </ol>
 
-    <h3 style="margin-top:38px">What it can connect to</h3>
+    <h3>What it can connect to</h3>
     <p>You connect only the ones you already use. Here are the common ones for an Australian small business.</p>
     <div class="tablewrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>Kind of tool</th><th>Ones it connects to</th></tr></thead>
         <tbody>
-          <tr><td><b>Accounting</b></td><td>Xero, MYOB, QuickBooks, Zoho Books</td></tr>
-          <tr><td><b>Email</b></td><td>Gmail, or Microsoft 365 (Outlook) connected on your own Claude account</td></tr>
-          <tr><td><b>Calendar</b></td><td>Google Calendar, or Microsoft 365</td></tr>
-          <tr><td><b>Customer list (CRM)</b></td><td>HubSpot, Zoho CRM</td></tr>
-          <tr><td><b>Payments and sales</b></td><td>Stripe, Square, PayPal, Shopify, Airwallex</td></tr>
-          <tr><td><b>Files and notes</b></td><td>Google Drive, Notion, Zoom (call transcripts)</td></tr>
+          <tr><td><b>Accounting</b></td><td data-h="Ones it connects to">Xero, MYOB, QuickBooks, Zoho Books</td></tr>
+          <tr><td><b>Email</b></td><td data-h="Ones it connects to">Gmail, or Microsoft 365 (Outlook) connected on your own Claude account</td></tr>
+          <tr><td><b>Calendar</b></td><td data-h="Ones it connects to">Google Calendar, or Microsoft 365</td></tr>
+          <tr><td><b>Customer list (CRM)</b></td><td data-h="Ones it connects to">HubSpot, Zoho CRM</td></tr>
+          <tr><td><b>Payments and sales</b></td><td data-h="Ones it connects to">Stripe, Square, PayPal, Shopify, Airwallex</td></tr>
+          <tr><td><b>Files and notes</b></td><td data-h="Ones it connects to">Google Drive, Notion, Zoom (call transcripts)</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:38px">What the three jobs on this page need</h3>
+    <h3>What the three jobs on this page need</h3>
     <div class="tablewrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>Job</th><th>Works best with</th><th>With nothing connected</th></tr></thead>
         <tbody>
-          <tr><td><b>Monday brief</b></td><td>Accounting, calendar and email. A CRM or payments tool adds to it</td><td>It asks for your week's three big commitments and builds from that</td></tr>
-          <tr><td><b>Chase overdue invoices</b></td><td>Accounting and email</td><td>Upload the overdue invoices report your bookkeeper sends you</td></tr>
-          <tr><td><b>Proposal from a call</b></td><td>Nothing. Accounting helps it price from past jobs</td><td>Attach the transcript, voice note text or photos. This is the normal way</td></tr>
+          <tr><td><b>Monday brief</b></td><td data-h="Works best with">Accounting, calendar and email. A CRM or payments tool adds to it</td><td data-h="With nothing connected">It asks for your week's three big commitments and builds from that</td></tr>
+          <tr><td><b>Chase overdue invoices</b></td><td data-h="Works best with">Accounting and email</td><td data-h="With nothing connected">Upload the overdue invoices report your bookkeeper sends you</td></tr>
+          <tr><td><b>Proposal from a call</b></td><td data-h="Works best with">Nothing. Accounting helps it price from past jobs</td><td data-h="With nothing connected">Attach the transcript, voice note text or photos. This is the normal way</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="say" style="margin-top:22px">
+    <div class="say">
       <p><strong>Read this once</strong>It helps you run the business. It does not give financial, tax, legal or HR advice. Check what it writes, and take money, tax and staff decisions to your accountant or adviser as you do now. If you have not done it yet, read <a href="../privacy/">AI Privacy</a> before you connect your accounts.</p>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 03 INSTALL ============ -->
-  <section id="install">
-    <p class="label" data-n="03">Stage 1 &middot; Install it</p>
+  <section class="band" id="install"><div class="wrap">
+    <p class="label">Stage 1&nbsp;&middot; Install it</p>
     <h2>Two minutes, one time</h2>
     <ol class="steps3">
       <li><b>Open Claude.</b> Use claude.ai in your browser, or the Claude desktop app.</li>
@@ -303,11 +304,11 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
     </ol>
     <p class="note"><b>If your screen looks different.</b> Claude's menus have changed more than once this year. If you cannot see Customize, look for Plugins in Settings or in the menu beside your name. The name to find is always Small Business, by Anthropic.</p>
     <label class="donewhen"><input type="checkbox" data-stage="1"><span><b>Done when</b>Small Business, by Anthropic, shows as installed in your list of plugins.</span></label>
-  </section>
+  </div></section>
 
   <!-- ============ 04 CUSTOMISE ============ -->
-  <section id="customise">
-    <p class="label" data-n="04">Stage 2 &middot; Make it yours</p>
+  <section class="band white" id="customise"><div class="wrap">
+    <p class="label">Stage 2&nbsp;&middot; Make it yours</p>
     <h2>Tell it about your business once</h2>
     <p class="lead">Out of the box it is written for an average small business. This step rewrites it for yours, so every job after this sounds like you and knows how you work.</p>
     <ol class="steps3">
@@ -317,16 +318,18 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>Read the file card it shows you at the end.</b> Check it describes your business correctly.</li>
       <li><b>Click Save plugin.</b> If you do not save it, the changes are lost.</li>
     </ol>
-    <div class="promptcard" id="customise-prompt">
-      <p class="promptlabel">Prompt 2.1 &middot; customise it</p>
-      <h3>Make the plugin yours</h3>
+    <div class="folds">
+    <details class="promptcard" id="customise-prompt"><summary><span><span class="n">2.1</span>Make the plugin yours<small>Customise it</small></span></summary><div class="in">
+      
       <div class="prompt">
 <button class="copy" type="button">Copy</button>
 <pre>Customize the "small-business" plugin for me based on my company.</pre>
       </div>
+    </div></details>
+    
     </div>
 
-    <h3 style="margin-top:38px">What it asks, and how to answer well</h3>
+    <h3>What it asks, and how to answer well</h3>
     <p>It asks what you do, who works with you, and what is hardest right now. The answers decide how good every job after this is, so give it more than you think it needs.</p>
     <div class="answers">
       <div class="ans"><p class="q">What you do</p><p class="thin"><span>Thin</span>&ldquo;Plumbing.&rdquo;</p><p class="good"><span>Useful</span>&ldquo;Residential plumbing on the Gold Coast. Mostly hot water and bathroom renos. Jobs run $400 to $25,000. Customers find us on Google.&rdquo;</p></div>
@@ -340,11 +343,11 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>Talk instead of type</b> if it is quicker. Press the microphone and answer as you would to a new office manager.</li>
     </ul>
     <label class="donewhen"><input type="checkbox" data-stage="2"><span><b>Done when</b>You have read the file card, it describes your business correctly, and you have clicked Save plugin.</span></label>
-  </section>
+  </div></section>
 
   <!-- ============ 05 CONNECT ============ -->
-  <section id="connect">
-    <p class="label" data-n="05">Stage 3 &middot; Connect two tools</p>
+  <section class="band" id="connect"><div class="wrap">
+    <p class="label">Stage 3&nbsp;&middot; Connect two tools</p>
     <h2>Accounting and email first</h2>
     <p class="lead">This is the step that changes it from &ldquo;paste it in&rdquo; to &ldquo;Claude goes and gets it&rdquo;. Two tools cover all three jobs on this page.</p>
     <ol class="steps3">
@@ -356,13 +359,13 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>Do steps 3 to 5 again for your email.</b> Gmail is on the plugin's list. If you use Outlook, connect Microsoft 365 in your own Claude connectors instead. The plugin uses it from there.</li>
     </ol>
     <p class="note"><b>Already connected?</b> If you connected Xero or Gmail to Claude before, you may see it twice: once in your own connectors and once on the plugin's tab. It is the same tool. Either one works. You do not need to connect it again.</p>
-    <p class="note" style="margin-top:14px"><b>Your accounting software is not on the list?</b> In a chat, type &ldquo;Connect to&rdquo; and the name of your software. Claude checks for a connector and, if there is none, offers to connect it through Zapier.</p>
+    <p class="note"><b>Your accounting software is not on the list?</b> In a chat, type &ldquo;Connect to&rdquo; and the name of your software. Claude checks for a connector and, if there is none, offers to connect it through Zapier.</p>
     <label class="donewhen"><input type="checkbox" data-stage="3"><span><b>Done when</b>Your accounting software and your email both show as connected.</span></label>
-  </section>
+  </div></section>
 
   <!-- ============ 06 THREE JOBS ============ -->
-  <section id="monday">
-    <p class="label" data-n="06">Stage 4 &middot; Run your Monday brief</p>
+  <section class="band white" id="monday"><div class="wrap">
+    <p class="label">Stage 4&nbsp;&middot; Run your Monday brief</p>
     <h2>Your week on one page</h2>
     <p class="lead">This is the one to run first. It uses everything you just connected, and it shows you in two minutes whether the setup works.</p>
     <ol class="steps3">
@@ -371,27 +374,29 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>Read the page it makes.</b></li>
       <li><b>Check the cash figure</b> against your bank or your accounting software.</li>
     </ol>
-    <div class="promptcard" id="monday-prompt">
-      <p class="promptlabel">Prompt 4.1 &middot; the Monday brief</p>
-      <h3>Start the week</h3>
+    <div class="folds">
+    <details class="promptcard" id="monday-prompt"><summary><span><span class="n">4.1</span>Start the week<small>The Monday brief</small></span></summary><div class="in">
+      
       <div class="prompt">
 <button class="copy" type="button">Copy</button>
 <pre>/monday-brief</pre>
       </div>
       <p class="note"><b>If nothing happens,</b> type <code>Monday brief</code> instead. It runs the same job.</p>
+    </div></details>
+    
     </div>
-    <h3 style="margin-top:38px">What comes back</h3>
+    <h3>What comes back</h3>
     <div class="cards">
       <div class="card"><p class="tag">The numbers</p><h3>Cash, sales, pipeline</h3><p>Each one beside last week's, so you can see which way it is moving.</p></div>
       <div class="card"><p class="tag">The week</p><h3>What is booked</h3><p>The shape of your week from your calendar, and the emails where someone is waiting on you.</p></div>
       <div class="card hl"><p class="tag">The one thing</p><h3>What needs you</h3><p>One item, and the reason: the deadline, the dollar amount or the person waiting.</p></div>
     </div>
-    <p style="margin-top:18px">If a tool is not connected, the brief says so in one line at the bottom and carries on with what it has. When a brief is useful, Claude offers to run it every Monday morning. Say yes once you have read one you would act on.</p>
+    <p>If a tool is not connected, the brief says so in one line at the bottom and carries on with what it has. When a brief is useful, Claude offers to run it every Monday morning. Say yes once you have read one you would act on.</p>
     <label class="donewhen"><input type="checkbox" data-stage="4"><span><b>Done when</b>You have run the Monday brief and checked its cash figure against your own records.</span></label>
-  </section>
+  </div></section>
 
-  <section id="invoices">
-    <p class="label" data-n="07">Stage 5 &middot; Chase your overdue invoices</p>
+  <section class="band tint" id="invoices"><div class="wrap">
+    <p class="label">Stage 5&nbsp;&middot; Chase your overdue invoices</p>
     <h2>It writes the reminders. You send them.</h2>
     <div class="gate"><b>The rule</b>Claude drafts every reminder. You read every one. You send it. Nothing goes to a customer until you have read it.</div>
     <ol class="steps3">
@@ -404,26 +409,28 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>Tell Claude which drafts to put in your email.</b> They go to your drafts folder, not to the customer.</li>
       <li><b>Open your drafts folder and send each one yourself.</b></li>
     </ol>
-    <div class="promptcard" id="invoices-prompt">
-      <p class="promptlabel">Prompt 5.1 &middot; the chase</p>
-      <h3>Chase what you are owed</h3>
+    <div class="folds">
+    <details class="promptcard" id="invoices-prompt"><summary><span><span class="n">5.1</span>Chase what you are owed<small>The chase</small></span></summary><div class="in">
+      
       <div class="prompt">
 <button class="copy" type="button">Copy</button>
 <pre>Chase my overdue invoices. Draft the reminders, don't send them.</pre>
       </div>
       <p class="note"><b>Why the second sentence.</b> The plugin already waits for your yes. Saying it in the prompt makes it the first thing Claude reads, and it covers the one exception: invoices sent through PayPal, where the reminder can go out from PayPal itself once you approve.</p>
+    </div></details>
+    
     </div>
-    <h3 style="margin-top:38px">What it does before it writes a word</h3>
+    <h3>What it does before it writes a word</h3>
     <ul class="steps3 tips">
       <li><b>Checks for payments already made.</b> A customer who paid in the last two weeks is marked &ldquo;possibly paid, verify&rdquo; and gets no reminder. Check those before you chase.</li>
       <li><b>Matches the tone to the customer.</b> Gentle for good payers, firmer for repeat late payers.</li>
       <li><b>Puts all of a customer's overdue invoices in one email,</b> so nobody gets three reminders in a morning.</li>
     </ul>
     <label class="donewhen"><input type="checkbox" data-stage="5"><span><b>Done when</b>You have read every draft, checked every amount, and sent the ones you are happy with yourself.</span></label>
-  </section>
+  </div></section>
 
-  <section id="proposal">
-    <p class="label" data-n="08">Stage 6 &middot; Turn a call into a proposal</p>
+  <section class="band" id="proposal"><div class="wrap">
+    <p class="label">Stage 6&nbsp;&middot; Turn a call into a proposal</p>
     <h2>From the conversation to a quote they can sign</h2>
     <p class="lead">The two nights a week spent writing quotes is the job this saves most often. It works from whatever you have after the call.</p>
     <ol class="steps3">
@@ -434,21 +441,23 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
       <li><b>Check the price, the scope and the dates.</b> It shows which past jobs it priced from, so you can check the number quickly.</li>
       <li><b>Send the proposal yourself.</b> It comes back as a Word document and a PDF.</li>
     </ol>
-    <div class="promptcard" id="proposal-prompt">
-      <p class="promptlabel">Prompt 6.1 &middot; the proposal</p>
-      <h3>Build the proposal</h3>
+    <div class="folds">
+    <details class="promptcard" id="proposal-prompt"><summary><span><span class="n">6.1</span>Build the proposal<small>The proposal</small></span></summary><div class="in">
+      
       <div class="prompt">
 <button class="copy" type="button">Copy</button>
 <pre>Build a proposal from this call transcript.</pre>
       </div>
       <p class="note"><b>No past invoices connected?</b> Attach your price list or rate card as well. It prices from what you have actually charged, not from a general guess, so it needs one or the other.</p>
+    </div></details>
+    
     </div>
     <label class="donewhen"><input type="checkbox" data-stage="6"><span><b>Done when</b>You have a proposal you have checked line by line and would send under your own name.</span></label>
-  </section>
+  </div></section>
 
   <!-- ============ 09 WHAT ELSE ============ -->
-  <section id="more">
-    <p class="label" data-n="09">What else it can do</p>
+  <section class="band white" id="more"><div class="wrap">
+    <p class="label">What else it can do</p>
     <h2>The jobs worth trying next</h2>
     <p>There are over forty jobs in the plugin. These are the ones that suit a business of one to ten people. You do not need the names: say what you need in plain words and Claude picks the job.</p>
     <div class="cards">
@@ -489,30 +498,29 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
         </ul>
       </div>
     </div>
-    <p class="note" style="margin-top:22px"><b>Leave two alone for now.</b> The payroll and tax jobs are written for the United States. For Australian payroll, BAS and tax, keep using your bookkeeper or accountant.</p>
-  </section>
+    <p class="note"><b>Leave two alone for now.</b> The payroll and tax jobs are written for the United States. For Australian payroll, BAS and tax, keep using your bookkeeper or accountant.</p>
+  </div></section>
 
   <!-- ============ 10 WHEN IT ISN'T ENOUGH ============ -->
-  <section id="custom">
-    <p class="label" data-n="10">When the standard version isn't enough</p>
+  <section class="band" id="custom"><div class="wrap">
+    <p class="label">When the standard version isn't enough</p>
     <h2>Two things to try, then a custom build</h2>
     <p>The plugin is built for the average small business. Before you decide it does not fit, try two things it does itself.</p>
     <ol class="steps3">
       <li><b>Say &ldquo;Connect to&rdquo; and the name of your tool.</b> It connects software it does not know, through Zapier.</li>
       <li><b>Say &ldquo;Automate this&rdquo;</b> after a job you repeat. It turns that job into one of its own.</li>
     </ol>
-    <p style="margin-top:18px">If it still does not fit how your business works, that is where a custom build comes in. Your own quoting rules, a job system nothing connects to, or three tools that need to talk to each other. I scope and quote those separately. Ask me when you are ready.</p>
-
-    <div class="sources" style="margin-top:44px">
+    <p>If it still does not fit how your business works, that is where a custom build comes in. Your own quoting rules, a job system nothing connects to, or three tools that need to talk to each other. I scope and quote those separately. Ask me when you are ready.</p>
+    <div class="folds"><details><summary>Where this came from</summary><div class="in"><div class="sources">
       <p><b>Where this came from.</b> The jobs, the connections and the approval rules were checked against Anthropic's own published files for the plugin, version 1.35.2, on 21 November 2026. The install path and the customise prompt are from Anthropic's Claude Academy tutorial. Claude's menus change often, so if a step reads differently on your screen, look for the same words nearby.</p>
       <ul>
         <li>Anthropic &middot; <a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business">The Small Business plugin, published files</a></li>
         <li>Claude Academy &middot; <a href="https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin">How to install and use the Claude for Small Business plugin</a></li>
       </ul>
-    </div>
-  </section>
+    </div></div></details></div>
+  </div></section>
 
-  </div>
+  
 <footer>
   <span>Magnum AI &middot; magnumai.com.au</span>
   <span>Plugin last checked &middot; 21 November 2026</span>
@@ -572,6 +580,7 @@ section:hover > .label::before,section:focus-within > .label::before{color:var(-
   })();
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>

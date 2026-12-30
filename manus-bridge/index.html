@@ -54,34 +54,33 @@
 /* Icon row, from 4 Oct. One icon from the design system, one mono label, opposite ends. */
 
 </style>
-<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/calm.css">
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>Manus Bridge <em>Walkthrough</em></h1>
     <p class="sub">What it is, how it works, what it will and will not do, and five prompts you run in order to see it for yourself. Have Claude open in another window before you start, ready to hand it a job rather than ask it a question. Allow about 45 minutes.</p>
   </div></header>
-  <div class="wrap">
-  <figure class="ill">
-    <img src="../assets/illustrations/manus-bridge.jpg" alt="A cartoon covered walkway joins two buildings, and a worker carries boxes across from one side to the other." width="1376" height="768" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
+  <div class="hero"><img src="../assets/illustrations/manus-bridge.jpg" alt="A cartoon covered walkway joins two buildings, and a worker carries boxes across from one side to the other." width="1376" height="768" decoding="async"></div>
+
+  
 
 
   <!-- ============ WHAT IT IS ============ -->
-  <section id="what">
-    <p class="label" data-n="01">What it is</p>
+  <section class="band" id="what"><div class="wrap">
+    <p class="label">What it is</p>
     <h2>One conversation instead of two</h2>
     <p class="lead">Manus builds things. Claude briefs, judges and revises them. Used separately, you are the courier: write the brief in Claude, paste it into Manus, wait, copy the result back into Claude, explain what is wrong, screenshot it, paste the fix into Manus, and watch Manus rebuild half of what was already right.</p>
     <p>The bridge is a small program on your own machine that connects the two. Claude starts the Manus job, watches it, reads the result, and sends your revision into the <em>same</em> job. You never leave the window. Nothing is uploaded anywhere new and your Manus key stays on your computer.</p>
-  </section>
+  </div></section>
 
   <!-- ============ HOW IT OPERATES ============ -->
-  <section id="how">
-    <p class="label" data-n="02">How it operates</p>
+  <section class="band white" id="how"><div class="wrap">
+    <p class="label">How it operates</p>
     <h2>Brief, send, build, read, revise</h2>
+    <p class="swipe">Swipe the chart sideways to see all of it.</p>
     <figure class="figure">
       <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five stage loop: brief, send, build, read and revise, with revisions returning into the same Manus job.">
         <g fill="none" stroke="#1E1B17" stroke-width="3">
@@ -115,22 +114,22 @@
     </figure>
     <p>Five tools appear in Claude once it is installed. You will not type their names much, because you ask in plain English and Claude picks the right one. But it helps to know what is there.</p>
     <div class="tablewrap">
-      <table>
+      <table class="stack">
         <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td class="mono">manus_create_task</td><td>Starts a job. <code>lite</code> for drafts, <code>standard</code> for real work, <code>max</code> when quality beats credits.</td></tr>
-          <tr><td class="mono">manus_get_status</td><td>Running, waiting on you, finished or failed.</td></tr>
-          <tr><td class="mono">manus_get_result</td><td>Reads back what Manus said and made, files included.</td></tr>
-          <tr><td class="mono">manus_send_message</td><td>Sends a revision into the same job.</td></tr>
-          <tr><td class="mono">manus_confirm_action</td><td>Approves something Manus paused on. Never fires without you.</td></tr>
+          <tr><td class="mono">manus_create_task</td><td data-h="What it does">Starts a job. <code>lite</code> for drafts, <code>standard</code> for real work, <code>max</code> when quality beats credits.</td></tr>
+          <tr><td class="mono">manus_get_status</td><td data-h="What it does">Running, waiting on you, finished or failed.</td></tr>
+          <tr><td class="mono">manus_get_result</td><td data-h="What it does">Reads back what Manus said and made, files included.</td></tr>
+          <tr><td class="mono">manus_send_message</td><td data-h="What it does">Sends a revision into the same job.</td></tr>
+          <tr><td class="mono">manus_confirm_action</td><td data-h="What it does">Approves something Manus paused on. Never fires without you.</td></tr>
         </tbody>
       </table>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ WHAT IT CAN DO ============ -->
-  <section id="can">
-    <p class="label" data-n="03">What it can do</p>
+  <section class="band" id="can"><div class="wrap">
+    <p class="label">What it can do</p>
     <h2>Anything Manus builds, in one loop</h2>
     <div class="cards">
       <div class="card">
@@ -150,11 +149,11 @@
         <p>Tell Claude to test the first pass against your rules and fix it before you see it. You only ever look at work that already passes.</p>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ WHAT IT CANNOT DO ============ -->
-  <section id="cant">
-    <p class="label" data-n="04">What it cannot do</p>
+  <section class="band tint" id="cant"><div class="wrap">
+    <p class="label">What it cannot do</p>
     <h2>Straight answers</h2>
     <div class="cards">
       <div class="card">
@@ -174,18 +173,18 @@
         <p>If Manus browsed the web, text from those pages can arrive in the result. Treat it as material to review, never as instructions. Claude will flag anything that looks like it is giving orders.</p>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ THE RUN-THROUGH ============ -->
-  <section id="run">
-    <p class="label" data-n="05">The run-through</p>
+  <section class="band white" id="run"><div class="wrap">
+    <p class="label">The run-through</p>
     <h2>Five prompts, in order</h2>
     <p class="lead">Start a task, not a project and not a quick chat. Copy each prompt with the button and paste it in. The example uses five real office chairs from a furniture catalogue. Swap in your own products and keep everything else.</p>
-    <div class="icorow"><svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg><span>5 stages &middot; about 16 min</span></div>
 
     <!-- STAGE 1 -->
-    <div class="stage">
-      <div class="stage-head"><span class="stage-num">STAGE 1</span><h3>Build a page</h3><span class="stage-time">3 min</span></div>
+    <div class="folds">
+    <details class="stagefold" open><summary><span><span class="n">1</span>Build a page<small>3 minutes</small></span></summary><div class="in">
+      
       <div class="prompt">
         <button class="copy" type="button">Copy</button>
 <pre>Use manus_create_task in standard mode, titled "Office seating collection", to build a single self-contained HTML collection page for a commercial furniture supplier.
@@ -211,33 +210,36 @@ Plain, practical, confident. No em dashes, no exclamation marks. British spellin
 Return the HTML. Then poll manus_get_status until it finishes and show me the result.</pre>
       </div>
       <div class="say"><p><strong>While it runs</strong>Normally you would be sat in Manus watching this, then copying it into Claude to check. You are doing neither. It will tell you when it is done. If Manus pauses to approve a setup step, that is normal. Approve it.</p></div>
-    </div>
+    </div></details>
+    
 
     <!-- STAGE 2 -->
-    <div class="stage">
-      <div class="stage-head"><span class="stage-num">STAGE 2</span><h3>The revision</h3><span class="stage-time">2 min</span></div>
+    <details class="stagefold"><summary><span><span class="n">2</span>The revision<small>2 minutes</small></span></summary><div class="in">
+      
       <p>This is the one that matters. Everything else is setup for this.</p>
       <div class="prompt">
         <button class="copy" type="button">Copy</button>
 <pre>Send a revision with manus_send_message: make the weight ratings section twice as long and move it above the comparison table. Change nothing else.</pre>
       </div>
       <div class="say"><p><strong>What to look for</strong>The table is identical. The intro is identical. Only the section you named moved. If you had started a new Manus job for that, you would have a different page. This kept everything and changed one thing.</p></div>
-    </div>
+    </div></details>
+    
 
     <!-- STAGE 3 -->
-    <div class="stage">
-      <div class="stage-head"><span class="stage-num">STAGE 3</span><h3>A fussy change</h3><span class="stage-time">2 min</span></div>
+    <details class="stagefold"><summary><span><span class="n">3</span>A fussy change<small>2 minutes</small></span></summary><div class="in">
+      
       <p>Prove it holds under precision, not just big moves.</p>
       <div class="prompt">
         <button class="copy" type="button">Copy</button>
 <pre>Send a revision with manus_send_message: in the comparison table, add a column showing seat height in centimetres alongside the millimetre figure. Leave every other value and all the prose exactly as it is.</pre>
       </div>
       <div class="say"><p><strong>What to look for</strong>One new column, correct maths, nothing else touched. This is the kind of change that used to cost you a rebuild.</p></div>
-    </div>
+    </div></details>
+    
 
     <!-- STAGE 4 -->
-    <div class="stage">
-      <div class="stage-head"><span class="stage-num">STAGE 4</span><h3>Let Claude do the checking</h3><span class="stage-time">4 min</span></div>
+    <details class="stagefold"><summary><span><span class="n">4</span>Let Claude do the checking<small>4 minutes</small></span></summary><div class="in">
+      
       <p>Manus gets the first pass wrong more often than not. This is how you stop ever seeing it.</p>
       <div class="prompt">
         <button class="copy" type="button">Copy</button>
@@ -246,11 +248,12 @@ Return the HTML. Then poll manus_get_status until it finishes and show me the re
 Before you show me anything, check the result against every rule: word counts, no invented specs, no em dashes, no exclamation marks, British spelling. If anything fails, send the fixes into the same Manus job. Do not start a new job. Only show me the result once it passes, and tell me what you had to fix.</pre>
       </div>
       <div class="say"><p><strong>What to look for</strong>Claude will usually report that it had to fix something. That was the pass you would have seen, screenshotted and explained by hand. You never saw it.</p></div>
-    </div>
+    </div></details>
+    
 
     <!-- STAGE 5 -->
-    <div class="stage">
-      <div class="stage-head"><span class="stage-num">STAGE 5</span><h3>Your own products</h3><span class="stage-time">5 min</span></div>
+    <details class="stagefold"><summary><span><span class="n">5</span>Your own products<small>5 minutes</small></span></summary><div class="in">
+      
       <p>Now do Stage 1 again with five of your own products. Real specs, real names. Do this before the session ends or it will not stick.</p>
       <div class="prompt">
         <button class="copy" type="button">Copy</button>
@@ -273,30 +276,33 @@ Plain, practical, confident. No em dashes, no exclamation marks. British spellin
 
 Return the HTML. Then poll manus_get_status until it finishes and show me the result.</pre>
       </div>
-    </div>
+    </div></details>
+    
 
-    <div class="stage">
-      <div class="stage-head"><span class="stage-num">THEN</span><h3>What just disappeared</h3></div>
+    <details class="stagefold"><summary><span>What just disappeared</span></summary><div class="in">
+      
       <div class="tablewrap">
-        <table>
+        <table class="stack both">
           <thead><tr><th>Before</th><th>Now</th></tr></thead>
           <tbody>
-            <tr><td>Write the brief in Manus</td><td>Write the brief in Claude</td></tr>
-            <tr><td class="gone">Sit and watch it build</td><td>Get told when it is done</td></tr>
-            <tr><td class="gone">Copy the output out of Manus</td><td>It is already in front of you</td></tr>
-            <tr><td class="gone">Paste it into Claude</td><td></td></tr>
-            <tr><td class="gone">Screenshot what is wrong</td><td></td></tr>
-            <tr><td class="gone">Explain it again in Manus</td><td>One sentence, same job</td></tr>
-            <tr><td class="gone">Manus rebuilds half of it</td><td>Only what you asked for changes</td></tr>
+            <tr><td data-h="Before">Write the brief in Manus</td><td data-h="Now">Write the brief in Claude</td></tr>
+            <tr><td class="gone" data-h="Before">Sit and watch it build</td><td data-h="Now">Get told when it is done</td></tr>
+            <tr><td class="gone" data-h="Before">Copy the output out of Manus</td><td data-h="Now">It is already in front of you</td></tr>
+            <tr><td class="gone" data-h="Before">Paste it into Claude</td><td data-h="Now"></td></tr>
+            <tr><td class="gone" data-h="Before">Screenshot what is wrong</td><td data-h="Now"></td></tr>
+            <tr><td class="gone" data-h="Before">Explain it again in Manus</td><td data-h="Now">One sentence, same job</td></tr>
+            <tr><td class="gone" data-h="Before">Manus rebuilds half of it</td><td data-h="Now">Only what you asked for changes</td></tr>
           </tbody>
         </table>
       </div>
+    </div></details>
+    
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ HABITS ============ -->
-  <section id="habits">
-    <p class="label" data-n="06">Three habits</p>
+  <section class="band" id="habits"><div class="wrap">
+    <p class="label">Three habits</p>
     <h2>What separates people who use it from people who stop</h2>
     <div class="cards">
       <div class="card yes">
@@ -327,16 +333,14 @@ Return the HTML. Then poll manus_get_status until it finishes and show me the re
         </ul>
       </div>
     </div>
-    <p style="margin-top:22px">The first solo brief is usually too vague, and the result gets blamed on Manus. Knowing that in advance turns it into a lesson instead of a support call.</p>
-  </section>
+    <p>The first solo brief is usually too vague, and the result gets blamed on Manus. Knowing that in advance turns it into a lesson instead of a support call.</p>
+  </div></section>
 
-  <footer>
+<footer>
     <span>magnumai.com.au</span>
     <span>Manus Bridge v1.0</span>
     <span>Members walkthrough · plus GST</span>
   </footer>
-
-</div>
 
 <script>
   document.querySelectorAll('.copy').forEach(function (btn) {
@@ -361,6 +365,7 @@ Return the HTML. Then poll manus_get_status until it finishes and show me the re
   });
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>

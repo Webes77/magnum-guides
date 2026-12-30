@@ -53,28 +53,34 @@
 .say strong{color:var(--ink)}
 section .ill{margin-bottom:28px}
 </style>
-<link rel="stylesheet" href="../../assets/illustration.css">
+<link rel="stylesheet" href="../../assets/calm.css">
+<style>
+  /* This page only, in the calm layout. */
+  .calm .say p strong{display:inline;font-family:var(--sans);font-size:18px;font-weight:600;margin:0}
+  .calm .kicker{font-family:var(--sans);font-size:18px;letter-spacing:0;text-transform:none}
+  .calm .say ul{list-style:none;margin:0;padding:0}
+  .calm .say li{position:relative;padding:8px 0 8px 26px;font-size:18px;color:var(--ink)}
+  .calm .say li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:3px;background:var(--rust)}
+</style>
 <link rel="stylesheet" href="../../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../../"><img src="../../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../../#sessions">Courses</a><a href="../../prompts/">Prompts</a><a href="../../whats-new/">What's new</a><a href="../../#week">This week</a><a href="../../#library">Guides</a><a href="../../ai-tools/">Tools</a><a href="../../account/">Account</a><a href="../../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <p class="kicker">News</p>
     <h1>Brisbane AI Summit: <em>the businesses using AI properly are pulling ahead</em></h1>
   </div></header>
-<div class="wrap">
-  <figure class="ill">
-    <img src="../../assets/illustrations/summit-hero.jpg" alt="A cartoon of a packed domed hall at an AI summit. One man in a coral shirt scribbles notes, his phone forgotten, while his neighbour peers over." width="1376" height="768" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
+<div class="hero"><img src="../../assets/illustrations/summit-hero.jpg" alt="A cartoon of a packed domed hall at an AI summit. One man in a coral shirt scribbles notes, his phone forgotten, while his neighbour peers over." width="1376" height="768" decoding="async"></div>
 
-  <section id="summit">
+  
+
+  <section class="band" id="summit"><div class="wrap">
     <p class="label">I went to the Brisbane AI Summit</p>
     <p>I went to the Brisbane AI Summit this week. I'll be honest, I walked into City Hall with 1,300 other people expecting an afternoon of science I'd struggle to follow, nodding along while I quietly checked my emails.</p>
     <p>It wasn't that. A mining CEO, a lending founder, a search specialist and one of Australia's best-known AI professors all landed in the same place, and it opened my eyes even further to what's happening right now. Most businesses still aren't using AI properly, and the ones that are, are pulling ahead.</p>
     <p>The story that stuck with me most was about staff leave. One business owner asked an AI to go through two staff members' emails and work out how much leave they'd actually taken. It found 40 days nobody had recorded. All of it was in writing. None of it was in the books.</p>
-    <div class="tldr">
-      <h3>The short version</h3>
+    <div class="say">
+      <strong>The short version</strong>
       <ul>
         <li>Your experience is what makes AI useful, not the other way round.</li>
         <li>Waiting is a decision, and right now small businesses can move faster than big ones.</li>
@@ -82,10 +88,10 @@ section .ill{margin-bottom:28px}
         <li>Your customers are starting to let AI do their shopping. If it can't find you, it won't recommend you.</li>
       </ul>
     </div>
-  </section>
+  </div></section>
 
-  <section id="experience">
-    <p class="label" data-n="01">Your experience is worth more than the tool</p>
+  <section class="band white" id="experience"><div class="wrap">
+    <p class="label">Your experience is worth more than the tool</p>
     <figure class="ill">
       <img src="../../assets/illustrations/summit-01.jpg" alt="A cartoon business owner at his workbench, glasses down his nose, checking work on a tablet with one eyebrow raised." width="1376" height="768" decoding="async">
       <figcaption>Illustration: Magnum AI</figcaption>
@@ -96,10 +102,10 @@ section .ill{margin-bottom:28px}
     <p>He knows nothing about meteorites. He didn't need to. He knew enough to ask the question, and that's the whole point.</p>
     <p>One panellist put it plainly. If you're in your 30s, 40s or 50s with real experience, AI isn't as smart as you think. You'll spot when it's wrong, and you'll know what the right answer should look like. That's exactly why you'll get better results from it than someone half your age.</p>
     <div class="say"><p><strong>What this means for you:</strong> the people with 20 years in your business should be using AI the most. They're the quality control the tool doesn't have.</p></div>
-  </section>
+  </div></section>
 
-  <section id="waiting">
-    <p class="label" data-n="02">Waiting is a decision too</p>
+  <section class="band" id="waiting"><div class="wrap">
+    <p class="label">Waiting is a decision too</p>
     <figure class="ill">
       <img src="../../assets/illustrations/summit-02.jpg" alt="A cartoon team of three around one laptop in a small office, mid-conversation, one of them holding a forgotten biscuit." width="1376" height="768" decoding="async">
       <figcaption>Illustration: Magnum AI</figcaption>
@@ -110,10 +116,10 @@ section .ill{margin-bottom:28px}
     <p>Then he showed us what they've built since. A home loan application you can finish in about five minutes. You upload your licence, connect your bank account and upload a payslip, and it fills in the rest for you. One nurse started a loan application on her lunch break, and by the time her break was over the money was in her account. Thirty-six minutes, start to finish. Anyone who's been through a home loan knows how mad that sounds.</p>
     <p>The panel's view was that big companies won't move quickly enough, and small ones can. One panellist put the return simply: work that took five days now takes one. The question is what you do with the other four.</p>
     <div class="say"><p><strong>What this means for you:</strong> someone in your industry is learning this right now, and their lead grows every month you wait.</p></div>
-  </section>
+  </div></section>
 
-  <section id="information">
-    <p class="label" data-n="03">Organised information is the head start</p>
+  <section class="band white" id="information"><div class="wrap">
+    <p class="label">Organised information is the head start</p>
     <figure class="ill">
       <img src="../../assets/illustrations/summit-03.jpg" alt="A cartoon of a tidy desk from above: a row of folders, an open laptop, a neat paper stack, a coffee and one straight coral sticky note." width="1376" height="768" decoding="async">
       <figcaption>Illustration: Magnum AI</figcaption>
@@ -122,10 +128,10 @@ section .ill{margin-bottom:28px}
     <p>He showed how he does it himself. His AI works like a specialist geologist, and he only lets it learn from three things: the textbooks he trusts, articles he agrees with, and everything about his own company. So when he asks it from his phone where to dig next, it answers from his information, not from whatever's floating around the internet. It's the same with the staff leave story. The answer was already sitting in the emails. Someone just had to point AI at it.</p>
     <p>I'm seeing exactly this with a commercial furniture client of mine. Thousands of products from 16 different suppliers, all with prices, sizes and photos in different places and different formats. Most of the work we've done hasn't been the clever AI part. It's been getting that information clean and in one place, because nothing useful happens until it is.</p>
     <div class="say"><p><strong>What this means for you:</strong> before you worry about which AI tool to use, get your prices, processes, product details and common customer questions written down properly. Every tool gets better at once.</p></div>
-  </section>
+  </div></section>
 
-  <section id="shopping">
-    <p class="label" data-n="04">AI is about to do your customers' shopping</p>
+  <section class="band" id="shopping"><div class="wrap">
+    <p class="label">AI is about to do your customers' shopping</p>
     <figure class="ill">
       <img src="../../assets/illustrations/summit-04.jpg" alt="A cartoon woman relaxing at her kitchen bench in the evening, looking at a short list on her glowing phone, her dog hoping for dinner." width="1376" height="768" decoding="async">
       <figcaption>Illustration: Magnum AI</figcaption>
@@ -137,19 +143,20 @@ section .ill{margin-bottom:28px}
     <p>And it doesn't stop at recommending. Jack walked through where this is heading: from AI researching, to AI finding the product, to AI actually buying and booking on your customer's behalf. Some businesses are already getting bookings straight from ChatGPT. The same is happening in business buying. Someone working on a project describes exactly what they need, and AI goes and finds the supplier with the right product.</p>
     <p>The customers who arrive this way are ready to buy. One of Jack's clients saw sales rise 36% after fixing their pages, and the AI visitors went straight to add to cart. They'd done all their research before they landed.</p>
     <div class="say"><p><strong>What this means for you:</strong> your website used to be a brochure for people. It's now a briefing for the AI that's shopping on their behalf. If your prices, products, services and the details customers ask about aren't written down clearly on the page, AI will recommend someone else.</p></div>
-  </section>
+  </div></section>
 
-  <section id="start">
+  <section class="band tint" id="start"><div class="wrap">
     <p class="label">Where to start</p>
     <p>List every process in your business. Mark each one green if it runs fine, amber if it can wait, and red if it's a bottleneck. That was Julian's first step, and it needs no technical skill at all.</p>
     <p>The businesses getting a return from AI didn't have the most tools. They'd built it around how they actually work, starting with the reds. Most find the reds aren't where they expected, and that's usually where the return is.</p>
-  </section>
+  </div></section>
 
-</div>
+
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span><a href="../../" style="color:inherit">Members area</a></span>
 </footer>
+<script src="../../assets/calm.js"></script>
 <script src="../../assets/menu.js" defer></script>
 </body>
 </html>

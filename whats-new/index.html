@@ -37,9 +37,29 @@
   .count{font-family:var(--display);font-weight:600;font-size:18px;text-transform:uppercase;margin:0 0 18px}
   @media(max-width:560px){.upd .im{margin:-16px -16px 12px}.upd a.card{padding:16px 16px}.upd h3{font-size:20px}}
 </style>
+<link rel="stylesheet" href="../assets/calm.css">
+<style>
+  /* The list, in the calm layout: the picture, the name, one line, why it matters. */
+  .calm .upd{margin:44px 0 60px}
+  .upd li{background:none;border:0;border-top:1px solid rgba(30,27,23,.18);margin:0}
+  .upd li:first-child{border-top:0}
+  .calm .upd a.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 36px;border:0;padding:30px 0}
+  .calm .upd .im{grid-column:1;grid-row:1/span 6;margin:0;border:0;align-self:start}
+  .calm .upd .card>:not(.im){grid-column:2;grid-row:auto}
+  .calm .upd .kind,.calm .upd .date{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;background:none;padding:0;color:var(--ink)}
+  .calm .upd .kind{color:var(--coral-text);font-weight:600}
+  .calm .upd .fresh{font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;border:0}
+  .calm .upd h3{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.1;text-transform:none;margin:0 0 8px}
+  .calm .upd .what,.calm .upd .why{font-size:18px;color:var(--ink);border:0;padding:0;margin:0 0 10px}
+  .calm .upd .why b{font-family:var(--sans);font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;display:inline;margin:0}
+  .calm .upd .why b::after{content:": "}
+  .calm .upd .go{font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none}
+  .calm .count{text-transform:none;font-size:23px;margin:44px 0 0}
+  @media(max-width:700px){.calm .upd a.card{display:block;padding:26px 0}.calm .upd .im{margin:0 0 16px}}
+</style>
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/" aria-current="page">What's new</a><a href="../#week">This week</a><a href="../#library">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>What's <em>new</em></h1>
