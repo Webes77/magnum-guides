@@ -1,0 +1,70 @@
+/* Calm reading layout, trial on effort/ from 30 Dec 2026.
+   Loaded after site.css. The rules, so a page stays easy to read:
+   1. One idea per band. Each band has its own ground, so you can see where you are.
+   2. Nothing you read is under 17px. No tiny capital labels.
+   3. Lists are a big term and one line. No boxes inside boxes.
+   4. The answer shows. The detail folds. */
+body.calm{font-size:18px;line-height:1.6;padding-bottom:0}
+.calm .masthead{margin-bottom:0;border-bottom:0;padding:52px 0 44px}
+.calm .masthead h1{font-size:clamp(44px,8vw,80px);max-width:12em;margin-bottom:20px}
+.calm .sub{font-size:20px;line-height:1.5;color:#F4F1EA;margin:0 0 14px}
+.calm .meta{font-size:17px;color:var(--on-navy-mute);margin:0}
+.calm .hero{margin:0 -20px;background:var(--navy);padding:0 20px}
+.calm .hero img{display:block;width:100%;max-width:900px;margin:0 auto;height:auto;aspect-ratio:2/1;object-fit:cover;clip-path:inset(1.4%)}
+.band{margin:0 -20px;padding:68px 20px 72px;scroll-margin-top:60px}
+.band.white{background:#FFFFFF}
+.band.tint{background:var(--tint)}
+.band.navy{background:var(--navy);color:#F4F1EA}
+.band h2{font-size:clamp(34px,5.4vw,50px);font-weight:700;line-height:1.02;margin:0 0 14px;max-width:18em}
+.band.navy h2{color:#F4F1EA}
+.band .open{font-size:20px;line-height:1.5;margin:0 0 34px;max-width:34em}
+.band p a,.band li a{color:var(--coral-text)}
+.band.navy p a{color:var(--coral-bright)}
+.band.tint p a{color:var(--ink)}
+/* A big term and one line. */
+.pairs{margin:0;padding:0;list-style:none}
+.pairs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 36px;align-items:baseline;padding:20px 0;border-top:1px solid rgba(30,27,23,.18)}
+.pairs li:first-child{border-top:0;padding-top:0}
+.navy .pairs li{border-color:rgba(244,241,234,.22)}
+.pairs b{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.1}
+.pairs span{font-size:18px;line-height:1.5}
+.pairs .go b{color:var(--coral-text)}
+.answers b{font-size:clamp(30px,5vw,40px);font-weight:700;color:var(--coral-bright);order:2}
+.answers span{font-size:19px;order:1}
+.answers li{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.answers b small{display:block;font-family:var(--sans);font-weight:500;font-size:18px;line-height:1.5;color:#F4F1EA;margin-top:6px}
+.steps3{counter-reset:n;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps3 li{counter-increment:n;font-size:20px;line-height:1.45}
+.steps3 li::before{content:counter(n);display:block;font-family:var(--display);font-weight:700;font-size:64px;line-height:1;color:var(--rust);margin-bottom:12px}
+/* Two tools side by side, still two columns on a phone. */
+.calm .match{min-width:0;table-layout:fixed}
+.calm .match th{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:0;text-transform:none;color:var(--ink);padding:0 16px 14px 0;border-bottom:3px solid var(--ink)}
+.calm .match td{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.2;padding:18px 16px 18px 0;color:var(--ink);border-bottom:1px solid rgba(30,27,23,.18)}
+.calm .match td small{display:block;font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.45;margin-top:4px}
+.calm .match .go td{color:var(--coral-text)}
+.calm .match .go small{color:var(--ink)}
+/* The detail folds. */
+.folds details{border-top:2px solid var(--ink)}
+.folds details:last-child{border-bottom:2px solid var(--ink)}
+.folds summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.15}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"+";font-size:34px;line-height:1;color:var(--coral-text);flex:none}
+.folds details[open] summary::after{content:"\2212"}
+.folds summary:hover,.folds summary:focus-visible{color:var(--coral-text);outline:none}
+.folds .in{padding:0 0 28px;max-width:40em}
+.folds .in>:first-child{margin-top:0}
+.folds .in li{margin-bottom:12px}
+.folds .in ul,.folds .in ol{padding-left:24px;margin:0 0 18px}
+.folds h3{text-transform:none;font-size:22px;margin:24px 0 8px}
+.calm footer{margin:0 -20px;font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none}
+.calm code{font-size:16px}
+@media(max-width:700px){
+  .band{padding:52px 20px 56px}
+  .pairs li,.answers li{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr;gap:26px}
+  .steps3 li{display:grid;grid-template-columns:52px 1fr;align-items:start}
+  .steps3 li::before{font-size:46px;margin:0}
+  .calm .match th,.calm .match td{font-size:22px}
+  .calm .hero img{width:calc(100% + 40px);max-width:none;margin:0 -20px;aspect-ratio:16/9}
+}
+@media print{.band{padding:18px 0;margin:0;break-inside:avoid-page}.band.navy{background:#fff;color:#1E1B17}.band.navy h2,.answers b,.answers b small{color:#1E1B17}}
