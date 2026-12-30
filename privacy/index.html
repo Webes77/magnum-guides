@@ -32,87 +32,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/prompt.css">
-<style>
-/* contents strip */
-
-@media(prefers-reduced-motion:reduce){.label::before{transition:none}}
-@media(max-width:820px){
-  .label{font-size:27px;gap:0 14px;padding-top:13px;margin-bottom:14px}
-  .label::before{font-size:38px}
-}
-/* The index entry is the section heading. An h2 right under it is the
-     section's point, so it steps down to a deck line instead of competing. */
-
-/* stages */
-
-  @media print{
-    html,body{background:#fff !important}
-    .masthead,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .card{break-inside:avoid}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
-
-  /* ---- this page only ------------------------------------------------ */
-  /* the numbered settings pass */
-  .steps{counter-reset:s;list-style:none;margin:0;padding:0;}
-  .steps>li{counter-increment:s;position:relative;padding:0 0 20px 52px;margin:0 0 20px;
-    border-bottom:1px solid rgba(30,27,23,.14);}
-  .steps>li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
-  .steps>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;
-    font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--coral-text);}
-  .steps h3{font-size:19px;margin-bottom:6px;}
-  .steps p{font-size:15.5px;color:var(--char);margin:0 0 6px;}
-  .steps p:last-child{margin-bottom:0;}
-  /* a settings path, so a reader can follow it with their thumb */
-  .path{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--tint);
-    border:1px solid rgba(30,27,23,.2);padding:3px 8px;display:inline-block;margin-bottom:8px;}
-  /* a claim we could not verify against the vendor's own page */
-  .flag{border-left:5px solid var(--olive);background:#FFFFFF;border-top:1px solid var(--hair);
-    border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);
-    padding:12px 16px;margin:14px 0 0;max-width:64ch;}
-  .flag p{margin:0;font-size:14.5px;color:var(--char);max-width:none;}
-  .flag strong{color:var(--olive);font-weight:600;font-family:var(--mono);font-size:11px;
-    text-transform:uppercase;letter-spacing:.16em;display:block;margin-bottom:4px;}
-  /* the three things, at the end */
-  .three{background:var(--navy);color:var(--on-navy);border:2px solid var(--ink);padding:26px 26px 28px;}
-  .three h2{color:var(--on-navy);margin-bottom:18px;}
-  .three ol{margin:0;padding:0 0 0 22px;}
-  .three li{font-size:17px;line-height:1.5;color:var(--on-navy);margin-bottom:12px;max-width:60ch;}
-  .three li:last-child{margin-bottom:0;}
-  .three li b{color:var(--coral-bright);font-weight:600;}
-  .three ol::marker{color:var(--coral-bright);}
-/* the sources block */
-
-  .sources a{color:var(--coral-text);}
-  /* A link in body copy. Without this it renders in the browser's default
-     blue, which is off-palette. */
-  .wrap p a{color:var(--coral-text);}
-  @media (max-width:560px){
-    .steps>li{padding-left:40px;}
-    .three{padding:20px 18px 22px;}
-  }
-/* Icon row, from 4 Oct. One icon from the design system, one mono label, opposite ends. */
-
-</style>
-<link rel="stylesheet" href="../assets/illustration.css">
+<link rel="stylesheet" href="../assets/calm.css">
 <link rel="stylesheet" href="../assets/topbar.css">
 </head>
-<body>
+<body class="calm">
 <header class="mtb" style="margin:0 -20px"><div class="mtb-in"><a class="mtb-brand" href="../"><img src="../assets/logos/magnum-mark.svg" alt="" width="40" height="40"><span><b>Magnum AI</b><i>Members area</i></span></a><nav class="mtb-links" aria-label="Members area"><a href="../#sessions">Courses</a><a href="../prompts/">Prompts</a><a href="../whats-new/">What's new</a><a href="../#week">This week</a><a href="../#library" aria-current="page">Guides</a><a href="../ai-tools/">Tools</a><a href="../account/">Account</a><a href="../auth/logout">Log out</a></nav></div></header>
 <header class="masthead"><div class="wrap">
     <h1>What is kept, <em>and who can see it</em></h1>
     <p class="sub">Three different questions get treated as one. Whether what you type is stored, whether it is used to train the model, and whether a person can read it. They have different answers and different switches. This page gives you all three, then the settings to change today.</p>
   </div></header>
-  <div class="wrap">
-  <figure class="ill">
-    <img src="../assets/illustrations/privacy.jpg" alt="A cartoon café owner at her laptop looks up, pen in her mouth, as a colleague walks in behind her waving." width="1376" height="768" decoding="async">
-    <figcaption>Illustration: Magnum AI</figcaption>
-  </figure>
+  <div class="hero"><img src="../assets/illustrations/privacy.jpg" alt="A cartoon café owner at her laptop looks up, pen in her mouth, as a colleague walks in behind her waving." width="1376" height="768" decoding="async"></div>
 
+  
+
+
+  <section class="band navy" id="three"><div class="wrap">
+    <h2>If you only do three things</h2>
+    <p class="open">Do these today. The rest of the page is the detail behind them.</p>
+    <ol class="rules3">
+      <li><span><b>Turn the training toggle off.</b> Under a minute each, and on Claude it cuts how long chats are kept from five years to thirty days.</span></li>
+      <li><span><b>Open the memory list and read it.</b> Not the toggle, the list. Delete anything naming a client, a price or a person who is not you.</span></li>
+      <li><span><b>On a work account, assume an administrator can read it,</b> incognito and temporary chats included. Write accordingly.</span></li>
+    </ol>
+  </div></section>
 
   <!-- ============ 01 WHAT HAPPENS ============ -->
-  <section id="happens">
-    <p class="label" data-n="01">What happens to what you type</p>
+  <section class="band" id="happens"><div class="wrap">
+    <p class="label">What happens to what you type</p>
     <h2>Three questions, not one</h2>
     <p class="lead">Your message leaves your device, travels to the company's servers, gets processed there, and the answer comes back. That is true of every one of these tools, on every plan, including the ones that call themselves private. Nothing is processed on your laptop.</p>
     <p>From there, three things happen independently, and almost everyone collapses them into a single worry.</p>
@@ -130,71 +76,60 @@
         <p>The one people never ask about, and the one that actually bites. On a work account the answer is usually yes, an administrator can retrieve it, and no setting you control changes that. On a personal Gemini account, a trained reviewer may read a sample of your chats.</p>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 02 WHAT IS KEPT ============ -->
-  <section id="kept">
-    <p class="label" data-n="02">What is kept, and for how long</p>
+  <section class="band white" id="kept"><div class="wrap">
+    <p class="label">What is kept, and for how long</p>
     <h2>The numbers, per plan</h2>
-    <p>The single biggest number on this page is the first row. Leaving the training setting on does not only mean your chats train the model. It extends how long they are kept from thirty days to five years.</p>
-    <div class="icorow"><svg aria-label="Clock" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M24 12 L24 24 L33 29"/></svg><span>Up to 5 years with training on &middot; 30 days off</span></div>
+    <p>The single biggest number on this page is the first one. Leaving the training setting on does not only mean your chats train the model. It extends how long they are kept from thirty days to five years.</p>
 
-    <h3 style="margin-top:28px">Claude</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Your situation</th><th class="mono">Kept for</th><th>Used to train</th></tr></thead>
-        <tbody>
-          <tr><td>Free, Pro, Max or Ultra, with the training switch on. This is the default.</td><td class="mono">Up to 5 years</td><td>Yes</td></tr>
-          <tr><td>Free, Pro, Max or Ultra, with it switched off</td><td class="mono">30 days</td><td>No</td></tr>
-          <tr><td>An incognito chat. Kept out of your history, not out of the company's records.</td><td class="mono">30 days</td><td>No</td></tr>
-          <tr><td>Team or Enterprise</td><td class="mono">Your org's policy</td><td>No, not by default</td></tr>
-          <tr><td>A chat you delete</td><td class="mono">Up to 30 days</td><td>No</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:14px">On Enterprise an administrator can set a custom retention period, and the floor is thirty days. If nobody sets one, the default is to keep conversation and project data indefinitely. Worth asking whoever runs your account which of those you are on.</p>
+    <div class="folds">
+    <details open><summary>Claude</summary><div class="in">
+    <ul class="pairs">
+        <li><b>Up to 5 years</b><span>Free, Pro, Max or Ultra, with the training switch on. This is the default. Used to train the model.</span></li>
+        <li><b>30 days</b><span>Free, Pro, Max or Ultra, with it switched off. Not used to train.</span></li>
+        <li><b>30 days</b><span>An incognito chat. Kept out of your history, not out of the company's records. Not used to train.</span></li>
+        <li><b>Your org's policy</b><span>Team or Enterprise. Not used to train by default.</span></li>
+        <li><b>Up to 30 days</b><span>A chat you delete. Not used to train.</span></li>
+      </ul>
+    <p>On Enterprise an administrator can set a custom retention period, and the floor is thirty days. If nobody sets one, the default is to keep conversation and project data indefinitely. Worth asking whoever runs your account which of those you are on.</p>
 
-    <h3 style="margin-top:34px">ChatGPT</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Your situation</th><th class="mono">Kept for</th><th>Used to train</th></tr></thead>
-        <tbody>
-          <tr><td>Free, Plus or Pro, with <em>Improve the model for everyone</em> on. This is the default.</td><td class="mono">In your history</td><td>Yes</td></tr>
-          <tr><td>Free, Plus or Pro, with it switched off. Chats still appear in your history.</td><td class="mono">In your history</td><td>No</td></tr>
-          <tr><td>A Temporary Chat. Not in your history, and it creates no memories.</td><td class="mono">30 days</td><td>No</td></tr>
-          <tr><td>Business, Enterprise or Edu</td><td class="mono">Your org's policy</td><td>No, not by default</td></tr>
-          <tr><td>A chat you delete</td><td class="mono">Up to 30 days</td><td>No</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3 style="margin-top:34px">Gemini</h3>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Your situation</th><th class="mono">Kept for</th><th>Used to train</th></tr></thead>
-        <tbody>
-          <tr><td>A personal Google account, with <em>Keep Activity</em> on. This is the default for adults.</td><td class="mono">18 months</td><td>Yes</td></tr>
-          <tr><td>The same, with the auto-delete period changed. You can pick 3 months, 36 months or never.</td><td class="mono">What you pick</td><td>Yes</td></tr>
-          <tr><td>Keep Activity switched off, or a Temporary Chat. Not in your history.</td><td class="mono">Up to 72 hours</td><td>No</td></tr>
-          <tr><td>A chat a human reviewer has read</td><td class="mono">Up to 3 years</td><td>Yes</td></tr>
-          <tr><td>Gemini on a Google Workspace business account</td><td class="mono">Your org's policy</td><td>No, not by default</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:14px">Gemini is the one of the three where a person reading your chat changes how long it is kept. Google has trained reviewers, some from outside companies, read a sample of personal chats. Those copies are separated from your account, kept for up to three years, and do not go when you delete your history. Google's own advice is not to type anything you would not want a reviewer to see.</p>
+    </div></details>
+    <details><summary>ChatGPT</summary><div class="in">
+    <ul class="pairs">
+        <li><b>In your history</b><span>Free, Plus or Pro, with <em>Improve the model for everyone</em> on. This is the default. Used to train the model.</span></li>
+        <li><b>In your history</b><span>Free, Plus or Pro, with it switched off. Chats still appear in your history. Not used to train.</span></li>
+        <li><b>30 days</b><span>A Temporary Chat. Not in your history, and it creates no memories. Not used to train.</span></li>
+        <li><b>Your org's policy</b><span>Business, Enterprise or Edu. Not used to train by default.</span></li>
+        <li><b>Up to 30 days</b><span>A chat you delete. Not used to train.</span></li>
+      </ul>
+    </div></details>
+    <details><summary>Gemini</summary><div class="in">
+    <ul class="pairs">
+        <li><b>18 months</b><span>A personal Google account, with <em>Keep Activity</em> on. This is the default for adults. Used to train the model.</span></li>
+        <li><b>What you pick</b><span>The same, with the auto-delete period changed. You can pick 3 months, 36 months or never. Used to train the model.</span></li>
+        <li><b>Up to 72 hours</b><span>Keep Activity switched off, or a Temporary Chat. Not in your history. Not used to train.</span></li>
+        <li><b>Up to 3 years</b><span>A chat a human reviewer has read. Used to train the model.</span></li>
+        <li><b>Your org's policy</b><span>Gemini on a Google Workspace business account. Not used to train by default.</span></li>
+      </ul>
+    <p>Gemini is the one of the three where a person reading your chat changes how long it is kept. Google has trained reviewers, some from outside companies, read a sample of personal chats. Those copies are separated from your account, kept for up to three years, and do not go when you delete your history. Google's own advice is not to type anything you would not want a reviewer to see.</p>
 
+    </div></details>
+    </div>
     <div class="say">
-      <p><strong>The catch most people miss</strong>Deleting a chat does not delete what the tool remembered from it. Memory is a separate store with its own list and its own delete button. Section 04 covers both.</p>
+      <p><strong>The catch most people miss</strong>Deleting a chat does not delete what the tool remembered from it. Memory is a separate store with its own list and its own delete button. <a href="#switch">What to switch off</a> covers both.</p>
     </div>
-  </section>
+  </div></section>
 
   <!-- ============ 03 WHO CAN SEE IT ============ -->
-  <section id="who">
-    <p class="label" data-n="03">Who can see it</p>
+  <section class="band tint" id="who"><div class="wrap">
+    <p class="label">Who can see it</p>
     <h2>Private from your sidebar is not private from your employer</h2>
     <p class="lead">This is the part worth reading twice, because the wording of the feature actively encourages the wrong conclusion.</p>
     <p>An incognito chat in Claude is not saved to your history and is not used for training. Both true. What it is not is invisible. It is still kept for thirty days, or longer if your organisation's retention policy says so. And on a Team or Enterprise plan, incognito chats are included in the organisation data export that account Owners can run, and in the Compliance API on Enterprise.</p>
     <p>So if you are on a work account and you open an incognito chat to ask something you would rather your employer did not see, you have hidden it from yourself and from nobody else.</p>
-    <div class="cards" style="margin-top:26px">
+    <div class="cards">
       <div class="card">
         <h3>On a personal account</h3>
         <ul class="yes">
@@ -213,17 +148,17 @@
         </ul>
       </div>
     </div>
-    <p style="margin-top:22px">ChatGPT Business is slightly different in the detail: an administrator does not automatically get a window into your ordinary chats, but Enterprise and Edu workspaces have a compliance platform that records conversations, uploaded files, memories and users. The practical advice does not change. On an account your employer pays for, write as though it can be read back to you.</p>
-  </section>
+    <p>ChatGPT Business is slightly different in the detail: an administrator does not automatically get a window into your ordinary chats, but Enterprise and Edu workspaces have a compliance platform that records conversations, uploaded files, memories and users. The practical advice does not change. On an account your employer pays for, write as though it can be read back to you.</p>
+  </div></section>
 
   <!-- ============ 04 WHAT TO SWITCH OFF ============ -->
-  <section id="switch">
-    <p class="label" data-n="04">What to switch off</p>
+  <section class="band white" id="switch"><div class="wrap">
+    <p class="label">What to switch off</p>
     <h2>Ten minutes, once</h2>
     <p class="lead">Do these in order. The first one in each list is the one that matters most, and none of them costs you anything you will notice in daily use.</p>
-    <div class="icorow"><svg aria-label="Spanner" viewBox="0 0 48 48" fill="none" stroke="#EF4029" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40.12 12.12 L36.95 15.29 L32.71 11.05 L35.87 7.88 A9 9 0 1 0 40.12 12.12 Z"/><path d="M28.61 24.33 L18.71 34.23 A3.5 3.5 0 0 1 13.77 29.29 L23.67 19.39"/></svg><span>Claude and ChatGPT &middot; about 10 min</span></div>
 
-    <h3 style="margin-top:30px">In Claude</h3>
+    <div class="folds">
+    <details open><summary>In Claude</summary><div class="in">
     <ol class="steps">
       <li>
         <h3>Turn off model training</h3>
@@ -243,14 +178,15 @@
       </li>
       <li>
         <h3>Use an incognito chat for the genuinely sensitive one-off</h3>
-        <p>Useful on a personal account. On a work account, read section 03 first, because it does not do what the name suggests.</p>
+        <p>Useful on a personal account. On a work account, read <a href="#who">Who can see it</a> first, because it does not do what the name suggests.</p>
       </li>
     </ol>
     <div class="flag">
       <p><strong>Say where this came from</strong>The two memory paths above are third-party reporting, not something confirmed against Anthropic's own help pages from here. The menus move. If what you see does not match, the setting still exists under Settings, so go looking rather than assuming it is gone.</p>
     </div>
 
-    <h3 style="margin-top:36px">In ChatGPT</h3>
+    </div></details>
+    <details><summary>In ChatGPT</summary><div class="in">
     <ol class="steps">
       <li>
         <h3>Turn off model training</h3>
@@ -273,7 +209,8 @@
       </li>
     </ol>
 
-    <h3 style="margin-top:36px">In Gemini</h3>
+    </div></details>
+    <details><summary>In Gemini</summary><div class="in">
     <ol class="steps">
       <li>
         <h3>Turn off Keep Activity, or shorten it</h3>
@@ -288,13 +225,16 @@
         <h3>Check what you have connected to it</h3>
         <p>If you have connected Gmail, Drive or Photos to Gemini's Personal Intelligence feature, look at that list and disconnect anything you did not mean to share. Since 16 October 2026 Google's privacy policy lets that connected content shape the ads you see. It is off unless you turned it on, and disconnecting stops it. This change is reported by the tech press; Google's policy text is the final word, and it is not offered in the UK or Europe.</p>
       </li>
-  </section>
+    </ol>
+</div></details>
+    </div>
+    </div></section>
 
   <!-- ============ 05 WHAT NEVER TO PUT IN ============ -->
-  <section id="never">
-    <p class="label" data-n="05">What never to put in</p>
+  <section class="band" id="never"><div class="wrap">
+    <p class="label">What never to put in</p>
     <h2>The settings do not cover everything</h2>
-    <p class="lead">Every switch in section 04 controls training and retention. None of them controls what happens if the company receives a legal request, if there is a breach, or if somebody gets into your own account. Deletion is not instant either. So some things are better not typed at all.</p>
+    <p class="lead">Every switch above controls training and retention. None of them controls what happens if the company receives a legal request, if there is a breach, or if somebody gets into your own account. Deletion is not instant either. So some things are better not typed at all.</p>
     <div class="cards">
       <div class="card">
         <h3>Never paste</h3>
@@ -316,28 +256,14 @@
         </ul>
       </div>
     </div>
-    <div class="say" style="margin-top:24px">
+    <div class="say">
       <p><strong>The test that settles most of it</strong>If this exact message were read out in a dispute, or landed in a journalist's inbox, would it cost you a client, a contract or a relationship? If yes, take the names out first. That takes about ten seconds and removes most of the risk on this page.</p>
     </div>
-    <p style="margin-top:22px">Third parties are the part people forget. Your own risk is yours to take. Pasting a client's contract, a supplier's pricing or an employee's medical certificate is a decision you are making on behalf of somebody who never agreed to it.</p>
-  </section>
-
-  <!-- ============ 06 THREE THINGS ============ -->
-  <section id="three">
-    <p class="label" data-n="06">If you only do three things</p>
-    <div class="three">
-      <h2>Three things</h2>
-      <ol>
-        <li><b>Turn the training toggle off</b> in both tools. Under a minute each, and on Claude it cuts retention from five years to thirty days.</li>
-        <li><b>Open the memory list and read it.</b> Not the toggle, the list. Delete anything naming a client, a price or a person who is not you.</li>
-        <li><b>On a work account, assume an administrator can read it</b>, incognito and temporary chats included. Write accordingly.</li>
-      </ol>
-    </div>
-  </section>
+    <p>Third parties are the part people forget. Your own risk is yours to take. Pasting a client's contract, a supplier's pricing or an employee's medical certificate is a decision you are making on behalf of somebody who never agreed to it.</p>
+  </div></section>
 
   <!-- ============ THE PROMPT ============ -->
-  <section id="audit">
-    <p class="label">The prompt · Audit what it remembers</p>
+  <section class="band tint" id="audit"><div class="wrap">
     <h2>See what it is holding about you</h2>
     <p>Run this in Claude, ChatGPT or Gemini. It does not replace the memory list in your settings, it gives you something to check that list against, in plain sentences rather than a wall of fragments. The settings list is the authoritative one and the only place you can actually delete.</p>
     <div class="prompt">
@@ -363,14 +289,14 @@ SAFE TO KEEP: the rest, in one line.
 Stop after that list.</pre>
     </div>
     <p>Then open the memory list in your settings and delete from there. The prompt tells you what to look for. It cannot delete anything itself.</p>
-    <p style="margin-top:10px">This prompt is on the <a href="../prompts/#memory-audit">Prompt Shelf</a> under Setting up, so it is one copy away next time.</p>
-  </section>
+    <p>This prompt is on the <a href="../prompts/#memory-audit">Prompt Shelf</a> under Setting up, so it is one copy away next time.</p>
+  </div></section>
 
   <!-- ============ SOURCES ============ -->
-  <section id="sources">
-    <p class="label">Where these numbers come from</p>
+  <section class="band" id="sources"><div class="wrap">
+    <div class="folds"><details><summary>Where these numbers come from</summary><div class="in">
     <div class="sources">
-      <p>Every retention period and setting on this page was checked against the companies' own help and policy pages. Privacy settings move, so this page is maintained in place rather than dated as an issue, and the numbers are re-checked each quarter. The two Claude memory menu paths in section 04 are third-party reporting and are marked as such where they appear.</p>
+      <p>Every retention period and setting on this page was checked against the companies' own help and policy pages. Privacy settings move, so this page is maintained in place rather than dated as an issue, and the numbers are re-checked each quarter. The two Claude memory menu paths are third-party reporting and are marked as such where they appear.</p>
       <ul>
         <li>Anthropic · <a href="https://www.anthropic.com/news/updates-to-our-consumer-terms">Updates to our consumer terms and privacy policy</a>, for the five year and thirty day retention periods and the model training setting.</li>
         <li>Claude Help Center · <a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">Use incognito chats</a>, for the thirty day retention, the organisation data export and the Compliance API.</li>
@@ -384,9 +310,10 @@ Stop after that list.</pre>
         <li>The Hacker News, The Next Web and PPC Land, October 2026, for the 16 October privacy policy change on Personal Intelligence and ads. Third-party reporting.</li>
       </ul>
     </div>
-  </section>
+  </div></details></div>
+  </div></section>
 
-  </div>
+  
 <footer>
   <span>Magnum AI · magnumai.com.au</span>
   <span>Settings last checked · 29 December 2026</span>
@@ -417,6 +344,7 @@ Stop after that list.</pre>
   });
 </script>
 <script src="../assets/site.js"></script>
+<script src="../assets/calm.js"></script>
 <script src="../assets/menu.js" defer></script>
 </body>
 </html>
